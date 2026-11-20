@@ -8,6 +8,12 @@ const props = withDefaults(defineProps<{
     subtitle?: string
     size?:    'sm' | 'md' | 'lg'
     /**
+     * `band` (default): full-width dark band, title top-left.
+     * `inset`: a rounded photo card inset from the page edges with the title
+     * at its bottom-left, for pages whose content sits on white below.
+     */
+    variant?: 'band' | 'inset'
+    /**
      * Background image for this hero.
      *   undefined → fall back to the site-wide image from Settings → Website
      *   a URL      → use it for this page only
@@ -16,6 +22,7 @@ const props = withDefaults(defineProps<{
     image?: string | null
 }>(), {
     size: 'md',
+    variant: 'band',
 })
 
 const paddingMap = {
@@ -59,7 +66,32 @@ const resolvedImage = computed<string | null>(() => {
 </script>
 
 <template>
+    <section v-if="variant === 'inset'" class="px-3 pt-3 sm:px-5 sm:pt-5">
+        <div
+            class="relative flex h-[300px] items-end overflow-hidden rounded-2xl sm:h-[380px] lg:h-[440px]"
+            :class="resolvedImage ? 'bg-neutral-950' : 'gradient-dark-mesh'"
+            :style="resolvedImage
+                ? { backgroundImage: `url(${resolvedImage})`, backgroundSize: 'cover', backgroundPosition: 'center' }
+                : {}"
+        >
+            <!-- The title sits low, so the scrim is weighted to the bottom-left. -->
+            <template v-if="resolvedImage">
+                <div class="absolute inset-0 bg-neutral-950/35 pointer-events-none" aria-hidden="true"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-neutral-950/80 via-neutral-950/20 to-transparent pointer-events-none" aria-hidden="true"></div>
+            </template>
+
+            <div class="relative w-full p-7 sm:p-10 lg:p-14">
+                <p v-if="eyebrow" class="mb-3 text-xs font-semibold tracking-[0.2em] uppercase text-brand-300 reveal">{{ eyebrow }}</p>
+                <h1 class="text-5xl sm:text-6xl lg:text-7xl font-display text-white leading-none reveal reveal-delay-1">
+                    <slot name="title">{{ title }}</slot>
+                </h1>
+                <p v-if="subtitle" class="mt-4 max-w-xl text-lg leading-relaxed text-white/80 reveal reveal-delay-2">{{ subtitle }}</p>
+            </div>
+        </div>
+    </section>
+
     <section
+        v-else
         class="relative overflow-hidden"
         :class="resolvedImage ? 'bg-neutral-950' : 'gradient-dark-mesh'"
         :style="resolvedImage

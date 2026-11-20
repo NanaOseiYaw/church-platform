@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Department;
 
 use App\Enums\DepartmentVisibility;
+use App\Support\CoverImage;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rules\Enum;
 
@@ -24,6 +25,7 @@ class UpdateDepartmentRequest extends FormRequest
             'coordinator_id' => ['nullable', 'integer', 'exists:users,id'],
             'visibility'     => ['nullable', new Enum(DepartmentVisibility::class)],
             'is_active'      => ['boolean'],
+            ...CoverImage::rules(),
         ];
     }
 }

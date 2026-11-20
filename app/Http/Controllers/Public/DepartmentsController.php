@@ -27,6 +27,10 @@ class DepartmentsController extends Controller
                 'icon'        => $d->icon ?? 'users',
                 'leader'      => $d->coordinator?->name ?? '',
                 'color'       => $d->color ?? 'brand',
+                // Photo for the ministry's card, set in Dashboard → Departments → Edit.
+                'image'       => $d->cover_image,
+                // Youth has a page of its own (matched by name, as on that page).
+                'link'        => str_contains(strtolower($d->name), 'youth') ? route('ministries.youth', absolute: false) : null,
             ])
             ->values()
             ->all();

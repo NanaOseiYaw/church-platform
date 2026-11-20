@@ -17,10 +17,7 @@
         <link rel="icon" href="/favicon.ico">
     @endif
 
-    {{-- Fonts --}}
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" rel="stylesheet">
+    {{-- Fonts: none to load. The site uses Helvetica / Arial, which every device has (see app.css). --}}
 
     {{-- Ziggy — injects window.Ziggy so route() works in Vue --}}
     @routes

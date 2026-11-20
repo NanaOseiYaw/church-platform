@@ -5,6 +5,7 @@ import PageHeader from '@/Components/Dashboard/PageHeader.vue'
 import AppInput from '@/Components/UI/AppInput.vue'
 import AppSelect from '@/Components/UI/AppSelect.vue'
 import AppButton from '@/Components/UI/AppButton.vue'
+import CoverImageField from '@/Components/Dashboard/CoverImageField.vue'
 import { ArrowLeft } from 'lucide-vue-next'
 
 interface Department {
@@ -13,6 +14,7 @@ interface Department {
     description: string | null
     icon: string | null
     color: string | null
+    cover_image: string | null
     coordinator_id: number | null
     visibility: string
     is_active: boolean
@@ -43,6 +45,8 @@ const form = useForm({
     coordinator_id: props.department.coordinator_id,
     visibility:     props.department.visibility ?? 'public',
     is_active:      props.department.is_active,
+    cover_image:        null as File | null,
+    remove_cover_image: false,
 })
 
 const coordinatorOptions = [
@@ -51,7 +55,13 @@ const coordinatorOptions = [
 ]
 
 function submit() {
-    form.put(`/dashboard/departments/${props.department.id}`)
+    // A file cannot travel in a PUT: PHP only parses multipart bodies on POST.
+    // With a new photo attached, send POST and let Laravel read it as PUT.
+    if (form.cover_image) {
+        form.transform(data => ({ ...data, _method: 'put' })).post(`/dashboard/departments/${props.department.id}`)
+        return
+    }
+    form.transform(data => data).put(`/dashboard/departments/${props.department.id}`)
 }
 </script>
 
@@ -95,6 +105,16 @@ function submit() {
                         />
                         <p v-if="form.errors.description" class="mt-1 text-xs text-rose-500">{{ form.errors.description }}</p>
                     </div>
+
+                    <CoverImageField
+                        v-model:file="form.cover_image"
+                        v-model:remove="form.remove_cover_image"
+                        :current="department.cover_image"
+                        :error="form.errors.cover_image"
+                        label="Card photo"
+                        prompt="Add a photo"
+                        hint="Shown on this ministry's card on the public Ministries page, cropped to a near-square. A landscape or square photo of the group works best. JPG, PNG or WebP, up to 10 MB."
+                    />
                 </div>
 
                 <div class="p-6 space-y-4">

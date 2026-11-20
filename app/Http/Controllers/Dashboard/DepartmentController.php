@@ -12,6 +12,7 @@ use App\Http\Requests\Department\UpdateDepartmentRequest;
 use App\Models\Department;
 use App\Models\User;
 use App\Services\DepartmentService;
+use App\Support\CoverImage;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -203,7 +204,9 @@ class DepartmentController extends Controller
     /** PUT /dashboard/departments/{department} */
     public function update(UpdateDepartmentRequest $request, Department $department): RedirectResponse
     {
-        $this->departments->update($department, $request->validated());
+        // The photo is handled apart from the mass-assigned fields — see CoverImage.
+        $this->departments->update($department, $request->safe()->except(CoverImage::FIELDS));
+        CoverImage::apply($request, $department, 'department-images');
         $this->auditLog('department.updated', $department, [], [], ['department_id' => $department->id]);
 
         return redirect()

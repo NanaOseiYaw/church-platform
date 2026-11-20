@@ -10,10 +10,18 @@ import { ref, computed, onBeforeUnmount } from 'vue'
 import { ImagePlus, Upload, Trash2, Undo2 } from 'lucide-vue-next'
 import AppButton from '@/Components/UI/AppButton.vue'
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
     current?: string | null
     error?: string | null
-}>()
+    label?: string
+    /** Placeholder text inside the empty drop area. */
+    prompt?: string
+    hint?: string
+}>(), {
+    label:  'Image or flyer',
+    prompt: 'Add a photo or flyer',
+    hint:   'JPG, PNG or WebP, up to 10 MB. Shown in full on the website — never cropped — so the text on a flyer stays readable.',
+})
 
 const file   = defineModel<File | null>('file', { default: null })
 const remove = defineModel<boolean>('remove', { default: false })
@@ -69,7 +77,7 @@ onBeforeUnmount(() => {
 <template>
     <div>
         <label class="block text-sm font-medium text-neutral-700 mb-1.5">
-            Image or flyer <span class="font-normal text-neutral-400">(optional)</span>
+            {{ label }} <span class="font-normal text-neutral-400">(optional)</span>
         </label>
 
         <div
@@ -85,7 +93,7 @@ onBeforeUnmount(() => {
                 @click="pick"
             >
                 <ImagePlus class="w-6 h-6" />
-                <span class="text-sm">Add a photo or flyer</span>
+                <span class="text-sm">{{ prompt }}</span>
             </button>
         </div>
 
@@ -114,9 +122,7 @@ onBeforeUnmount(() => {
             </template>
         </div>
 
-        <p class="mt-1.5 text-xs text-neutral-400">
-            JPG, PNG or WebP, up to 10 MB. Shown in full on the website — never cropped — so the text on a flyer stays readable.
-        </p>
+        <p class="mt-1.5 text-xs text-neutral-400">{{ hint }}</p>
         <p v-if="localError || error" class="mt-1 text-xs text-rose-500">{{ localError ?? error }}</p>
     </div>
 </template>

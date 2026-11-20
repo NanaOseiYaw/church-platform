@@ -36,16 +36,22 @@ const uniqueSeries = computed(() => {
 <template>
     <PublicLayout title="Sermons" :description="`Browse our library of sermons and teaching series at ${church.name}.`">
 
+        <!--
+            With a featured sermon, its banner is the top of the page: a rounded
+            photo card inset from the edges. The page is still called "Sermons"
+            for screen readers and search engines; the banner's big title is the
+            sermon's own. Without one, the usual page hero.
+        -->
+        <section v-if="featured" class="px-3 pt-3 sm:px-5 sm:pt-5">
+            <h1 class="sr-only">Sermons</h1>
+            <FeaturedSermonHero :sermon="featured" :fallback-text="sermonsSubtitle" />
+        </section>
         <PageHero
+            v-else
             eyebrow="Teaching Library"
             title="Sermons"
             :subtitle="sermonsSubtitle ?? 'Deep, scripture-rooted teaching to strengthen your faith and equip you for daily life.'"
-        >
-            <!-- Featured sermon, on the hero's own background so there is no seam -->
-            <template v-if="featured" #below>
-                <FeaturedSermonHero :sermon="featured" />
-            </template>
-        </PageHero>
+        />
 
         <!-- Sermon library -->
         <SectionWrapper bg="white">

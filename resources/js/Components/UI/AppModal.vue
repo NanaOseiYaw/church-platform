@@ -60,6 +60,8 @@ onUnmounted(() => document.removeEventListener('keydown', onKey))
                             <h2 v-if="title" class="text-base font-semibold text-neutral-900">{{ title }}</h2>
                             <button
                                 v-if="closeable"
+                                type="button"
+                                aria-label="Close"
                                 class="ml-auto p-1.5 rounded-lg text-neutral-400 hover:bg-neutral-100 hover:text-neutral-600 transition-colors"
                                 @click="emit('close')"
                             >

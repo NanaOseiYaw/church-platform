@@ -292,6 +292,10 @@ export interface Ministry {
     icon: string
     leader: string
     color: string
+    /** Card photo, or null for the icon-on-colour fallback. */
+    image: string | null
+    /** A ministry's own page, when it has one (currently Youth). */
+    link: string | null
 }
 
 export type DepartmentVisibility = 'public' | 'members_only' | 'private'
