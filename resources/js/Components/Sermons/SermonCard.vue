@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Play, Headphones, Clock, Mic2 } from 'lucide-vue-next'
 import type { PublicSermon } from '@/types'
+import { sermonHeadline } from '@/composables/useSermonTitle'
 
 const props = defineProps<{
     sermon: PublicSermon
@@ -20,7 +21,7 @@ const link = props.href ?? `/sermons/${props.sermon.slug ?? props.sermon.id}`
             <img
                 v-if="sermon.thumbnail"
                 :src="sermon.thumbnail"
-                :alt="sermon.title"
+                alt=""
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
             />
@@ -67,13 +68,13 @@ const link = props.href ?? `/sermons/${props.sermon.slug ?? props.sermon.id}`
             </p>
 
             <!-- Title -->
-            <h3 class="font-semibold text-neutral-900 text-sm leading-snug line-clamp-2 mb-2 group-hover:text-brand-700 transition-colors">
-                {{ sermon.title }}
+            <h3 class="font-semibold text-neutral-900 text-sm leading-snug line-clamp-2 mb-2 group-hover:text-brand-700 transition-colors" :title="sermon.title">
+                {{ sermonHeadline(sermon.title) }}
             </h3>
 
             <!-- Speaker + date -->
-            <div class="flex items-center justify-between text-xs text-neutral-400 mt-auto pt-2 border-t border-neutral-50">
-                <span class="font-medium text-neutral-600 truncate mr-2">{{ sermon.speaker ?? 'Unknown' }}</span>
+            <div class="flex items-center justify-between text-xs text-neutral-500 mt-auto pt-2 border-t border-neutral-50">
+                <span class="font-medium text-neutral-600 truncate mr-2">{{ sermon.speaker }}</span>
                 <span class="shrink-0">{{ sermon.preached_at_formatted }}</span>
             </div>
         </div>

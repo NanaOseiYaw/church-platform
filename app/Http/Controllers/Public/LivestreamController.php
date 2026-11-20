@@ -72,7 +72,8 @@ class LivestreamController extends Controller
         return [
             'title' => $best['name'] ?? (ucfirst(strtolower($best['day'] ?? '')) . ' Service'),
             'date'  => $date,
-            'time'  => $best['time'] ?? '',
+            // Settings store service times as a list ("times"); older data used "time".
+            'time'  => $best['time'] ?? implode(' · ', $best['times'] ?? []),
         ];
     }
 }

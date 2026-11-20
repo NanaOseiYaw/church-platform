@@ -29,6 +29,6 @@ defineProps<{
             <Mic2 class="w-7 h-7 text-neutral-300" />
         </div>
         <p class="font-semibold text-neutral-600">{{ emptyTitle ?? 'No sermons found' }}</p>
-        <p class="text-sm text-neutral-400 mt-1">{{ emptyMessage ?? 'Check back soon.' }}</p>
+        <p class="text-sm text-neutral-500 mt-1">{{ emptyMessage ?? 'Check back soon.' }}</p>
     </div>
 </template>

@@ -63,7 +63,7 @@ const { church } = useChurch()
                     <Images class="w-8 h-8 text-neutral-300" />
                 </div>
                 <h3 class="text-lg font-semibold text-neutral-700 mb-1">No photos yet</h3>
-                <p class="text-neutral-400 text-sm max-w-xs">Check back soon — we'll be sharing moments from our community.</p>
+                <p class="text-neutral-500 text-sm max-w-xs">Check back soon — we'll be sharing moments from our community.</p>
             </div>
 
             <!-- Masonry-style grid -->

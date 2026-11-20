@@ -99,7 +99,7 @@ const icons: Record<string, any> = {
                         <p class="mt-2 text-sm text-neutral-600 leading-relaxed flex-1">
                             {{ tenet.body }}
                         </p>
-                        <p v-if="tenet.refs" class="mt-4 pt-3 border-t border-neutral-50 text-xs text-neutral-400 leading-relaxed">
+                        <p v-if="tenet.refs" class="mt-4 pt-3 border-t border-neutral-50 text-xs text-neutral-500 leading-relaxed">
                             {{ tenet.refs }}
                         </p>
                     </div>

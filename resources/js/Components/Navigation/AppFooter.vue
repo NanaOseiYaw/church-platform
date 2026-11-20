@@ -33,25 +33,25 @@ const links = computed(() => ({
                         </div>
                         <span class="font-semibold text-white text-sm">{{ church.name }}</span>
                     </div>
-                    <p v-if="church.tagline" class="text-sm leading-relaxed text-neutral-500 mb-6 max-w-xs">
+                    <p v-if="church.tagline" class="text-sm leading-relaxed text-neutral-400 mb-6 max-w-xs">
                         {{ church.tagline }}.
                     </p>
-                    <p v-else-if="church.description" class="text-sm leading-relaxed text-neutral-500 mb-6 max-w-xs">
+                    <p v-else-if="church.description" class="text-sm leading-relaxed text-neutral-400 mb-6 max-w-xs">
                         {{ church.description }}
                     </p>
 
                     <!-- Contact info -->
                     <div class="space-y-2 text-sm">
                         <div class="flex items-start gap-2.5">
-                            <MapPin class="w-4 h-4 mt-0.5 text-neutral-600 shrink-0" />
+                            <MapPin class="w-4 h-4 mt-0.5 text-neutral-500 shrink-0" aria-hidden="true" />
                             <span>{{ church.address }}</span>
                         </div>
                         <div class="flex items-center gap-2.5">
-                            <Phone class="w-4 h-4 text-neutral-600 shrink-0" />
+                            <Phone class="w-4 h-4 text-neutral-500 shrink-0" aria-hidden="true" />
                             <a :href="`tel:${church.phone}`" class="hover:text-white transition-colors">{{ church.phone }}</a>
                         </div>
                         <div class="flex items-center gap-2.5">
-                            <Mail class="w-4 h-4 text-neutral-600 shrink-0" />
+                            <Mail class="w-4 h-4 text-neutral-500 shrink-0" aria-hidden="true" />
                             <a :href="`mailto:${church.email}`" class="hover:text-white transition-colors">{{ church.email }}</a>
                         </div>
                     </div>
@@ -59,7 +59,7 @@ const links = computed(() => ({
 
                 <!-- Link columns -->
                 <div v-for="(items, group) in links" :key="group">
-                    <h3 class="text-xs font-semibold uppercase tracking-widest text-neutral-500 mb-4">{{ group }}</h3>
+                    <h3 class="text-xs font-semibold uppercase tracking-widest text-neutral-300 mb-4">{{ group }}</h3>
                     <ul class="space-y-2.5">
                         <li v-for="item in items" :key="item.href">
                             <Link :href="item.href" class="text-sm hover:text-white transition-colors">
@@ -72,7 +72,7 @@ const links = computed(() => ({
 
             <!-- Bottom bar -->
             <div class="border-t border-neutral-800 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <p class="text-xs text-neutral-600">
+                <p class="text-xs text-neutral-400">
                     &copy; {{ new Date().getFullYear() }} {{ church.name }}. All rights reserved.
                 </p>
 

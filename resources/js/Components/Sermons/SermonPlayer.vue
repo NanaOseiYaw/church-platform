@@ -42,7 +42,7 @@ const hasAudio = computed(() => !!props.sermon.audio_url)
 
         <!-- Provider label -->
         <div class="flex items-center justify-between mt-2 px-1">
-            <span class="text-xs text-neutral-400">
+            <span class="text-xs text-neutral-500">
                 {{ isYouTube ? 'YouTube' : isVimeo ? 'Vimeo' : 'Video' }}
             </span>
             <a
@@ -50,7 +50,7 @@ const hasAudio = computed(() => !!props.sermon.audio_url)
                 :href="`https://www.youtube.com/watch?v=${sermon.provider_video_id}`"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-1 text-xs text-neutral-400 hover:text-brand-600 transition-colors"
+                class="inline-flex items-center gap-1 text-xs text-neutral-500 hover:text-brand-600 transition-colors"
             >
                 Watch on YouTube <ExternalLink class="w-3 h-3" />
             </a>

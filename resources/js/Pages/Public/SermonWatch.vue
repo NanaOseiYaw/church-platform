@@ -128,7 +128,7 @@ onUnmounted(() => {
                             </span>
                             <button
                                 type="button"
-                                class="ml-auto inline-flex items-center gap-1.5 text-xs font-medium text-neutral-400 hover:text-brand-600 transition-colors"
+                                class="ml-auto inline-flex items-center gap-1.5 text-xs font-medium text-neutral-500 hover:text-brand-600 transition-colors"
                                 @click="share"
                             >
                                 <Share2 class="w-3.5 h-3.5" /> Share
@@ -140,7 +140,7 @@ onUnmounted(() => {
                             v-if="sermon.description"
                             class="bg-neutral-50 rounded-2xl p-5 lg:p-6"
                         >
-                            <h2 class="text-xs font-bold uppercase tracking-widest text-neutral-400 mb-3 flex items-center gap-2">
+                            <h2 class="text-xs font-bold uppercase tracking-widest text-neutral-500 mb-3 flex items-center gap-2">
                                 <BookOpen class="w-3.5 h-3.5" /> About this sermon
                             </h2>
                             <p class="text-sm text-neutral-600 leading-relaxed whitespace-pre-line">
@@ -151,7 +151,7 @@ onUnmounted(() => {
 
                     <!-- ── Right: related sermons ──────────────────────────────── -->
                     <div v-if="related.length" class="lg:col-span-1">
-                        <h2 class="text-xs font-bold uppercase tracking-widest text-neutral-400 mb-4">
+                        <h2 class="text-xs font-bold uppercase tracking-widest text-neutral-500 mb-4">
                             {{ sermon.series ? 'More from this series' : 'More sermons' }}
                         </h2>
 

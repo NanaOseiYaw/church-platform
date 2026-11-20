@@ -10,6 +10,7 @@
 import { computed } from 'vue'
 import { Play } from 'lucide-vue-next'
 import type { PublicSermon } from '@/types'
+import { sermonHeadline } from '@/composables/useSermonTitle'
 
 const props = defineProps<{
     sermon: PublicSermon
@@ -19,14 +20,8 @@ const props = defineProps<{
 
 const text = computed(() => props.sermon.description?.trim() || props.fallbackText || '')
 
-// YouTube titles carry the whole livestream label, e.g.
-// "SELA HAMMAHLEKOTH || SUNDAY SERVICE || THE COP AMSTERDAM CENTRAL || 16 AUGUST 2026".
-// The banner shows the sermon's name — the part before the first separator —
-// because the date and speaker are already in the line underneath.
-const headline = computed(() => {
-    const first = props.sermon.title.split(/\s*(?:\|\||\||\s[–—]\s)\s*/).find(s => s.trim().length > 0)?.trim()
-    return first && first.length >= 3 ? first : props.sermon.title
-})
+// The sermon's name, without YouTube's "|| SUNDAY SERVICE || …" label.
+const headline = computed(() => sermonHeadline(props.sermon.title))
 
 // Big type only works while the title stays a few lines long and every word
 // fits on a line; a long title, or one long word, steps down a size instead.

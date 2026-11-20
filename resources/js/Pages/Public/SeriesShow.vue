@@ -111,7 +111,7 @@ function dateRange(item: { started_at: string | null; ended_at: string | null })
                         <p v-if="sermon.speaker" class="text-xs text-neutral-500 mb-2">
                             {{ sermon.speaker }}
                         </p>
-                        <p class="text-xs text-neutral-400">{{ sermon.preached_at }}</p>
+                        <p class="text-xs text-neutral-500">{{ sermon.preached_at }}</p>
                     </div>
                 </Link>
             </div>
@@ -119,8 +119,8 @@ function dateRange(item: { started_at: string | null; ended_at: string | null })
             <!-- Empty state -->
             <div v-else class="text-center py-20">
                 <Mic2 class="w-12 h-12 text-neutral-200 mx-auto mb-4" />
-                <p class="text-lg font-medium text-neutral-400">No sermons in this series yet</p>
-                <p class="text-sm text-neutral-300 mt-1">Check back soon for new content.</p>
+                <p class="text-lg font-medium text-neutral-500">No sermons in this series yet</p>
+                <p class="text-sm text-neutral-500 mt-1">Check back soon for new content.</p>
                 <Link href="/series" class="inline-flex items-center gap-1.5 text-sm text-brand-600 hover:text-brand-700 mt-4 transition-colors">
                     <ArrowLeft class="w-4 h-4" />
                     Back to all series

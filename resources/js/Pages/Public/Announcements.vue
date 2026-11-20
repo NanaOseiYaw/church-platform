@@ -87,7 +87,7 @@ const categoryColors: Record<string, any> = {
                                 Important
                             </span>
                         </div>
-                        <span class="text-xs text-neutral-400 shrink-0">{{ ann.date }}</span>
+                        <span class="text-xs text-neutral-500 shrink-0">{{ ann.date }}</span>
                     </div>
                     <h2 class="text-base font-semibold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors duration-200">
                         {{ ann.title }}
@@ -100,7 +100,7 @@ const categoryColors: Record<string, any> = {
                 </article>
 
                 <!-- Empty state -->
-                <div v-if="!filtered.length" class="text-center py-20 text-neutral-400">
+                <div v-if="!filtered.length" class="text-center py-20 text-neutral-500">
                     <p class="font-semibold mb-1">No announcements</p>
                     <p class="text-sm">Check back soon for updates.</p>
                 </div>

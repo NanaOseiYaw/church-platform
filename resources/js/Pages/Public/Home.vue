@@ -166,7 +166,7 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
 
                 <!-- Subhead + CTA side-by-side on desktop -->
                 <div class="grid md:grid-cols-[1fr_auto] gap-6 md:gap-12 items-end mb-10 reveal reveal-delay-2">
-                    <p class="text-base sm:text-lg text-white/45 leading-relaxed max-w-lg">
+                    <p class="text-base sm:text-lg text-white/75 leading-relaxed max-w-lg">
                         {{ heroDescription ?? church.description ?? 'A community united in faith, purpose, and love — welcoming all who seek to know God.' }}
                     </p>
                     <div class="flex flex-wrap items-center gap-3 shrink-0">
@@ -193,7 +193,7 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
                     <div v-if="stats.length > 0" class="flex flex-wrap gap-x-8 gap-y-3">
                         <div v-for="stat in stats" :key="stat.label" class="flex items-baseline gap-2">
                             <span class="font-display text-xl text-white">{{ stat.value }}</span>
-                            <span class="text-xs text-white/30">{{ stat.label }}</span>
+                            <span class="text-xs text-white/55">{{ stat.label }}</span>
                         </div>
                     </div>
                     <!--
@@ -214,7 +214,7 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
                         </div>
                         <AppButton href="/contact" variant="ghost" size="xs"
                             class="!text-white/85 hover:!text-white hover:!bg-white/15 !px-2 font-medium">
-                            Directions →
+                            Directions <ArrowRight class="w-3.5 h-3.5" aria-hidden="true" />
                         </AppButton>
                     </div>
                 </div>
@@ -268,7 +268,7 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
                         <h2 class="text-4xl md:text-5xl font-display text-white leading-tight mb-6">
                             {{ ministryHeading ?? 'Find your place in our community.' }}
                         </h2>
-                        <p class="text-white/45 text-lg leading-relaxed mb-8">
+                        <p class="text-white/70 text-lg leading-relaxed mb-8">
                             {{ ministryBody ?? "From worship to outreach, from youth to women's ministry — there is a place for every person in the family of God." }}
                         </p>
                         <AppButton href="/ministries" variant="primary">
@@ -284,7 +284,7 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
                             class="group rounded-2xl p-6 border border-white/8 bg-white/4 hover:bg-white/8 hover:-translate-y-1 transition-all duration-300 cursor-pointer"
                         >
                             <p class="text-white font-semibold mb-2">{{ ministry.name }}</p>
-                            <p class="text-white/35 text-sm leading-relaxed">{{ ministry.description }}</p>
+                            <p class="text-white/60 text-sm leading-relaxed">{{ ministry.description }}</p>
                         </div>
                     </div>
                 </div>
@@ -339,7 +339,7 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
                         </div>
                         <div>
                             <p class="text-sm font-semibold text-neutral-900">{{ t.name }}</p>
-                            <p class="text-xs text-neutral-400">Church Member</p>
+                            <p class="text-xs text-neutral-500">Church Member</p>
                         </div>
                     </div>
                 </div>
@@ -403,7 +403,7 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
                     <h2 class="text-4xl md:text-5xl font-display text-white leading-tight mb-5">
                         Can't join us in person?<br />Watch online.
                     </h2>
-                    <p class="text-white/40 leading-relaxed mb-8 text-lg">
+                    <p class="text-white/70 leading-relaxed mb-8 text-lg">
                         {{ livestreamCta ?? 'Experience our Sunday services from anywhere in the world. Same community, same presence, wherever you are.' }}
                     </p>
                     <div class="flex flex-wrap gap-3">

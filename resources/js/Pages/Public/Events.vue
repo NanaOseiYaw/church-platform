@@ -66,7 +66,7 @@ const filtered = computed(() =>
                     <CalendarDays class="w-7 h-7 text-neutral-300" />
                 </div>
                 <p class="font-semibold text-neutral-500 mb-1">No events in this category</p>
-                <p class="text-sm text-neutral-400">Check back soon for upcoming gatherings.</p>
+                <p class="text-sm text-neutral-500">Check back soon for upcoming gatherings.</p>
             </div>
         </SectionWrapper>
     </PublicLayout>

@@ -85,7 +85,7 @@ const uniqueSeries = computed(() => {
                 <h2 class="text-lg font-semibold text-neutral-900">
                     {{ activeSeries ?? 'Recent sermons' }}
                 </h2>
-                <p v-if="filtered.length" class="text-sm text-neutral-400">
+                <p v-if="filtered.length" class="text-sm text-neutral-500">
                     {{ filtered.length }} sermon{{ filtered.length !== 1 ? 's' : '' }}
                 </p>
             </div>

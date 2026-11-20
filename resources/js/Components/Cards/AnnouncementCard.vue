@@ -34,7 +34,7 @@ const categoryColors: Record<string, 'brand' | 'emerald' | 'amber' | 'rose' | 'b
             <AppBadge :color="categoryColors[announcement.category ?? ''] ?? 'neutral'">
                 {{ announcement.category }}
             </AppBadge>
-            <span class="text-xs text-neutral-400 shrink-0">{{ announcement.date }}</span>
+            <span class="text-xs text-neutral-500 shrink-0">{{ announcement.date }}</span>
         </div>
         <h3 class="font-semibold text-neutral-900 text-sm leading-snug mb-1.5 group-hover:text-brand-600 transition-colors">
             {{ announcement.title }}

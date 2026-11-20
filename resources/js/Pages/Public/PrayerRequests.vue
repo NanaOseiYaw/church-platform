@@ -101,7 +101,7 @@ function submit() {
                     <!-- Name (hidden when anonymous) -->
                     <div v-if="!form.is_anonymous">
                         <label class="block text-sm font-medium text-neutral-700 mb-1">
-                            Your Name <span class="text-neutral-400 font-normal">(optional)</span>
+                            Your Name <span class="text-neutral-500 font-normal">(optional)</span>
                         </label>
                         <input
                             v-model="form.name"
@@ -114,7 +114,7 @@ function submit() {
                     <!-- Email (hidden when anonymous) -->
                     <div v-if="!form.is_anonymous">
                         <label class="block text-sm font-medium text-neutral-700 mb-1">
-                            Email <span class="text-neutral-400 font-normal">(optional — for follow-up)</span>
+                            Email <span class="text-neutral-500 font-normal">(optional — for follow-up)</span>
                         </label>
                         <input
                             v-model="form.email"

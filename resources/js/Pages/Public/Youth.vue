@@ -423,7 +423,7 @@ onBeforeUnmount(() => {
                             </div>
                             <div>
                                 <p class="font-semibold text-neutral-900 text-sm">{{ t.name }}</p>
-                                <p class="text-xs text-neutral-400">{{ t.role }}</p>
+                                <p class="text-xs text-neutral-500">{{ t.role }}</p>
                             </div>
                         </figcaption>
                     </figure>
@@ -442,7 +442,7 @@ onBeforeUnmount(() => {
                         </div>
                         <div>
                             <p class="font-semibold text-neutral-900 text-sm capitalize">{{ leaderName }}</p>
-                            <p class="text-xs text-neutral-400">Youth Ministry · {{ church.name }}</p>
+                            <p class="text-xs text-neutral-500">Youth Ministry · {{ church.name }}</p>
                         </div>
                     </div>
                 </div>

@@ -110,6 +110,8 @@ class HomeController extends Controller
             ->get()
             ->map(fn (Sermon $s) => [
                 'id'        => $s->id,
+                // The card links to /sermons/{slug}; the watch page also accepts an id.
+                'slug'      => $s->slug ?? (string) $s->id,
                 'title'     => $s->title,
                 'speaker'   => $s->speaker ?? '',
                 'date'      => $s->preached_at?->format('M j, Y') ?? '',

@@ -128,12 +128,13 @@ const resolvedImage = computed<string | null>(() => {
                 <slot name="title">{{ title }}</slot>
             </h1>
 
-            <!-- Subtitle. Lifted over a photo — white/45 is legible on the flat
-                 gradient but too faint against image detail, even behind the scrim. -->
+            <!-- Subtitle. White/65 clears 4.5:1 on the flat dark gradient; over a
+                 photo it lifts further, because image detail eats contrast even
+                 behind the scrim. -->
             <p
                 v-if="subtitle"
                 class="mt-5 text-lg max-w-xl leading-relaxed reveal reveal-delay-2"
-                :class="resolvedImage ? 'text-white/75' : 'text-white/45'"
+                :class="resolvedImage ? 'text-white/75' : 'text-white/65'"
             >
                 {{ subtitle }}
             </p>

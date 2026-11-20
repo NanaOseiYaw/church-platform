@@ -103,7 +103,7 @@ const icons: Record<string, any> = {
                     <p class="text-sm text-neutral-600 leading-relaxed">
                         {{ value.body }}
                     </p>
-                    <p v-if="value.refs" class="mt-3 text-xs text-neutral-400">
+                    <p v-if="value.refs" class="mt-3 text-xs text-neutral-500">
                         {{ value.refs }}
                     </p>
                 </article>

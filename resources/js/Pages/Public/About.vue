@@ -121,7 +121,7 @@ const heroSubtitle = computed(() => {
                 <p class="mt-6 text-base text-white/70 leading-relaxed reveal reveal-delay-2">
                     {{ vision2028.aspiration }}
                 </p>
-                <p class="mt-4 text-sm text-white/50 leading-relaxed reveal reveal-delay-2">
+                <p class="mt-4 text-sm text-white/65 leading-relaxed reveal reveal-delay-2">
                     {{ vision2028.context }}
                 </p>
 
@@ -202,7 +202,7 @@ const heroSubtitle = computed(() => {
                 <h2 class="text-4xl md:text-5xl font-display text-white leading-tight mb-5 max-w-xl mx-auto">
                     Ready to become part of the family?
                 </h2>
-                <p class="text-white/45 text-lg mb-8">Visit us this Sunday and experience the community for yourself.</p>
+                <p class="text-white/70 text-lg mb-8">Visit us this Sunday and experience the community for yourself.</p>
                 <AppButton href="/contact" size="lg" variant="primary">
                     Plan Your Visit <ArrowRight class="w-4 h-4" />
                 </AppButton>

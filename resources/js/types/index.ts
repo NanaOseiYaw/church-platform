@@ -130,6 +130,7 @@ export interface Event {
 /** Used on the public Sermons page (static data, legacy shape). */
 export interface Sermon {
     id: number
+    slug?: string
     title: string
     speaker: string
     date: string

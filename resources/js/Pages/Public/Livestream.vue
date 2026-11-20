@@ -71,15 +71,15 @@ const props = defineProps<{
                             <Play class="w-9 h-9 text-white/50 ml-1" />
                         </div>
                         <p class="text-white/50 text-base mb-1">Stream is not currently live</p>
-                        <p class="text-white/25 text-sm">Join us online this Sunday!</p>
+                        <p class="text-white/60 text-sm">Join us online this Sunday!</p>
                     </div>
                 </div>
 
                 <!-- Next service info -->
                 <div v-if="!isLive" class="mt-8 text-center">
-                    <p class="text-white/35 text-xs uppercase tracking-widest mb-2">Next service</p>
+                    <p class="text-white/55 text-xs uppercase tracking-widest mb-2">Next service</p>
                     <h2 class="text-white font-semibold text-xl mb-1">{{ nextService.title }}</h2>
-                    <p class="text-white/40 text-sm">{{ nextService.date }} at {{ nextService.time }}</p>
+                    <p v-if="nextService.date" class="text-white/65 text-sm">{{ nextService.date }}<template v-if="nextService.time"> at {{ nextService.time }}</template></p>
                 </div>
             </div>
 
@@ -110,7 +110,7 @@ const props = defineProps<{
                     </div>
                     <div class="p-4">
                         <h3 class="font-semibold text-sm text-neutral-900 group-hover:text-brand-600 transition-colors mb-1">{{ stream.title }}</h3>
-                        <p class="text-xs text-neutral-400">{{ stream.date }}</p>
+                        <p class="text-xs text-neutral-500">{{ stream.date }}</p>
                     </div>
                 </article>
             </div>

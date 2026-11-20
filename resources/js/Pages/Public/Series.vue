@@ -75,7 +75,7 @@ function dateRange(item: { started_at: string | null; ended_at: string | null })
                     <div v-else class="mb-4" />
 
                     <!-- Footer -->
-                    <div class="flex items-center justify-between text-xs text-neutral-400 pt-4 border-t border-neutral-100">
+                    <div class="flex items-center justify-between text-xs text-neutral-500 pt-4 border-t border-neutral-100">
                         <span>{{ dateRange(series) }}</span>
                         <span class="font-medium text-neutral-600">
                             {{ series.sermon_count }} message{{ series.sermon_count !== 1 ? 's' : '' }}
@@ -87,8 +87,8 @@ function dateRange(item: { started_at: string | null; ended_at: string | null })
             <!-- Empty state -->
             <div v-else class="text-center py-20">
                 <BookOpen class="w-12 h-12 text-neutral-200 mx-auto mb-4" />
-                <p class="text-lg font-medium text-neutral-400">No series available yet</p>
-                <p class="text-sm text-neutral-300 mt-1">Check back soon for new teaching series.</p>
+                <p class="text-lg font-medium text-neutral-500">No series available yet</p>
+                <p class="text-sm text-neutral-500 mt-1">Check back soon for new teaching series.</p>
             </div>
         </SectionWrapper>
     </PublicLayout>

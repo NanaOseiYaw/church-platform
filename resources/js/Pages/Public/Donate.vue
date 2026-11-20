@@ -185,7 +185,7 @@ async function startCheckout() {
                             <Heart class="w-4 h-4 mr-2" />
                             Give Now — Secure Checkout
                         </AppButton>
-                        <p class="text-xs text-neutral-400 text-center mt-3">
+                        <p class="text-xs text-neutral-500 text-center mt-3">
                             Secured by Stripe · 256-bit SSL encryption
                         </p>
                     </template>

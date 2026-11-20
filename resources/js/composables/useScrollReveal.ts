@@ -1,27 +1,64 @@
-import { onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted } from 'vue'
 
+/**
+ * Fades `.reveal` elements up as they scroll into view.
+ *
+ * Content is visible by default. Only once this script is running, and able to
+ * bring things back, does it put `reveal-on` on <html>, which is what hides the
+ * not-yet-seen elements (see app.css). So if the script fails, the browser lacks
+ * IntersectionObserver, or the visitor has asked for reduced motion, the page
+ * simply shows everything instead of leaving sections blank.
+ *
+ * Elements that appear after the page loads (a filtered list, a panel opened
+ * later) are picked up too, rather than staying hidden forever.
+ */
 export function useScrollReveal() {
-    const elements = ref<Element[]>([])
+    let io: IntersectionObserver | null = null
+    let mo: MutationObserver | null = null
 
     onMounted(() => {
-        if (!('IntersectionObserver' in window)) return
+        const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+        // Automated browsers (screenshot, preview and testing tools) capture the
+        // page without scrolling, so they get it as-is rather than half blank.
+        const automated = navigator.webdriver === true
+        if (reduced || automated || !('IntersectionObserver' in window)) {
+            document.documentElement.classList.remove('reveal-on')
+            return
+        }
 
-        const observer = new IntersectionObserver(
+        io = new IntersectionObserver(
             (entries) => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
                         entry.target.classList.add('reveal-visible')
-                        observer.unobserve(entry.target)
+                        io?.unobserve(entry.target)
                     }
                 })
             },
             { threshold: 0.1, rootMargin: '0px 0px -48px 0px' },
         )
 
-        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el))
+        const watch = (root: ParentNode) => {
+            root.querySelectorAll('.reveal:not(.reveal-visible)').forEach((el) => io?.observe(el))
+        }
 
-        return () => observer.disconnect()
+        watch(document)
+
+        mo = new MutationObserver((records) => {
+            records.forEach((r) => r.addedNodes.forEach((node) => {
+                if (!(node instanceof Element)) return
+                if (node.matches('.reveal:not(.reveal-visible)')) io?.observe(node)
+                watch(node)
+            }))
+        })
+        mo.observe(document.body, { childList: true, subtree: true })
+
+        // Set last, in the same task as the first render, so nothing flashes.
+        document.documentElement.classList.add('reveal-on')
     })
 
-    return { elements }
+    onBeforeUnmount(() => {
+        io?.disconnect()
+        mo?.disconnect()
+    })
 }
