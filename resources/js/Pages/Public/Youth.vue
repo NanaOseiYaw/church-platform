@@ -2,23 +2,26 @@
 /**
  * Youth Ministry — a bespoke public page for the Church of Pentecost SaaS platform.
  *
- * Stays inside the platform shell: same navbar, footer, layout, fonts (DM Serif
- * Display + Inter) and Church of Pentecost palette. Energy comes from clean
- * typography, generous spacing, and restrained motion (Stripe / Apple / Linear) —
- * not from flashy effects or off-brand colour.
+ * Stays inside the platform shell: same navbar, footer, layout, font and
+ * Church of Pentecost palette. Energy comes from clean typography, generous
+ * spacing, and restrained motion — not from flashy effects or off-brand colour.
  *
  * Palette (locked): Dark Blue #1E5AA8 (brand-600) = primary + headings,
  * Light Blue #5AA9E6 (brand-400) = accents, Red #D62828 = minimal (live cue),
- * Gold #F2C94C = rare (testimonial stars), White = main background.
+ * White = main background.
+ *
+ * Only real content: no invented statistics, quotes or placeholder events.
+ * (Those were removed on 2026-11-27; add real ones back only with real data,
+ * and quotes only with the person's permission.)
  */
-import { ref, computed, onMounted, onBeforeUnmount, reactive } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { Link } from '@inertiajs/vue3'
 import PublicLayout from '@/Layouts/PublicLayout.vue'
 import EventCard from '@/Components/Cards/EventCard.vue'
 import { useChurch } from '@/composables/useChurch'
 import {
     ArrowRight, ChevronDown, Flame, BookOpen, Heart, Globe,
-    Sparkles, Users, Star, Quote, CalendarDays, MapPin,
+    Sparkles, Users, Star, CalendarDays, MapPin,
 } from 'lucide-vue-next'
 
 type PublicEvent = {
@@ -41,12 +44,6 @@ const props = defineProps<{
 
 const { church } = useChurch()
 
-const leaderName = computed(() => props.leader || 'our youth pastor')
-const leaderInitials = computed(() =>
-    (props.leader || 'Youth Ministry')
-        .split(/\s+/).slice(0, 2).map(w => w[0]?.toUpperCase() ?? '').join('')
-)
-
 /* ── Hero headline — gentle word fade (no flashy motion) ────────────────────── */
 // Short, single-word options only — different lengths must never wrap to a second
 // line on mobile (that would make the hero height jump each cycle).
@@ -54,38 +51,24 @@ const rotatingWords = ['alive', 'ablaze', 'free', 'sent']
 const wordIndex = ref(0)
 let wordTimer: number | undefined
 
-/* ── Events — real upcoming feed, with a curated fallback so it's never empty ── */
-const fallbackEvents: PublicEvent[] = [
-    { id: -1, title: 'Friday Night Worship', date: 'This Friday', time: '6:00 PM', location: 'Main Auditorium', category: 'Worship', image: null },
-    { id: -2, title: 'Youth Conference 2026', date: 'Next month', time: 'All day', location: 'Central Temple', category: 'Conference', image: null },
-    { id: -3, title: 'City Outreach Saturday', date: 'Last Sat / month', time: '9:00 AM', location: 'City Centre', category: 'Outreach', image: null },
-]
-const usingFallback = computed(() => !props.events || props.events.length === 0)
-const eventList = computed<PublicEvent[]>(() => (usingFallback.value ? fallbackEvents : props.events!))
+/* ── Events — the real upcoming feed only ───────────────────────────────────── */
+// No invented placeholder events: when nothing is scheduled the section says so.
+const eventList = computed<PublicEvent[]>(() => props.events ?? [])
 
-/* ── Live countdown ─ soonest real event, else next Friday 6 PM ─────────────── */
-function nextFridayEvening(): Date {
-    const d = new Date()
-    d.setHours(18, 0, 0, 0)
-    const day = d.getDay()
-    let delta = (5 - day + 7) % 7
-    if (delta === 0 && Date.now() > d.getTime()) delta = 7
-    d.setDate(d.getDate() + delta)
-    return d
-}
+/* ── Live countdown — only to a real, dated gathering ──────────────────────── */
 // The soonest upcoming event that has a real date — drives BOTH the countdown
 // clock and its label so they always refer to the same event.
 const nextEvent = computed(() => (props.events ?? []).find(e => e.start_at) ?? null)
-const target = computed(() => {
+const target = computed<Date | null>(() => {
     if (props.nextGathering) return new Date(props.nextGathering)
     if (nextEvent.value?.start_at) return new Date(nextEvent.value.start_at)
-    return nextFridayEvening()
+    return null
 })
-const countdownTitle = computed(() => nextEvent.value?.title ?? 'Friday Night Worship')
+const countdownTitle = computed(() => nextEvent.value?.title ?? 'Our next gathering')
 const nowTs = ref(Date.now())
 let clockTimer: number | undefined
 const countdown = computed(() => {
-    const diff = Math.max(0, target.value.getTime() - nowTs.value)
+    const diff = Math.max(0, (target.value?.getTime() ?? 0) - nowTs.value)
     const s = Math.floor(diff / 1000)
     return {
         days:    Math.floor(s / 86400),
@@ -103,28 +86,6 @@ const pillars = [
     { icon: Heart,    title: 'Belonging',    body: 'A family where you are known, missed when away, and never alone.' },
     { icon: Globe,    title: 'Mission',      body: 'Faith with feet — serving our city and carrying hope to the nations.' },
 ]
-
-/* ── Animated statistics — count up when scrolled into view ─────────────────── */
-const stats = reactive([
-    { label: 'Youth members', target: 250, suffix: '+', display: 0 },
-    { label: 'Events a year',  target: 40,  suffix: '+', display: 0 },
-    { label: 'Youth leaders',  target: 18,  suffix: '',  display: 0 },
-    { label: 'Active programs', target: 6,  suffix: '',  display: 0 },
-])
-const statsEl = ref<HTMLElement | null>(null)
-let statsStarted = false
-function runCounters() {
-    const duration = 1500
-    const start = performance.now()
-    const ease = (t: number) => 1 - Math.pow(1 - t, 3)
-    const tick = (n: number) => {
-        const p = Math.min(1, (n - start) / duration)
-        const e = ease(p)
-        stats.forEach(s => { s.display = Math.round(s.target * e) })
-        if (p < 1) requestAnimationFrame(tick)
-    }
-    requestAnimationFrame(tick)
-}
 
 /* ── Gallery — filterable grid with hover zoom ─────────────────────────────── */
 type Shot = { id: number; cat: string; label: string; icon: any; tall?: boolean }
@@ -150,34 +111,11 @@ const tileGradient = (id: number) => {
     return `linear-gradient(${a}deg, #0c2648 0%, #1e5aa8 55%, #5aa9e6 120%)`
 }
 
-/* ── Testimonies ───────────────────────────────────────────────────────────── */
-const testimonies = [
-    { name: 'Ama Boateng',   role: 'Age 19 · Worship team',   quote: 'I came once for a friend and never left. This is where I learned that faith could actually be the most exciting part of my life.' },
-    { name: 'Kwadwo Mensah', role: 'Age 22 · Media team',     quote: 'The leaders genuinely know me. I walked in shy and unsure — now I serve every week and lead my own small group.' },
-    { name: 'Efua Asante',   role: 'Age 17 · First-timer',    quote: 'Honestly? I expected boring. Instead I found real friends, real worship, and a God who actually meets me here.' },
-]
-const initials = (name: string) => name.split(/\s+/).slice(0, 2).map(w => w[0]?.toUpperCase()).join('')
-
 onMounted(() => {
     wordTimer = window.setInterval(() => {
         wordIndex.value = (wordIndex.value + 1) % rotatingWords.length
     }, 2600)
     clockTimer = window.setInterval(() => { nowTs.value = Date.now() }, 1000)
-
-    if (statsEl.value && 'IntersectionObserver' in window) {
-        const io = new IntersectionObserver((entries) => {
-            entries.forEach((e) => {
-                if (e.isIntersecting && !statsStarted) {
-                    statsStarted = true
-                    runCounters()
-                    io.disconnect()
-                }
-            })
-        }, { threshold: 0.35 })
-        io.observe(statsEl.value)
-    } else {
-        stats.forEach(s => { s.display = s.target })
-    }
 })
 onBeforeUnmount(() => {
     if (wordTimer) clearInterval(wordTimer)
@@ -290,21 +228,6 @@ onBeforeUnmount(() => {
             </div>
         </section>
 
-        <!-- ══════════════════ 3 · ANIMATED STATS ══════════════════ -->
-        <section ref="statsEl" class="bg-neutral-50 border-y border-neutral-100">
-            <div class="mx-auto max-w-7xl px-6 lg:px-8 py-16 md:py-20">
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-4">
-                    <div v-for="(s, i) in stats" :key="i"
-                         class="text-center reveal" :class="`reveal-delay-${Math.min(i + 1, 4)}`">
-                        <div class="font-display text-5xl sm:text-6xl text-brand-600 leading-none tabular-nums">
-                            {{ s.display }}<span class="text-brand-400">{{ s.suffix }}</span>
-                        </div>
-                        <div class="mt-3 text-sm text-neutral-500 font-medium">{{ s.label }}</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <!-- ══════════════════ 4 · EVENTS (+ countdown) ══════════════════ -->
         <section id="events" class="bg-white">
             <div class="mx-auto max-w-7xl px-6 lg:px-8 py-20 md:py-28">
@@ -320,8 +243,8 @@ onBeforeUnmount(() => {
                     </Link>
                 </div>
 
-                <!-- Compact countdown to the next gathering -->
-                <div class="mb-10 rounded-2xl bg-brand-600 overflow-hidden reveal">
+                <!-- Compact countdown — only when a real gathering is on the calendar -->
+                <div v-if="target" class="mb-10 rounded-2xl bg-brand-600 overflow-hidden reveal">
                     <div class="px-6 sm:px-8 py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
                         <div>
                             <div class="inline-flex items-center gap-2 mb-2">
@@ -349,11 +272,15 @@ onBeforeUnmount(() => {
                 </div>
 
                 <!-- Event cards (reuses the shared EventCard component) -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div v-if="eventList.length" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                     <div v-for="(ev, i) in eventList" :key="ev.id"
                          class="reveal" :class="`reveal-delay-${Math.min(i + 1, 4)}`">
-                        <EventCard :event="(ev as any)" :href="usingFallback ? '/events' : undefined" />
+                        <EventCard :event="(ev as any)" />
                     </div>
+                </div>
+                <div v-else class="rounded-2xl border border-neutral-100 bg-neutral-50 px-6 py-10 text-center">
+                    <p class="text-neutral-700 font-medium">No youth events are on the calendar right now.</p>
+                    <p class="mt-1 text-sm text-neutral-500">New dates are added regularly — the church calendar has everything coming up.</p>
                 </div>
             </div>
         </section>
@@ -395,57 +322,6 @@ onBeforeUnmount(() => {
                         </div>
                     </div>
                 </TransitionGroup>
-            </div>
-        </section>
-
-        <!-- ══════════════════ 6 · TESTIMONIES ══════════════════ -->
-        <section class="bg-white">
-            <div class="mx-auto max-w-7xl px-6 lg:px-8 py-20 md:py-28">
-                <div class="max-w-2xl mb-12 reveal">
-                    <div class="flex items-center gap-3 mb-5">
-                        <span class="text-xs font-semibold tracking-[0.25em] uppercase text-brand-500">In their words</span>
-                    </div>
-                    <h2 class="font-display text-4xl sm:text-5xl text-neutral-900 leading-tight">Stories from our young people.</h2>
-                </div>
-
-                <div class="grid md:grid-cols-3 gap-5">
-                    <figure v-for="(t, i) in testimonies" :key="t.name"
-                            class="flex flex-col bg-white border border-neutral-100 rounded-2xl p-7 hover:shadow-elevated hover:-translate-y-1 transition-all duration-300 reveal"
-                            :class="`reveal-delay-${Math.min(i + 1, 4)}`">
-                        <!-- Gold stars — a rare, intentional highlight -->
-                        <div class="flex items-center gap-0.5 mb-4">
-                            <Star v-for="n in 5" :key="n" class="w-4 h-4" style="color:#F2C94C;fill:#F2C94C" />
-                        </div>
-                        <blockquote class="text-neutral-600 leading-relaxed flex-1">“{{ t.quote }}”</blockquote>
-                        <figcaption class="flex items-center gap-3 mt-6 pt-6 border-t border-neutral-100">
-                            <div class="w-11 h-11 rounded-full gradient-brand flex items-center justify-center text-white text-sm font-semibold shrink-0">
-                                {{ initials(t.name) }}
-                            </div>
-                            <div>
-                                <p class="font-semibold text-neutral-900 text-sm">{{ t.name }}</p>
-                                <p class="text-xs text-neutral-500">{{ t.role }}</p>
-                            </div>
-                        </figcaption>
-                    </figure>
-                </div>
-
-                <!-- Leader feature quote -->
-                <div class="mt-12 rounded-3xl bg-brand-50 border border-brand-100 p-8 sm:p-12 reveal">
-                    <Quote class="w-9 h-9 text-brand-300 mb-5" />
-                    <blockquote class="font-display text-2xl sm:text-3xl text-neutral-900 leading-snug max-w-3xl">
-                        This generation isn't the church of tomorrow. They're
-                        <span class="gradient-text italic">the church right now</span> — and they're just getting started.
-                    </blockquote>
-                    <div class="flex items-center gap-3 mt-7">
-                        <div class="w-11 h-11 rounded-full gradient-brand flex items-center justify-center text-white text-sm font-semibold shrink-0">
-                            {{ leaderInitials }}
-                        </div>
-                        <div>
-                            <p class="font-semibold text-neutral-900 text-sm capitalize">{{ leaderName }}</p>
-                            <p class="text-xs text-neutral-500">Youth Ministry · {{ church.name }}</p>
-                        </div>
-                    </div>
-                </div>
             </div>
         </section>
 
