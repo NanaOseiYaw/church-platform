@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import PublicLayout from '@/Layouts/PublicLayout.vue'
 import SectionWrapper from '@/Components/UI/SectionWrapper.vue'
+import PageHero from '@/Components/UI/PageHero.vue'
 import { Link } from '@inertiajs/vue3'
 import { ArrowLeft, Play, Mic2 } from 'lucide-vue-next'
+import { sermonHeadline } from '@/composables/useSermonTitle'
 
 // ── Props ──────────────────────────────────────────────────────────────────────
 
@@ -43,31 +45,26 @@ function dateRange(item: { started_at: string | null; ended_at: string | null })
         :og-image="series.cover_image ?? null"
     >
 
-        <!-- ── Dark hero header ──────────────────────────────────────────────── -->
-        <div class="bg-neutral-950 text-white">
-            <div class="mx-auto max-w-7xl px-6 lg:px-8 pt-20 pb-12">
-
-                <!-- Back link -->
-                <Link href="/series" class="inline-flex items-center gap-1.5 text-sm text-neutral-400 hover:text-white mb-6 transition-colors">
-                    <ArrowLeft class="w-4 h-4" />
-                    All series
-                </Link>
-
-                <p class="text-xs font-bold tracking-[0.2em] uppercase text-brand-400 mb-3">Teaching Series</p>
-                <h1 class="text-4xl md:text-5xl font-display text-white leading-tight mb-4">
-                    {{ series.title }}
-                </h1>
-                <p v-if="series.description" class="text-lg text-neutral-400 max-w-2xl mb-3">
-                    {{ series.description }}
+        <!-- The series' own cover image when it has one, otherwise the site default. -->
+        <PageHero
+            eyebrow="Teaching Series"
+            :title="series.title"
+            :subtitle="series.description ?? undefined"
+            :image="series.cover_image ?? undefined"
+        >
+            <template #actions>
+                <p class="text-sm text-white/70">
+                    <template v-if="dateRange(series)">{{ dateRange(series) }} &middot; </template>{{ sermons.length }} message{{ sermons.length !== 1 ? 's' : '' }}
                 </p>
-                <p v-if="dateRange(series)" class="text-sm text-neutral-500">
-                    {{ dateRange(series) }} &middot; {{ sermons.length }} message{{ sermons.length !== 1 ? 's' : '' }}
-                </p>
-            </div>
-        </div>
+            </template>
+        </PageHero>
 
         <!-- ── Sermons grid ──────────────────────────────────────────────────── -->
         <SectionWrapper bg="white">
+            <Link href="/series" class="inline-flex items-center gap-1.5 text-sm text-brand-600 hover:text-brand-700 font-medium mb-8 transition-colors">
+                <ArrowLeft class="w-4 h-4" aria-hidden="true" />
+                All series
+            </Link>
 
             <div v-if="sermons.length" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 <Link
@@ -81,7 +78,8 @@ function dateRange(item: { started_at: string | null; ended_at: string | null })
                         <img
                             v-if="sermon.thumbnail"
                             :src="sermon.thumbnail"
-                            :alt="sermon.title"
+                            alt=""
+                            loading="lazy"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         />
                         <div v-else class="w-full h-full flex items-center justify-center bg-neutral-900">
@@ -105,8 +103,8 @@ function dateRange(item: { started_at: string | null; ended_at: string | null })
 
                     <!-- Card body -->
                     <div class="p-4">
-                        <h3 class="text-sm font-semibold text-neutral-900 group-hover:text-brand-700 transition-colors leading-snug mb-1 line-clamp-2">
-                            {{ sermon.title }}
+                        <h3 class="text-sm font-semibold text-neutral-900 group-hover:text-brand-700 transition-colors leading-snug mb-1 line-clamp-2" :title="sermon.title">
+                            {{ sermonHeadline(sermon.title) }}
                         </h3>
                         <p v-if="sermon.speaker" class="text-xs text-neutral-500 mb-2">
                             {{ sermon.speaker }}

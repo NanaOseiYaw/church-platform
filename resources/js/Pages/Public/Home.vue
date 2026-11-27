@@ -277,7 +277,7 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
                         </AppButton>
                     </div>
 
-                    <div class="grid grid-cols-2 gap-3 reveal reveal-delay-2">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 reveal reveal-delay-2">
                         <div
                             v-for="ministry in ministryHighlights"
                             :key="ministry.name"

@@ -6,6 +6,7 @@ import SermonCard from '@/Components/Sermons/SermonCard.vue'
 import { ArrowLeft, Clock, Calendar, BookOpen, Share2 } from 'lucide-vue-next'
 import { onMounted, onUnmounted } from 'vue'
 import type { PublicSermon } from '@/types'
+import { sermonHeadline } from '@/composables/useSermonTitle'
 
 const props = defineProps<{
     sermon:  PublicSermon
@@ -80,7 +81,7 @@ onUnmounted(() => {
                     Sermons
                 </a>
                 <span class="text-neutral-700">/</span>
-                <span class="text-neutral-300 truncate">{{ sermon.title }}</span>
+                <span class="text-neutral-300 truncate">{{ sermonHeadline(sermon.title) }}</span>
             </div>
         </div>
 
@@ -109,8 +110,8 @@ onUnmounted(() => {
                         </p>
 
                         <!-- Title -->
-                        <h1 class="text-2xl lg:text-3xl font-bold text-neutral-900 leading-tight mb-4">
-                            {{ sermon.title }}
+                        <h1 class="text-2xl lg:text-3xl font-display text-neutral-900 leading-tight mb-4">
+                            {{ sermonHeadline(sermon.title) }}
                         </h1>
 
                         <!-- Meta row -->

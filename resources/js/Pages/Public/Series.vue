@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import PublicLayout from '@/Layouts/PublicLayout.vue'
 import SectionWrapper from '@/Components/UI/SectionWrapper.vue'
+import PageHero from '@/Components/UI/PageHero.vue'
 import { Link } from '@inertiajs/vue3'
 import { useChurch } from '@/composables/useChurch'
 import { BookOpen } from 'lucide-vue-next'
@@ -32,18 +33,11 @@ function dateRange(item: { started_at: string | null; ended_at: string | null })
 <template>
     <PublicLayout title="Sermon Series" :description="`Browse sermon series and teaching collections at ${church.name}.`">
 
-        <!-- ── Dark hero header ──────────────────────────────────────────────── -->
-        <div class="bg-neutral-950 text-white">
-            <div class="mx-auto max-w-7xl px-6 lg:px-8 pt-20 pb-12">
-                <p class="text-xs font-bold tracking-[0.2em] uppercase text-brand-400 mb-3">Teaching Series</p>
-                <h1 class="text-4xl md:text-5xl font-display text-white leading-tight mb-4">
-                    Sermon Series
-                </h1>
-                <p class="text-lg text-neutral-400 max-w-2xl">
-                    Explore in-depth teaching series from our church.
-                </p>
-            </div>
-        </div>
+        <PageHero
+            eyebrow="Teaching Series"
+            title="Sermon Series"
+            subtitle="Explore in-depth teaching series from our church."
+        />
 
         <!-- ── Series grid ───────────────────────────────────────────────────── -->
         <SectionWrapper bg="white">
