@@ -140,12 +140,14 @@ onUnmounted(() => {
 
 <template>
     <!--
-        Navbar background is always solid brand-600 (set by the church's primary colour).
+        The station strip: deep brand blue (brand-900, derived from the church's
+        primary colour) over a signal-yellow rule, so it separates from the
+        brand-600 sign panels that open the pages beneath it.
         Scrolling only adds a drop-shadow for elevation context.
         Text is always white — safe contrast regardless of brand colour.
     -->
     <header
-        class="fixed top-0 inset-x-0 z-50 bg-brand-600 transition-shadow duration-300"
+        class="fixed top-0 inset-x-0 z-50 bg-brand-900 border-b-4 border-signal transition-shadow duration-300"
         :class="scrolled ? 'shadow-md' : 'shadow-none'"
     >
         <nav class="mx-auto max-w-7xl px-6 lg:px-8 h-16 flex items-center justify-between">

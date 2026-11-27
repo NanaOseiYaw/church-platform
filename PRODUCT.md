@@ -59,16 +59,17 @@ level (nothing COP-specific hard-coded where a tenant setting belongs).
 
 Decided by the user for the current tenant (COP Amsterdam):
 
-- Church of Pentecost official blues as the brand colours.
-- Typeface: Helvetica / Arial system stack, matching what piwcdenhaag.com renders.
-- Small uppercase eyebrow labels above section headings stay — the user asked for
-  them back after they were removed once.
+- **Binding:** Church of Pentecost official blues as the brand colours.
+- **Open in a redesign** (user, 2026-11-27: "if it can be better, don't mind my other
+  choices except the COP blues"): the current Helvetica / Arial stack and the small
+  uppercase labels above headings. Both are the incumbent look, not commitments.
 - The denomination's own language is used as-is: "Possessing the Nations", Vision 2028,
   the eleven tenets, core values.
 
 ## Evidence on Hand
 
-- Real: synced YouTube sermons; the church's mission/vision and Vision 2028 copy;
+- Real: the church has **lots of photos and video** of services, people and events
+  (user, 2026-11-27) — to be supplied for the redesign; synced YouTube sermons; the church's mission/vision and Vision 2028 copy;
   tenet and core-value artwork in `public/images/tenets` and `public/images/core-values`;
   homepage hero video.
 - Pending from the church: Instagram token; ministry card photos; a real address and
@@ -81,7 +82,9 @@ Decided by the user for the current tenant (COP Amsterdam):
 
 ## Product Principles
 
-1. **A newcomer's first visit is the goal.** When the time, place and welcome compete
+1. **A newcomer's first visit is the goal.** The first thing they should come away
+   believing is that God is moving here: alive, Spirit-filled worship and preaching.
+   When the time, place and welcome compete
    with anything else for attention, they win.
 2. **Only true things.** No invented numbers, people, quotes or events; empty is
    better than fake.
