@@ -116,8 +116,6 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
             :class="props.heroImage ? '' : 'gradient-dark-mesh'"
             :style="props.heroImage ? { backgroundImage: `url(${props.heroImage})`, backgroundSize: 'cover', backgroundPosition: 'center' } : {}"
         >
-            <!-- Top accent line -->
-            <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-500/40 to-transparent" aria-hidden="true"></div>
             <!-- Background video, under the same scrim as the image. Decorative: hidden
                  from assistive technology and kept out of the tab order. -->
             <video
@@ -154,8 +152,8 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
                         </span>
                     </div>
                     <div v-if="props.hasLivestream && sectionVisibility.livestream" class="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-3.5 py-1.5 shrink-0">
-                        <span class="w-1.5 h-1.5 bg-rose-500 rounded-full animate-pulse shrink-0"></span>
-                        <span class="text-xs text-white/50 whitespace-nowrap">Live every {{ mainServiceDay }}</span>
+                        <span class="w-1.5 h-1.5 bg-brand-300 rounded-full shrink-0" aria-hidden="true"></span>
+                        <span class="text-xs text-white/75 whitespace-nowrap">Live every {{ mainServiceDay }}</span>
                     </div>
                 </div>
 
@@ -348,7 +346,6 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
 
         <!-- ── Ministry Highlights ────────────────────────────────────────────── -->
         <section v-if="ministryHighlights.length > 0 && sectionVisibility.ministry" class="gradient-dark-mesh py-24 md:py-32 relative overflow-hidden">
-            <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-500/20 to-transparent" aria-hidden="true"></div>
             <div class="relative mx-auto max-w-7xl px-6 lg:px-8">
                 <div class="grid lg:grid-cols-2 gap-16 items-center">
                     <div class="reveal">
@@ -456,13 +453,12 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
         <section v-if="props.hasLivestream && sectionVisibility.livestream" class="gradient-dark-mesh relative overflow-hidden">
             <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
                 <div class="absolute inset-0" style="background: radial-gradient(ellipse 55% 65% at 85% 50%, rgba(30,90,168,0.22) 0%, transparent 70%);"></div>
-                <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-500/20 to-transparent"></div>
             </div>
             <div class="relative mx-auto max-w-7xl px-6 lg:px-8 py-24 md:py-32 grid lg:grid-cols-2 gap-12 items-center">
                 <div>
                     <div class="inline-flex items-center gap-2.5 bg-white/8 border border-white/10 rounded-full px-4 py-2 mb-6">
-                        <span class="w-2 h-2 bg-rose-500 rounded-full animate-pulse"></span>
-                        <span class="text-white/60 text-sm">Live Every {{ mainServiceDay }}</span>
+                        <span class="w-2 h-2 bg-brand-300 rounded-full" aria-hidden="true"></span>
+                        <span class="text-white/75 text-sm">Live every {{ mainServiceDay }}</span>
                     </div>
                     <h2 class="text-4xl md:text-5xl font-display text-white leading-tight mb-5">
                         Can't join us in person?<br />Watch online.

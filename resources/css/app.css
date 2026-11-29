@@ -115,7 +115,7 @@ body {
 }
 .reveal-on .reveal:not(.reveal-visible) {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(12px);
 }
 @media print {
     .reveal-on .reveal:not(.reveal-visible) { opacity: 1; transform: none; }

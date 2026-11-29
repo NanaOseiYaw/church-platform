@@ -40,6 +40,19 @@ class HandleInertiaRequests extends Middleware
                 ->mapWithKeys(fn ($p) => [$p['path'] => $p['key']])
                 ->all(),
 
+            // Whether a livestream is set up at all, and whether an admin has marked
+            // it live right now. The nav only shows "Live" when one exists, and only
+            // pulses its dot while it is actually on air.
+            'livestream' => (function () use ($church) {
+                $ls      = $church?->settings['livestream'] ?? [];
+                $enabled = ! empty($ls['embed_url']) || ! empty($ls['stream_url']);
+
+                return [
+                    'enabled' => $enabled,
+                    'live'    => $enabled && (bool) ($ls['auto_live'] ?? false),
+                ];
+            })(),
+
             'church' => $church ? [
                 'name'           => $church->name,
                 'tagline'        => $church->tagline ?? config('church.tagline', 'A Place to Belong'),

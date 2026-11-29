@@ -10,6 +10,9 @@ const { church } = useChurch()
 const tenant     = useTenantStore()
 const page       = usePage()
 const authUser   = computed(() => (page.props as any).auth?.user ?? null)
+const livestream = computed<{ enabled: boolean; live: boolean }>(
+    () => (page.props as any).livestream ?? { enabled: false, live: false },
+)
 
 const mobileOpen = ref(false)
 // Scroll only adds a shadow for elevation — the brand-600 background is always solid
@@ -255,23 +258,24 @@ onUnmounted(() => {
                     Sign In
                 </AppButton>
 
-                <!-- Live indicator -->
+                <!-- Live: only when a stream is set up; the dot only while it is on air. -->
                 <AppButton
+                    v-if="livestream.enabled"
                     href="/live"
                     variant="ghost"
                     size="sm"
                     class="!text-white/75 hover:!text-white hover:!bg-white/12 gap-2"
                 >
-                    <span class="w-2 h-2 bg-rose-400 rounded-full animate-pulse shrink-0"></span>
-                    Live
+                    <span v-if="livestream.live" class="w-2 h-2 bg-rose-400 rounded-full motion-safe:animate-pulse shrink-0" aria-hidden="true"></span>
+                    {{ livestream.live ? 'Live now' : 'Live' }}
                 </AppButton>
 
-                <!-- Give — inverted: white bg + brand text for max contrast -->
+                <!-- Give: outlined, so it is easy to find without outshouting the visit. -->
                 <AppButton
                     href="/give"
                     size="sm"
                     variant="ghost"
-                    class="!bg-white !text-brand-700 hover:!bg-brand-50 font-semibold"
+                    class="!border !border-white/35 !text-white hover:!bg-white/12 hover:!border-white/60 font-semibold"
                 >
                     Give
                 </AppButton>
@@ -374,19 +378,20 @@ onUnmounted(() => {
                         </AppButton>
                         <div class="flex gap-2">
                             <AppButton
+                                v-if="livestream.enabled"
                                 href="/live"
                                 variant="ghost"
                                 size="sm"
                                 class="flex-1 !text-white/75 hover:!text-white hover:!bg-white/10"
                             >
-                                <span class="w-2 h-2 bg-rose-400 rounded-full animate-pulse"></span>
-                                Watch Live
+                                <span v-if="livestream.live" class="w-2 h-2 bg-rose-400 rounded-full motion-safe:animate-pulse" aria-hidden="true"></span>
+                                {{ livestream.live ? 'Watch live now' : 'Watch Live' }}
                             </AppButton>
                             <AppButton
                                 href="/give"
                                 size="sm"
                                 variant="ghost"
-                                class="flex-1 !bg-white !text-brand-700 hover:!bg-brand-50 font-semibold"
+                                class="flex-1 !border !border-white/35 !text-white hover:!bg-white/12 font-semibold"
                             >
                                 Give
                             </AppButton>
