@@ -533,10 +533,11 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
                     </div>
                 </dl>
 
-                <div class="flex flex-wrap justify-center gap-3">
+                <!-- Equal full-width buttons on a phone, side by side from small tablets up. -->
+                <div class="mx-auto flex max-w-xl flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
                     <AppButton href="/contact" size="lg" variant="primary">
                         Get In Touch
-                        <ArrowRight class="w-4 h-4" />
+                        <ArrowRight class="w-4 h-4" aria-hidden="true" />
                     </AppButton>
                     <AppButton href="/about" size="lg" variant="outline">
                         Learn About Us

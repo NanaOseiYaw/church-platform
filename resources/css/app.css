@@ -72,6 +72,14 @@
 /* ── Base ──────────────────────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+    html, html.scroll-smooth { scroll-behavior: auto; }
+}
+/* Selected text in the church's own blue rather than the browser default. */
+::selection {
+    background-color: var(--color-brand-200);
+    color: var(--color-brand-900);
+}
 body {
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;

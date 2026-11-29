@@ -15,7 +15,7 @@ const links = computed(() => ({
 </script>
 
 <template>
-    <footer class="bg-neutral-950 text-neutral-400">
+    <footer class="bg-brand-900 text-brand-200">
         <div class="mx-auto max-w-7xl px-6 lg:px-8 pt-16 pb-8">
             <!-- Top grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
@@ -33,10 +33,10 @@ const links = computed(() => ({
                         </div>
                         <span class="font-semibold text-white text-sm">{{ church.name }}</span>
                     </div>
-                    <p v-if="church.tagline" class="text-sm leading-relaxed text-neutral-400 mb-6 max-w-xs">
+                    <p v-if="church.tagline" class="text-sm leading-relaxed text-brand-200 mb-6 max-w-xs">
                         {{ church.tagline }}.
                     </p>
-                    <p v-else-if="church.description" class="text-sm leading-relaxed text-neutral-400 mb-6 max-w-xs">
+                    <p v-else-if="church.description" class="text-sm leading-relaxed text-brand-200 mb-6 max-w-xs">
                         {{ church.description }}
                     </p>
 
@@ -44,15 +44,15 @@ const links = computed(() => ({
                     <!-- Contact info: each line only when Settings → Contact holds a real value. -->
                     <div v-if="contact.address || contact.phone || contact.email" class="space-y-2 text-sm">
                         <div v-if="contact.address" class="flex items-start gap-2.5">
-                            <MapPin class="w-4 h-4 mt-0.5 text-neutral-500 shrink-0" aria-hidden="true" />
+                            <MapPin class="w-4 h-4 mt-0.5 text-brand-300 shrink-0" aria-hidden="true" />
                             <a :href="contact.mapsUrl!" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">{{ contact.address }}</a>
                         </div>
                         <div v-if="contact.phone" class="flex items-center gap-2.5">
-                            <Phone class="w-4 h-4 text-neutral-500 shrink-0" aria-hidden="true" />
+                            <Phone class="w-4 h-4 text-brand-300 shrink-0" aria-hidden="true" />
                             <a :href="`tel:${contact.phone.replace(/\s+/g, '')}`" class="hover:text-white transition-colors">{{ contact.phone }}</a>
                         </div>
                         <div v-if="contact.email" class="flex items-center gap-2.5">
-                            <Mail class="w-4 h-4 text-neutral-500 shrink-0" aria-hidden="true" />
+                            <Mail class="w-4 h-4 text-brand-300 shrink-0" aria-hidden="true" />
                             <a :href="`mailto:${contact.email}`" class="hover:text-white transition-colors">{{ contact.email }}</a>
                         </div>
                     </div>
@@ -60,7 +60,7 @@ const links = computed(() => ({
 
                 <!-- Link columns -->
                 <div v-for="(items, group) in links" :key="group">
-                    <h3 class="text-xs font-semibold uppercase tracking-widest text-neutral-300 mb-4">{{ group }}</h3>
+                    <h3 class="text-xs font-semibold uppercase tracking-widest text-white mb-4">{{ group }}</h3>
                     <ul class="space-y-2.5">
                         <li v-for="item in items" :key="item.href">
                             <Link :href="item.href" class="text-sm hover:text-white transition-colors">
@@ -72,8 +72,8 @@ const links = computed(() => ({
             </div>
 
             <!-- Bottom bar -->
-            <div class="border-t border-neutral-800 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <p class="text-xs text-neutral-400">
+            <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-xs text-brand-200">
                     &copy; {{ new Date().getFullYear() }} {{ church.name }}. All rights reserved.
                 </p>
 
@@ -83,7 +83,7 @@ const links = computed(() => ({
                         v-if="church.socials.facebook"
                         :href="church.socials.facebook"
                         target="_blank" rel="noopener"
-                        class="w-8 h-8 rounded-lg bg-neutral-900 flex items-center justify-center hover:bg-neutral-800 hover:text-white transition-all"
+                        class="w-11 h-11 rounded-lg bg-white/8 flex items-center justify-center hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors"
                         aria-label="Facebook"
                     >
                         <Facebook class="w-3.5 h-3.5" />
@@ -92,7 +92,7 @@ const links = computed(() => ({
                         v-if="church.socials.instagram"
                         :href="church.socials.instagram"
                         target="_blank" rel="noopener"
-                        class="w-8 h-8 rounded-lg bg-neutral-900 flex items-center justify-center hover:bg-neutral-800 hover:text-white transition-all"
+                        class="w-11 h-11 rounded-lg bg-white/8 flex items-center justify-center hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors"
                         aria-label="Instagram"
                     >
                         <Instagram class="w-3.5 h-3.5" />
@@ -101,7 +101,7 @@ const links = computed(() => ({
                         v-if="church.socials.youtube"
                         :href="church.socials.youtube"
                         target="_blank" rel="noopener"
-                        class="w-8 h-8 rounded-lg bg-neutral-900 flex items-center justify-center hover:bg-neutral-800 hover:text-white transition-all"
+                        class="w-11 h-11 rounded-lg bg-white/8 flex items-center justify-center hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors"
                         aria-label="YouTube"
                     >
                         <Youtube class="w-3.5 h-3.5" />
@@ -110,7 +110,7 @@ const links = computed(() => ({
                         v-if="church.socials.twitter"
                         :href="church.socials.twitter"
                         target="_blank" rel="noopener"
-                        class="w-8 h-8 rounded-lg bg-neutral-900 flex items-center justify-center hover:bg-neutral-800 hover:text-white transition-all"
+                        class="w-11 h-11 rounded-lg bg-white/8 flex items-center justify-center hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors"
                         aria-label="Twitter / X"
                     >
                         <Twitter class="w-3.5 h-3.5" />
@@ -119,7 +119,7 @@ const links = computed(() => ({
                         v-if="church.socials.tiktok"
                         :href="church.socials.tiktok"
                         target="_blank" rel="noopener"
-                        class="w-8 h-8 rounded-lg bg-neutral-900 flex items-center justify-center hover:bg-neutral-800 hover:text-white transition-all"
+                        class="w-11 h-11 rounded-lg bg-white/8 flex items-center justify-center hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors"
                         aria-label="TikTok"
                     >
                         <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -130,7 +130,7 @@ const links = computed(() => ({
                         v-if="church.socials.linkedin"
                         :href="church.socials.linkedin"
                         target="_blank" rel="noopener"
-                        class="w-8 h-8 rounded-lg bg-neutral-900 flex items-center justify-center hover:bg-neutral-800 hover:text-white transition-all"
+                        class="w-11 h-11 rounded-lg bg-white/8 flex items-center justify-center hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors"
                         aria-label="LinkedIn"
                     >
                         <Linkedin class="w-3.5 h-3.5" />
@@ -139,7 +139,7 @@ const links = computed(() => ({
                         v-if="church.socials.spotify"
                         :href="church.socials.spotify"
                         target="_blank" rel="noopener"
-                        class="w-8 h-8 rounded-lg bg-neutral-900 flex items-center justify-center hover:bg-neutral-800 hover:text-white transition-all"
+                        class="w-11 h-11 rounded-lg bg-white/8 flex items-center justify-center hover:bg-white/15 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors"
                         aria-label="Spotify"
                     >
                         <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
