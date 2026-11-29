@@ -33,8 +33,8 @@ class ChurchSeeder extends Seeder
                 'primary_color' => '#1E5AA8',
                 'timezone'      => 'Europe/Amsterdam',
                 'language'      => 'en',
-                // TODO: replace with the real Amsterdam assembly's address/phone/email before seeding production.
-                'address'       => 'TODO: Street address, Amsterdam, Netherlands',
+                'address'       => 'Kempering 58, 1104 KE Amsterdam',
+                // Real phone still to come from the church; placeholders are never shown publicly.
                 'phone'         => 'TODO: +31 6 00 000 000',
                 'email'         => 'info@copamsterdam.nl',
                 'service_times' => [
