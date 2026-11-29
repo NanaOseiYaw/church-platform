@@ -1,16 +1,23 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Link } from '@inertiajs/vue3'
+import { Link, usePage } from '@inertiajs/vue3'
 import { useChurch } from '@/composables/useChurch'
 import { useTenantStore } from '@/stores/useTenantStore'
 import { MapPin, Phone, Mail, Facebook, Instagram, Youtube, Twitter, Linkedin } from 'lucide-vue-next'
 
 const { church, contact } = useChurch()
 const tenant = useTenantStore()
+const page = usePage()
+
+// Same rule as the navbar: no "Watch Live" link when no stream is set up,
+// since it would lead to a page with nothing to watch.
+const livestreamEnabled = computed(() => (page.props as any).livestream?.enabled === true)
+const visible = (items: { label: string; href: string }[] = []) =>
+    items.filter(item => livestreamEnabled.value || item.href !== '/live')
 
 const links = computed(() => ({
-    'Explore': church.value.footerNav.explore_links,
-    'Connect': church.value.footerNav.connect_links,
+    'Explore': visible(church.value.footerNav.explore_links),
+    'Connect': visible(church.value.footerNav.connect_links),
 }))
 </script>
 

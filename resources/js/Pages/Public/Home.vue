@@ -213,15 +213,15 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
                                 <li
                                     v-for="service in serviceTimes"
                                     :key="service.day"
-                                    class="flex items-center gap-2 text-sm sm:text-base"
+                                    class="flex items-center gap-2.5 text-base sm:text-lg"
                                 >
-                                    <Calendar class="w-4 h-4 text-brand-300 shrink-0" aria-hidden="true" />
+                                    <Calendar class="w-[1.1em] h-[1.1em] text-brand-300 shrink-0" aria-hidden="true" />
                                     <span class="font-semibold text-white">{{ service.day }}</span>
-                                    <span class="whitespace-nowrap text-white/80">{{ (service.times ?? []).join(' · ') }}</span>
+                                    <span class="whitespace-nowrap text-white">{{ (service.times ?? []).join(' · ') }}</span>
                                 </li>
                             </ul>
-                            <p v-if="contact.address" class="flex items-start gap-2 text-sm sm:text-base text-white/80">
-                                <MapPin class="mt-0.5 w-4 h-4 text-brand-300 shrink-0" aria-hidden="true" />
+                            <p v-if="contact.address" class="flex items-start gap-2.5 text-base sm:text-lg text-white/90">
+                                <MapPin class="mt-[0.2em] w-[1.1em] h-[1.1em] text-brand-300 shrink-0" aria-hidden="true" />
                                 <span>{{ contact.address }}</span>
                             </p>
                         </div>
