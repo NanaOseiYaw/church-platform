@@ -28,10 +28,16 @@ const mapsUrl = computed(() =>
     address.value ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address.value)}` : null,
 )
 
+// A link can suggest a subject (?subject=…), e.g. the homepage's
+// "Let us know you're coming". The visitor can still change it.
+const suggestedSubject = typeof window !== 'undefined'
+    ? (new URLSearchParams(window.location.search).get('subject') ?? '').trim().slice(0, 200)
+    : ''
+
 const form = useForm({
     name:    '',
     email:   '',
-    subject: '',
+    subject: suggestedSubject,
     message: '',
 })
 

@@ -57,6 +57,8 @@ class HomeController extends Controller
             'heroImage'          => $homepageSettings['hero_image']       ?? null,
             // Optional background video; heroImage doubles as its poster frame.
             'heroVideo'          => $homepageSettings['hero_video']       ?? null,
+            // "What to expect" answers for first-time visitors; only answered ones.
+            'visitInfo'          => \App\Support\VisitInfo::forDisplay($homepageSettings['visit'] ?? []),
             'hasLivestream'      => !empty($lsSettings['embed_url']) || !empty($lsSettings['stream_url']),
             // Stats and testimonials come from Settings → Homepage; empty = section hidden
             'stats'              => $homepageSettings['stats']        ?? [],

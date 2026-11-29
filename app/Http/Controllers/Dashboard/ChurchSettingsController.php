@@ -826,6 +826,7 @@ class ChurchSettingsController extends Controller
                 'testimonials_subtitle' => $settings['testimonials_subtitle'] ?? null,
                 'livestream_cta'       => $settings['livestream_cta']       ?? null,
                 'sermons_page_subtitle' => $settings['sermons_page_subtitle'] ?? null,
+                'visit'                => \App\Support\VisitInfo::all($settings['visit'] ?? []),
                 // Merged over the defaults so a section added later (instagram)
                 // shows its real state — on — for churches that saved before it
                 // existed, instead of a switch that reads off while it is on.
@@ -862,6 +863,12 @@ class ChurchSettingsController extends Controller
             'testimonials_subtitle' => ['nullable', 'string', 'max:200'],
             'livestream_cta'        => ['nullable', 'string', 'max:200'],
             'sermons_page_subtitle' => ['nullable', 'string', 'max:200'],
+            'visit'                 => ['nullable', 'array'],
+            'visit.language'        => ['nullable', 'string', 'max:200'],
+            'visit.duration'        => ['nullable', 'string', 'max:200'],
+            'visit.children'        => ['nullable', 'string', 'max:200'],
+            'visit.getting_there'   => ['nullable', 'string', 'max:200'],
+            'visit.arrival'         => ['nullable', 'string', 'max:200'],
             'section_visibility'               => ['nullable', 'array'],
             'section_visibility.events'        => ['boolean'],
             'section_visibility.ministry'      => ['boolean'],
@@ -883,6 +890,7 @@ class ChurchSettingsController extends Controller
             'testimonials_subtitle' => $validated['testimonials_subtitle'] ?? null,
             'livestream_cta'        => $validated['livestream_cta']        ?? null,
             'sermons_page_subtitle' => $validated['sermons_page_subtitle'] ?? null,
+            'visit'                 => \App\Support\VisitInfo::all($validated['visit'] ?? []),
             'section_visibility'    => array_merge(
                 ['events' => true, 'ministry' => true, 'sermons' => true,
                  'testimonials' => true, 'announcements' => true, 'livestream' => true,

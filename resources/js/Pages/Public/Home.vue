@@ -42,6 +42,8 @@ const props = defineProps<{
         instagram:     boolean
     }
     instagramPosts:      InstagramPost[]
+    /** Answered "what to expect" fields from Settings → Homepage, in order. */
+    visitInfo:           { key: string; label: string; text: string }[]
 }>()
 
 const { church, contact } = useChurch()
@@ -506,7 +508,7 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
                 </p>
 
                 <dl
-                    v-if="serviceTimes.length || contact.address"
+                    v-if="serviceTimes.length || contact.address || visitInfo.length"
                     class="mx-auto mb-10 grid max-w-xl gap-px overflow-hidden rounded-xl border border-neutral-200 bg-neutral-200 text-left sm:grid-cols-2"
                 >
                     <div v-if="serviceTimes.length" class="bg-neutral-50 p-6" :class="contact.address ? '' : 'sm:col-span-2'">
@@ -524,19 +526,31 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
                                 :href="contact.mapsUrl"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="inline-flex items-center gap-1.5 font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 hover:decoration-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded-sm"
+                                class="-my-2.5 inline-flex items-center gap-1.5 py-2.5 font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 hover:decoration-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded-sm"
                             >
                                 Get directions <ArrowRight class="w-4 h-4" aria-hidden="true" />
                                 <span class="sr-only">(opens in a map)</span>
                             </a>
                         </dd>
                     </div>
+                    <!--
+                        What to expect: answers the church has written in Settings →
+                        Homepage. Unanswered questions are absent, never filled in.
+                    -->
+                    <div
+                        v-for="item in visitInfo"
+                        :key="item.key"
+                        class="bg-white px-6 py-4 sm:col-span-2 sm:grid sm:grid-cols-[8.5rem_1fr] sm:gap-4"
+                    >
+                        <dt class="text-sm font-semibold text-neutral-900 sm:pt-0.5">{{ item.label }}</dt>
+                        <dd class="mt-1 text-neutral-600 sm:mt-0">{{ item.text }}</dd>
+                    </div>
                 </dl>
 
                 <!-- Equal full-width buttons on a phone, side by side from small tablets up. -->
                 <div class="mx-auto flex max-w-xl flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
-                    <AppButton href="/contact" size="lg" variant="primary">
-                        Get In Touch
+                    <AppButton href="/contact?subject=Planning%20my%20first%20visit" size="lg" variant="primary">
+                        Let us know you're coming
                         <ArrowRight class="w-4 h-4" aria-hidden="true" />
                     </AppButton>
                     <AppButton href="/about" size="lg" variant="outline">

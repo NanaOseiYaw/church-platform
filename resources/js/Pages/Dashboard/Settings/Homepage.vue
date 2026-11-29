@@ -39,7 +39,17 @@ interface Settings {
     testimonials_subtitle: string | null
     livestream_cta:        string | null
     sermons_page_subtitle: string | null
+    visit:                 VisitInfo
     section_visibility:    SectionVisibility
+}
+
+/** "What to expect" answers for first-time visitors; each line hides when empty. */
+interface VisitInfo {
+    language:      string | null
+    duration:      string | null
+    children:      string | null
+    getting_there: string | null
+    arrival:       string | null
 }
 
 const props = defineProps<{ settings: Settings }>()
@@ -55,6 +65,13 @@ const form = useForm({
     testimonials_subtitle: props.settings.testimonials_subtitle ?? '',
     livestream_cta:        props.settings.livestream_cta        ?? '',
     sermons_page_subtitle: props.settings.sermons_page_subtitle ?? '',
+    visit: {
+        language:      props.settings.visit?.language      ?? '',
+        duration:      props.settings.visit?.duration      ?? '',
+        children:      props.settings.visit?.children      ?? '',
+        getting_there: props.settings.visit?.getting_there ?? '',
+        arrival:       props.settings.visit?.arrival       ?? '',
+    },
     section_visibility:    { ...props.settings.section_visibility } as SectionVisibility,
 })
 
@@ -363,6 +380,54 @@ function removeHeroVideo() {
                         label="Sermons page subtitle"
                         placeholder="Deep, scripture-rooted teaching to strengthen your faith."
                         :error="(form.errors as any).sermons_page_subtitle"
+                    />
+                </div>
+            </div>
+
+            <!-- ── First visit (what to expect) ──────────────────────────────────── -->
+            <div class="bg-white border border-neutral-100 rounded-xl divide-y divide-neutral-100">
+                <div class="px-5 py-4">
+                    <h3 class="text-sm font-semibold text-neutral-900">First visit — what to expect</h3>
+                    <p class="text-xs text-neutral-500 mt-0.5">
+                        Shown in the "New here?" section of the homepage, where the "I'm New Here" button leads.
+                        Answer only what is true for your church; any field left empty is simply not shown.
+                    </p>
+                </div>
+                <div class="p-5 space-y-4">
+                    <AppInput
+                        id="visit_language"
+                        v-model="form.visit.language"
+                        label="Language"
+                        placeholder="Which language the service is in, and whether translation is offered"
+                        :error="(form.errors as any)['visit.language']"
+                    />
+                    <AppInput
+                        id="visit_duration"
+                        v-model="form.visit.duration"
+                        label="How long"
+                        placeholder="Roughly how long a service lasts"
+                        :error="(form.errors as any)['visit.duration']"
+                    />
+                    <AppInput
+                        id="visit_children"
+                        v-model="form.visit.children"
+                        label="Children"
+                        placeholder="What there is for children during the service"
+                        :error="(form.errors as any)['visit.children']"
+                    />
+                    <AppInput
+                        id="visit_getting_there"
+                        v-model="form.visit.getting_there"
+                        label="Getting there"
+                        placeholder="Nearest metro, bus or train stop; parking"
+                        :error="(form.errors as any)['visit.getting_there']"
+                    />
+                    <AppInput
+                        id="visit_arrival"
+                        v-model="form.visit.arrival"
+                        label="When you arrive"
+                        placeholder="Who welcomes newcomers and where to go"
+                        :error="(form.errors as any)['visit.arrival']"
                     />
                 </div>
             </div>
