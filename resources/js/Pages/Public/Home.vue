@@ -217,7 +217,7 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
                                 >
                                     <Calendar class="w-4 h-4 text-brand-300 shrink-0" aria-hidden="true" />
                                     <span class="font-semibold text-white">{{ service.day }}</span>
-                                    <span class="whitespace-nowrap text-white/80">{{ service.times.join(' · ') }}</span>
+                                    <span class="whitespace-nowrap text-white/80">{{ (service.times ?? []).join(' · ') }}</span>
                                 </li>
                             </ul>
                             <p v-if="contact.address" class="flex items-start gap-2 text-sm sm:text-base text-white/80">
@@ -513,7 +513,7 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
                         <dt class="text-sm font-semibold text-neutral-900">When</dt>
                         <dd v-for="service in serviceTimes" :key="service.day" class="mt-2 text-neutral-600">
                             <span class="font-medium text-neutral-900">{{ service.day }}</span>
-                            {{ service.times.join(' · ') }}
+                            {{ (service.times ?? []).join(' · ') }}
                         </dd>
                     </div>
                     <div v-if="contact.address" class="bg-neutral-50 p-6" :class="serviceTimes.length ? '' : 'sm:col-span-2'">

@@ -48,7 +48,7 @@ class HomeController extends Controller
         $sectionVisibility = array_merge($visibilityDefaults, $homepageSettings['section_visibility'] ?? []);
 
         return Inertia::render('Public/Home', [
-            'serviceTimes'       => $church?->service_times        ?? config('church.service_times'),
+            'serviceTimes'       => \App\Support\ServiceTimes::forDisplay($church?->service_times ?? config('church.service_times')),
             'featuredEvents'     => $featuredEvents->map(fn ($e) => PublicEventResource::make($e)->toArray(request()))->values(),
             'announcements'      => $announcements->map(fn ($a) => PublicAnnouncementResource::make($a)->toArray(request()))->values(),
             'latestSermons'      => $this->getLatestSermons(),

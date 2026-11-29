@@ -109,7 +109,7 @@ function submit() {
                                 class="flex items-center justify-between text-sm bg-neutral-50 border border-neutral-100 rounded-xl px-4 py-3"
                             >
                                 <span class="font-semibold text-neutral-800">{{ service.day }}</span>
-                                <span class="text-neutral-500 text-xs">{{ service.times.join(' · ') }}</span>
+                                <span class="text-neutral-500 text-xs">{{ (service.times ?? []).join(' · ') }}</span>
                             </div>
                         </div>
                     </div>

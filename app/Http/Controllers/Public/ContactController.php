@@ -20,7 +20,7 @@ class ContactController extends Controller
             'address'      => $church?->address       ?? config('church.address'),
             'phone'        => $church?->phone          ?? config('church.phone'),
             'email'        => $church?->email          ?? config('church.email'),
-            'serviceTimes' => $church?->service_times  ?? config('church.service_times'),
+            'serviceTimes' => \App\Support\ServiceTimes::forDisplay($church?->service_times ?? config('church.service_times')),
         ]);
     }
 
