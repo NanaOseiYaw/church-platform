@@ -69,7 +69,7 @@ watch(() => flash.value.success, (val) => {
     <div class="min-h-screen flex flex-col">
         <AppNav />
 
-        <main class="flex-1 pt-[68px]">
+        <main class="flex-1 pt-16">
             <slot />
         </main>
 

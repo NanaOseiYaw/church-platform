@@ -1,25 +1,5 @@
 @import 'tailwindcss';
 
-/* Overpass — self-hosted variable font (one file per subset serves every
-   weight). Derived from Highway Gothic, the US road-sign alphabet: a face drawn
-   to be read at a distance and at speed, with plain zeros for the board times. */
-@font-face {
-    font-family: 'Overpass';
-    font-style: normal;
-    font-weight: 100 900;
-    font-display: swap;
-    src: url('/fonts/overpass-latin-ext.woff2') format('woff2');
-    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-    font-family: 'Overpass';
-    font-style: normal;
-    font-weight: 100 900;
-    font-display: swap;
-    src: url('/fonts/overpass-latin.woff2') format('woff2');
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
@@ -28,19 +8,15 @@
 
 /* ── Design system tokens ──────────────────────────────────────────────────── */
 @theme {
-    /* Typography — one family across the whole site: Overpass (self-hosted,
-       see @font-face above), the wayfinding world's sign face. Helvetica /
-       Arial remain the fallback while it loads.
+    /* Typography — one family across the whole site: Helvetica, falling back
+       to Arial. This is what PIWC Den Haag's pages actually render in (their CSS
+       names Bricolage Grotesque but never loads it, so visitors get the system
+       sans), which is the look chosen for this site. Both are installed on
+       every Mac, Windows, iOS and Android device, so there is no web font to
+       download and no flash of fallback text while one loads.
        `font-display` and `font-sans` name roles, not families. */
-    --font-sans:    'Overpass', 'Helvetica Neue', Helvetica, Arial, ui-sans-serif, sans-serif;
-    --font-display: 'Overpass', 'Helvetica Neue', Helvetica, Arial, ui-sans-serif, sans-serif;
-
-    /* Wayfinding: the departure board and the signal colour on it. Signal
-       yellow is for figures on the board and the one primary action; it is
-       never body text on white (1.6:1). */
-    --color-board:  #111418;
-    --color-board-line: #2a2f38;
-    --color-signal: #ffc917;
+    --font-sans:    'Helvetica Neue', Helvetica, Arial, ui-sans-serif, sans-serif;
+    --font-display: 'Helvetica Neue', Helvetica, Arial, ui-sans-serif, sans-serif;
 
     /* Brand palette — Church of Pentecost official blues (overridden at runtime via useBrandColor)
        brand-400 = Light Blue #5AA9E6 (secondary, hover, highlights)
@@ -107,13 +83,13 @@ body {
    generated `.font-display` utility rather than fighting it.
 
    The weight lives here rather than at each call site, so the headings cannot
-   drift apart from each other.
+   drift apart from each other. Bold, because Helvetica and Arial have no
+   semibold: 600 would silently render as 700 on some systems and 400 on others.
 
-   Overpass is spaced for legibility at small sizes, so large type needs the
-   tracking pulled in by hand to read as one sign rather than separate
-   letters. */
+   Helvetica is spaced for text sizes, so large type needs the tracking pulled
+   in by hand to read as one tight shape rather than separate letters. */
 .font-display {
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: -0.025em;
 }
 

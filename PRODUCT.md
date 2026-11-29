@@ -63,6 +63,11 @@ Decided by the user for the current tenant (COP Amsterdam):
 - **Open in a redesign** (user, 2026-11-27: "if it can be better, don't mind my other
   choices except the COP blues"): the current Helvetica / Arial stack and the small
   uppercase labels above headings. Both are the incumbent look, not commitments.
+- **Elevate, don't replace** (user, 2026-11-29): a new concept was built and rejected
+  ("now it just looks like AI generated"; "the yellows are too much"; the Dutch-station
+  signage idea did not feel like this church). The direction is to take the existing
+  look — dark brand-blue page headers, the hero video, white content — "to an incredible
+  level", not to invent another visual world. No yellow accent.
 - The denomination's own language is used as-is: "Possessing the Nations", Vision 2028,
   the eleven tenets, core values.
 
