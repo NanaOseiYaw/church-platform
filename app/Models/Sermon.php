@@ -102,21 +102,28 @@ class Sermon extends Model
 
     /**
      * Human-readable duration derived from duration_seconds.
-     * e.g. "42 min" | "1 h 2 min" | null
+     * e.g. "34 sec" | "42 min" | "1 h 2 min" | null
+     *
+     * Under a minute shows seconds (a Short once read "0 min 34 sec"); from a
+     * minute up, whole minutes are enough to tell a clip from a full service.
      */
     public function getDurationAttribute(): ?string
     {
         if (! $this->duration_seconds) return null;
 
-        $h = intdiv($this->duration_seconds, 3600);
-        $m = intdiv($this->duration_seconds % 3600, 60);
-        $s = $this->duration_seconds % 60;
+        $total = (int) $this->duration_seconds;
+        if ($total < 60) {
+            return $total . ' sec';
+        }
+
+        $h = intdiv($total, 3600);
+        $m = intdiv($total % 3600, 60);
 
         if ($h > 0) {
             return $h . ' h' . ($m > 0 ? " {$m} min" : '');
         }
 
-        return $m . ' min' . ($s > 0 ? " {$s} sec" : '');
+        return $m . ' min';
     }
 
     /**

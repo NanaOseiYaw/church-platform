@@ -98,16 +98,39 @@ class HomeController extends Controller
             ->all();
     }
 
+    /** A sermon shorter than this (a YouTube Short, a clip) never leads the section. */
+    private const FEATURE_MIN_SECONDS = 600;
+
+    /**
+     * The three newest public sermons, with the newest full-length one first.
+     *
+     * The homepage shows the first sermon large as the proof of the preaching,
+     * so a 34-second Short must not take that slot just because it is newest.
+     * Clips still appear in the list beside it. A sermon whose length is
+     * unknown counts as full-length; with no full-length sermon at all, the
+     * order is simply newest first.
+     */
     private function getLatestSermons(): array
     {
-        return Sermon::publiclyVisible()
+        $recent = Sermon::publiclyVisible()
             // Eager-loaded: the map below reads $s->sermonSeries->title, which
             // would otherwise issue one extra query per sermon on the homepage.
             ->with('sermonSeries:id,title')
             ->whereNotNull('preached_at')
             ->latest('preached_at')
-            ->limit(3)
-            ->get()
+            ->limit(12)
+            ->get();
+
+        $lead = $recent->first(
+            fn (Sermon $s) => ! $s->duration_seconds || $s->duration_seconds >= self::FEATURE_MIN_SECONDS
+        );
+
+        $ordered = $lead
+            ? collect([$lead])->concat($recent->reject(fn (Sermon $s) => $s->is($lead)))
+            : $recent;
+
+        return $ordered
+            ->take(3)
             ->map(fn (Sermon $s) => [
                 'id'        => $s->id,
                 // The card links to /sermons/{slug}; the watch page also accepts an id.

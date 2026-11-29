@@ -78,7 +78,7 @@ const href = `/sermons/${props.sermon.slug ?? props.sermon.id}`
                     <User class="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span class="font-medium text-neutral-600 truncate">{{ sermon.speaker }}</span>
                 </div>
-                <span class="ml-auto shrink-0">{{ sermon.date }}</span>
+                <span class="shrink-0" :class="sermon.speaker ? 'ml-auto' : ''">{{ sermon.date }}</span>
             </div>
         </div>
     </a>
