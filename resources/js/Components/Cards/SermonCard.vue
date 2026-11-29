@@ -3,7 +3,11 @@ import type { Sermon } from '@/types'
 import { Play, BookOpen, Clock, User } from 'lucide-vue-next'
 import { sermonHeadline } from '@/composables/useSermonTitle'
 
-const props = defineProps<{ sermon: Sermon }>()
+const props = withDefaults(defineProps<{
+    sermon: Sermon
+    /** The lead sermon on the homepage: larger title, room for the name to breathe. */
+    featured?: boolean
+}>(), { featured: false })
 
 // sermon.date is pre-formatted by the controller — no new Date() needed.
 const href = `/sermons/${props.sermon.slug ?? props.sermon.id}`
@@ -22,7 +26,7 @@ const href = `/sermons/${props.sermon.slug ?? props.sermon.id}`
                 alt=""
                 loading="lazy"
                 decoding="async"
-                class="w-full h-full object-cover opacity-75 group-hover:opacity-90 group-hover:scale-105 transition-all duration-700"
+                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
             />
             <!-- No thumbnail: textured dark panel -->
             <div v-else class="absolute inset-0 bg-gradient-to-br from-neutral-800 to-neutral-950">
@@ -36,14 +40,14 @@ const href = `/sermons/${props.sermon.slug ?? props.sermon.id}`
 
             <!-- Play button — centered -->
             <div class="absolute inset-0 flex items-center justify-center" aria-hidden="true">
-                <div class="w-14 h-14 rounded-full bg-white/15 border border-white/25 backdrop-blur-sm flex items-center justify-center group-hover:bg-white/25 group-hover:scale-110 group-hover:border-white/40 transition-all duration-300">
+                <div :class="featured ? 'w-16 h-16 md:w-20 md:h-20' : 'w-14 h-14'" class="rounded-full bg-white/15 border border-white/25 backdrop-blur-sm flex items-center justify-center group-hover:bg-white/25 group-hover:scale-110 group-hover:border-white/40 transition-all duration-300">
                     <Play class="w-6 h-6 text-white fill-white ml-0.5" />
                 </div>
             </div>
 
             <!-- Duration chip — bottom right -->
             <div v-if="sermon.duration" class="absolute bottom-3 right-3">
-                <span class="inline-flex items-center gap-1.5 bg-black/55 backdrop-blur-sm text-white text-[10px] font-medium px-2.5 py-1 rounded-full">
+                <span class="inline-flex items-center gap-1.5 bg-black/55 backdrop-blur-sm text-white text-xs font-medium px-2.5 py-1 rounded-full">
                     <Clock class="w-3 h-3" aria-hidden="true" />
                     {{ sermon.duration }}
                 </span>
@@ -51,7 +55,7 @@ const href = `/sermons/${props.sermon.slug ?? props.sermon.id}`
         </div>
 
         <!-- Content -->
-        <div class="p-5">
+        <div :class="featured ? 'p-6 md:p-7' : 'p-5'">
             <!-- Series label: only when the sermon belongs to one -->
             <div v-if="sermon.series" class="flex items-center gap-1.5 mb-2.5">
                 <BookOpen class="w-3 h-3 text-neutral-400 shrink-0" aria-hidden="true" />
@@ -59,7 +63,12 @@ const href = `/sermons/${props.sermon.slug ?? props.sermon.id}`
             </div>
 
             <!-- Title: the sermon's name, not YouTube's whole livestream label -->
-            <h3 class="font-semibold text-neutral-900 text-base leading-snug mb-3 group-hover:text-brand-600 transition-colors duration-200 line-clamp-2" :title="sermon.title">
+            <h3
+                :class="featured ? 'font-display text-2xl md:text-3xl leading-tight mb-4 text-balance' : 'font-semibold text-base leading-snug mb-3'"
+                class="text-neutral-900 group-hover:text-brand-600 transition-colors duration-200"
+                :style="{ display: '-webkit-box', WebkitBoxOrient: 'vertical', overflow: 'hidden', WebkitLineClamp: featured ? 3 : 2 }"
+                :title="sermon.title"
+            >
                 {{ sermonHeadline(sermon.title) }}
             </h3>
 

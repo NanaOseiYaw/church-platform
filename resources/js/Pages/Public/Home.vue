@@ -8,6 +8,8 @@ import SermonCard from '@/Components/Cards/SermonCard.vue'
 import AnnouncementCard from '@/Components/Cards/AnnouncementCard.vue'
 import InstagramGallery from '@/Components/Public/InstagramGallery.vue'
 import { useChurch } from '@/composables/useChurch'
+import { sermonHeadline } from '@/composables/useSermonTitle'
+import { Link } from '@inertiajs/vue3'
 import type { Event, Sermon, Announcement, Stat, ServiceTime, Testimonial, MinistryHighlight, InstagramPost } from '@/types'
 import { ArrowRight, Play, Pause, Calendar, Instagram, MapPin, Navigation } from 'lucide-vue-next'
 import { computed, ref, onMounted, nextTick } from 'vue'
@@ -158,8 +160,8 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
                 </div>
 
                 <!-- Massive editorial headline — driven by church.tagline -->
-                <h1 class="font-display leading-[0.95] tracking-tight mb-6 sm:mb-8 reveal reveal-delay-1"
-                    style="font-size: clamp(3rem, 10vw, 8.5rem);">
+                <h1 class="font-display leading-[0.95] tracking-tight text-balance mb-6 sm:mb-8 reveal reveal-delay-1"
+                    style="font-size: clamp(2.5rem, 11vw, 8.5rem);">
                     <span v-if="heroHeadline.start" class="block text-white">{{ heroHeadline.start }}</span>
                     <span class="block gradient-text-light">{{ heroHeadline.last }}</span>
                 </h1>
@@ -209,7 +211,7 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
                     <!-- Join us: when, where, and the way there, in the first screen. -->
                     <div class="flex w-full flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
                         <div class="flex flex-col gap-2.5">
-                            <ul v-if="serviceTimes.length" class="flex flex-wrap gap-x-6 gap-y-2" aria-label="Service times">
+                            <ul v-if="serviceTimes.length" class="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-x-6" aria-label="Service times">
                                 <li
                                     v-for="service in serviceTimes"
                                     :key="service.day"
@@ -256,28 +258,92 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
             </button>
         </section>
 
+        <!--
+            ── Latest Sermons ──────────────────────────────────────────────────
+            Second on the page: the sermon thumbnails are the first real faces of
+            worship a visitor sees. The newest leads at size; the others follow
+            as a short list beside the heading.
+        -->
+        <SectionWrapper v-if="latestSermons.length > 0 && sectionVisibility.sermons" bg="surface">
+            <div class="grid gap-10 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-8">
+                <SectionHeader
+                    eyebrow="Messages"
+                    title="Recent Sermons"
+                    :subtitle="sermonsSubtitle ?? 'Grow in faith with teaching that is rooted in scripture and relevant to your life.'"
+                    href="/sermons"
+                    link-label="All sermons"
+                    stacked
+                    class="!mb-0 lg:col-span-5 lg:col-start-8 lg:row-start-1"
+                />
+                <SermonCard
+                    :sermon="latestSermons[0]"
+                    featured
+                    class="reveal self-start lg:col-span-7 lg:col-start-1 lg:row-span-2 lg:row-start-1"
+                />
+                <ul
+                    v-if="latestSermons.length > 1"
+                    class="self-start divide-y divide-neutral-200 border-y border-neutral-200 lg:self-end lg:col-span-5 lg:col-start-8 lg:row-start-2"
+                >
+                    <li v-for="s in latestSermons.slice(1)" :key="s.id">
+                        <a
+                            :href="`/sermons/${s.slug ?? s.id}`"
+                            class="group flex items-center gap-4 py-4 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                        >
+                            <span class="relative aspect-video w-32 shrink-0 overflow-hidden rounded-lg bg-neutral-900 sm:w-40">
+                                <img
+                                    v-if="s.thumbnail"
+                                    :src="s.thumbnail"
+                                    alt=""
+                                    loading="lazy"
+                                    decoding="async"
+                                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                                />
+                            </span>
+                            <span class="min-w-0">
+                                <span class="block font-semibold leading-snug text-neutral-900 line-clamp-2 group-hover:text-brand-700" :title="s.title">
+                                    {{ sermonHeadline(s.title) }}
+                                </span>
+                                <span class="mt-1 block text-sm text-neutral-500">{{ s.date }}</span>
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </SectionWrapper>
+
         <!-- ── Featured Events ────────────────────────────────────────────────── -->
         <SectionWrapper v-if="featuredEvents.length > 0 && sectionVisibility.events" bg="white">
-            <SectionHeader
-                eyebrow="What's On"
-                title="Upcoming Events"
-                :subtitle="eventsSubtitle ?? 'Join us for worship, community, and service. There is always something happening.'"
-            />
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
-                <EventCard
-                    v-for="(event, i) in featuredEvents"
-                    :key="event.id"
-                    :event="event"
-                    class="reveal"
-                    :class="`reveal-delay-${i + 1}`"
+            <!-- A single event sits beside the heading instead of leaving most of a row empty. -->
+            <div v-if="featuredEvents.length === 1" class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+                <SectionHeader
+                    eyebrow="What's On"
+                    title="Upcoming Events"
+                    :subtitle="eventsSubtitle ?? 'Join us for worship, community, and service. There is always something happening.'"
+                    href="/events"
+                    link-label="All events"
+                    stacked
+                    class="!mb-0 lg:col-span-5"
                 />
+                <EventCard :event="featuredEvents[0]" class="reveal lg:col-span-6 lg:col-start-7" />
             </div>
-            <div class="text-center">
-                <AppButton href="/events" variant="outline">
-                    View All Events
-                    <ArrowRight class="w-4 h-4" />
-                </AppButton>
-            </div>
+            <template v-else>
+                <SectionHeader
+                    eyebrow="What's On"
+                    title="Upcoming Events"
+                    :subtitle="eventsSubtitle ?? 'Join us for worship, community, and service. There is always something happening.'"
+                    href="/events"
+                    link-label="All events"
+                />
+                <div class="grid grid-cols-1 gap-6 sm:grid-cols-2" :class="featuredEvents.length >= 3 ? 'lg:grid-cols-3' : ''">
+                    <EventCard
+                        v-for="(event, i) in featuredEvents"
+                        :key="event.id"
+                        :event="event"
+                        class="reveal"
+                        :class="`reveal-delay-${i + 1}`"
+                    />
+                </div>
+            </template>
         </SectionWrapper>
 
         <!-- ── Ministry Highlights ────────────────────────────────────────────── -->
@@ -302,42 +368,22 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 reveal reveal-delay-2">
-                        <div
+                        <Link
                             v-for="ministry in ministryHighlights"
                             :key="ministry.name"
-                            class="group rounded-2xl p-6 border border-white/8 bg-white/4 hover:bg-white/8 hover:-translate-y-1 transition-all duration-300 cursor-pointer"
+                            href="/ministries"
+                            class="group block rounded-2xl p-6 border border-white/10 bg-white/5 hover:bg-white/10 hover:-translate-y-1 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                         >
-                            <p class="text-white font-semibold mb-2">{{ ministry.name }}</p>
-                            <p class="text-white/60 text-sm leading-relaxed">{{ ministry.description }}</p>
-                        </div>
+                            <span class="flex items-center justify-between gap-3 text-white font-semibold mb-2">
+                                {{ ministry.name }}
+                                <ArrowRight class="w-4 h-4 shrink-0 text-white/50 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-white" aria-hidden="true" />
+                            </span>
+                            <span v-if="ministry.description" class="block text-white/70 text-sm leading-relaxed">{{ ministry.description }}</span>
+                        </Link>
                     </div>
                 </div>
             </div>
         </section>
-
-        <!-- ── Latest Sermons ──────────────────────────────────────────────────── -->
-        <SectionWrapper v-if="latestSermons.length > 0 && sectionVisibility.sermons" bg="surface">
-            <SectionHeader
-                eyebrow="Messages"
-                title="Recent Sermons"
-                :subtitle="sermonsSubtitle ?? 'Grow in faith with teaching that is rooted in scripture and relevant to your life.'"
-            />
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
-                <SermonCard
-                    v-for="(sermon, i) in latestSermons"
-                    :key="sermon.id"
-                    :sermon="sermon"
-                    class="reveal"
-                    :class="`reveal-delay-${i + 1}`"
-                />
-            </div>
-            <div class="text-center">
-                <AppButton href="/sermons" variant="outline">
-                    Browse All Sermons
-                    <ArrowRight class="w-4 h-4" />
-                </AppButton>
-            </div>
-        </SectionWrapper>
 
         <!-- ── Testimonials — hidden until admin adds some via Settings → Homepage ── -->
         <SectionWrapper v-if="testimonials.length > 0 && sectionVisibility.testimonials" bg="white" centered>
@@ -361,10 +407,7 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
                         <div class="w-9 h-9 rounded-full gradient-brand flex items-center justify-center shrink-0">
                             <span class="text-white text-xs font-bold">{{ t.name[0] }}</span>
                         </div>
-                        <div>
-                            <p class="text-sm font-semibold text-neutral-900">{{ t.name }}</p>
-                            <p class="text-xs text-neutral-500">Church Member</p>
-                        </div>
+                        <p class="text-sm font-semibold text-neutral-900">{{ t.name }}</p>
                     </div>
                 </div>
             </div>
@@ -372,15 +415,12 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
 
         <!-- ── Announcements ──────────────────────────────────────────────────── -->
         <SectionWrapper v-if="announcements.length > 0 && sectionVisibility.announcements" bg="surface" size="sm">
-            <div class="flex items-center justify-between mb-8">
-                <div>
-                    <p class="text-sm font-semibold tracking-widest uppercase text-brand-500 mb-1">Stay Informed</p>
-                    <h2 class="text-2xl font-display text-neutral-900">Latest Announcements</h2>
-                </div>
-                <AppButton href="/announcements" variant="ghost" size="sm">
-                    View All <ArrowRight class="w-3.5 h-3.5" />
-                </AppButton>
-            </div>
+            <SectionHeader
+                eyebrow="Stay Informed"
+                title="Latest Announcements"
+                href="/announcements"
+                link-label="All announcements"
+            />
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <AnnouncementCard
                     v-for="(ann, i) in announcements"
@@ -400,15 +440,15 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
             off in Settings → Homepage.
         -->
         <SectionWrapper v-if="instagramPosts.length > 0 && sectionVisibility.instagram" bg="white" size="sm">
-            <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
-                <div>
-                    <p class="text-sm font-semibold tracking-widest uppercase text-brand-500 mb-1">Instagram</p>
-                    <h2 class="text-2xl font-display text-neutral-900">Follow along</h2>
-                </div>
-                <AppButton v-if="church.socials?.instagram" :href="church.socials.instagram" external variant="ghost" size="sm">
-                    <Instagram class="w-3.5 h-3.5" aria-hidden="true" /> Follow on Instagram
-                </AppButton>
-            </div>
+            <SectionHeader
+                eyebrow="Instagram"
+                title="Follow along"
+                :href="church.socials?.instagram || undefined"
+                link-label="Follow on Instagram"
+                external
+            >
+                <template #icon><Instagram class="w-4 h-4" aria-hidden="true" /></template>
+            </SectionHeader>
             <InstagramGallery :posts="instagramPosts" variant="strip" :limit="6" />
         </SectionWrapper>
 
@@ -442,9 +482,13 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
                 </div>
                 <div class="hidden lg:flex justify-end">
                     <div class="w-72 h-72 rounded-3xl bg-white/5 border border-white/10 flex items-center justify-center backdrop-blur-sm">
-                        <div class="w-20 h-20 rounded-full gradient-brand flex items-center justify-center shadow-2xl cursor-pointer hover:scale-105 transition-transform duration-300">
-                            <Play class="w-8 h-8 text-white ml-1" />
-                        </div>
+                        <Link
+                            href="/live"
+                            aria-label="Watch the live stream"
+                            class="w-20 h-20 rounded-full gradient-brand flex items-center justify-center shadow-2xl hover:scale-105 transition-transform duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-neutral-950"
+                        >
+                            <Play class="w-8 h-8 text-white ml-1" aria-hidden="true" />
+                        </Link>
                     </div>
                 </div>
             </div>
