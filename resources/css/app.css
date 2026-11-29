@@ -130,18 +130,15 @@ body {
 .gradient-brand {
     background: linear-gradient(135deg, #1e5aa8 0%, #5aa9e6 100%);
 }
+/* Accent words in headings. Solid brand colour, not a gradient clipped to the
+   text: emphasis comes from the colour shift alone. Names kept so existing
+   markup (Home, Youth) picks the change up. */
 .gradient-text {
-    background: linear-gradient(135deg, #1e5aa8 0%, #5aa9e6 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: var(--color-brand-600);
 }
-/* Light variant — for use on near-black dark backgrounds */
+/* Light variant — for dark brand-blue surfaces */
 .gradient-text-light {
-    background: linear-gradient(135deg, #7aaee0 0%, #adc9ed 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: var(--color-brand-300);
 }
 .gradient-hero {
     background: radial-gradient(ellipse 90% 55% at 50% -5%, rgba(30,90,168,0.10) 0%, transparent 68%);
@@ -152,13 +149,15 @@ body {
         radial-gradient(at 20% 10%, rgba(30,90,168,0.06) 0px, transparent 50%),
         radial-gradient(at 80% 60%, rgba(90,169,230,0.05) 0px, transparent 50%);
 }
-/* Dark editorial background — near-black with COP blue ambient glow */
+/* Dark brand surface — the hero, page headers and dark bands. The church's own
+   darkest blue (tenant colour, set at runtime by useBrandColor), lit softly
+   from the top-left and settling deeper toward the bottom, so it reads as one
+   family with the blue navbar instead of near-black with blue glow spots. */
 .gradient-dark-mesh {
-    background-color: #09090b;
+    background-color: var(--color-brand-900);
     background-image:
-        radial-gradient(at 20% 25%, rgba(30,90,168,0.18) 0px, transparent 55%),
-        radial-gradient(at 80% 75%, rgba(90,169,230,0.10) 0px, transparent 55%),
-        radial-gradient(at 50% 100%, rgba(24,74,140,0.07) 0px, transparent 50%);
+        radial-gradient(ellipse 80% 70% at 15% 0%, color-mix(in oklab, var(--color-brand-700) 55%, transparent) 0%, transparent 70%),
+        linear-gradient(180deg, transparent 55%, color-mix(in oklab, var(--color-brand-900) 60%, black) 100%);
 }
 
 /* ── Card hover lift (uses new elevated shadow token) ──────────────────────── */

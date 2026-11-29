@@ -28,7 +28,7 @@ const links = computed(() => ({
                             :alt="church.name"
                             class="w-8 h-8 rounded-lg object-contain shrink-0"
                         />
-                        <div v-else class="w-8 h-8 rounded-lg gradient-brand flex items-center justify-center shrink-0">
+                        <div v-else class="w-8 h-8 rounded-lg bg-brand-700 flex items-center justify-center shrink-0">
                             <span class="text-white text-xs font-bold">{{ tenant.churchInitials }}</span>
                         </div>
                         <span class="font-semibold text-white text-sm">{{ church.name }}</span>

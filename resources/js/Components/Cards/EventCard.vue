@@ -36,13 +36,9 @@ const resolvedHref = computed(() => props.href ?? `/events/${props.event.id}`)
                     class="w-full h-full"
                 />
             </div>
-            <!-- No-image: dark styled panel -->
-            <div v-else class="absolute inset-0 bg-gradient-to-br from-brand-900 via-neutral-900 to-neutral-950">
-                <!-- Subtle grid pattern -->
-                <div class="absolute inset-0 opacity-10"
-                    style="background-image: linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px); background-size: 32px 32px;">
-                </div>
-                <CalendarDays class="absolute bottom-5 right-5 w-12 h-12 text-white/10" />
+            <!-- No image yet: the same dark brand surface as the page headers. -->
+            <div v-else class="absolute inset-0 gradient-dark-mesh" aria-hidden="true">
+                <CalendarDays class="absolute top-5 right-5 w-10 h-10 text-white/15" />
             </div>
 
             <!-- Gradient overlay — always present -->
@@ -50,7 +46,7 @@ const resolvedHref = computed(() => props.href ?? `/events/${props.event.id}`)
 
             <!-- Overlaid metadata at bottom of image -->
             <div class="absolute bottom-0 left-0 right-0 p-4 flex items-end justify-between">
-                <span class="text-[10px] font-bold uppercase tracking-[0.15em] text-white/60">
+                <span class="text-xs font-bold uppercase tracking-[0.15em] text-white/80">
                     {{ event.category }}
                 </span>
                 <span class="text-xs font-medium text-white/80 bg-black/30 backdrop-blur-sm px-2.5 py-1 rounded-lg">
