@@ -5,7 +5,7 @@ import { useChurch } from '@/composables/useChurch'
 import { useTenantStore } from '@/stores/useTenantStore'
 import { MapPin, Phone, Mail, Facebook, Instagram, Youtube, Twitter, Linkedin } from 'lucide-vue-next'
 
-const { church } = useChurch()
+const { church, contact } = useChurch()
 const tenant = useTenantStore()
 
 const links = computed(() => ({
@@ -41,18 +41,19 @@ const links = computed(() => ({
                     </p>
 
                     <!-- Contact info -->
-                    <div class="space-y-2 text-sm">
-                        <div class="flex items-start gap-2.5">
+                    <!-- Contact info: each line only when Settings → Contact holds a real value. -->
+                    <div v-if="contact.address || contact.phone || contact.email" class="space-y-2 text-sm">
+                        <div v-if="contact.address" class="flex items-start gap-2.5">
                             <MapPin class="w-4 h-4 mt-0.5 text-neutral-500 shrink-0" aria-hidden="true" />
-                            <span>{{ church.address }}</span>
+                            <a :href="contact.mapsUrl!" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">{{ contact.address }}</a>
                         </div>
-                        <div class="flex items-center gap-2.5">
+                        <div v-if="contact.phone" class="flex items-center gap-2.5">
                             <Phone class="w-4 h-4 text-neutral-500 shrink-0" aria-hidden="true" />
-                            <a :href="`tel:${church.phone}`" class="hover:text-white transition-colors">{{ church.phone }}</a>
+                            <a :href="`tel:${contact.phone.replace(/\s+/g, '')}`" class="hover:text-white transition-colors">{{ contact.phone }}</a>
                         </div>
-                        <div class="flex items-center gap-2.5">
+                        <div v-if="contact.email" class="flex items-center gap-2.5">
                             <Mail class="w-4 h-4 text-neutral-500 shrink-0" aria-hidden="true" />
-                            <a :href="`mailto:${church.email}`" class="hover:text-white transition-colors">{{ church.email }}</a>
+                            <a :href="`mailto:${contact.email}`" class="hover:text-white transition-colors">{{ contact.email }}</a>
                         </div>
                     </div>
                 </div>

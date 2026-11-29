@@ -9,7 +9,7 @@ import AnnouncementCard from '@/Components/Cards/AnnouncementCard.vue'
 import InstagramGallery from '@/Components/Public/InstagramGallery.vue'
 import { useChurch } from '@/composables/useChurch'
 import type { Event, Sermon, Announcement, Stat, ServiceTime, Testimonial, MinistryHighlight, InstagramPost } from '@/types'
-import { ArrowRight, Play, Pause, Calendar, Instagram } from 'lucide-vue-next'
+import { ArrowRight, Play, Pause, Calendar, Instagram, MapPin, Navigation } from 'lucide-vue-next'
 import { computed, ref, onMounted, nextTick } from 'vue'
 
 const props = defineProps<{
@@ -42,7 +42,7 @@ const props = defineProps<{
     instagramPosts:      InstagramPost[]
 }>()
 
-const { church } = useChurch()
+const { church, contact } = useChurch()
 
 // Split tagline into "all-but-last-word" + "last-word." for the editorial headline.
 // e.g. "A Place to Belong" → { start: "A Place to", last: "Belong." }
@@ -110,7 +110,7 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
     >
         <!-- ── Hero ──────────────────────────────────────────────────────────── -->
         <section
-            class="relative min-h-screen flex flex-col overflow-hidden"
+            class="relative min-h-[calc(100svh-4rem)] flex flex-col overflow-hidden"
             :class="props.heroImage ? '' : 'gradient-dark-mesh'"
             :style="props.heroImage ? { backgroundImage: `url(${props.heroImage})`, backgroundSize: 'cover', backgroundPosition: 'center' } : {}"
         >
@@ -142,10 +142,10 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
 
             <!-- z-10 keeps the content above the image overlay and any future
                  decoration layered into the hero. -->
-            <div class="relative z-10 mx-auto w-full max-w-7xl px-6 lg:px-8 flex-1 flex flex-col justify-center pt-28 pb-12">
+            <div class="relative z-10 mx-auto w-full max-w-7xl px-6 lg:px-8 flex-1 flex flex-col justify-center pt-16 sm:pt-24 pb-10 sm:pb-12">
 
                 <!-- Eyebrow + live chip row -->
-                <div class="flex flex-wrap items-center gap-4 md:gap-8 mb-8 reveal">
+                <div class="flex flex-wrap items-center gap-4 md:gap-8 mb-6 sm:mb-8 reveal">
                     <div class="flex items-center gap-3 min-w-0">
                         <span class="text-xs font-semibold tracking-[0.2em] uppercase text-brand-400 whitespace-nowrap">
                             {{ church.name }}
@@ -158,22 +158,26 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
                 </div>
 
                 <!-- Massive editorial headline — driven by church.tagline -->
-                <h1 class="font-display leading-[0.95] tracking-tight mb-8 reveal reveal-delay-1"
+                <h1 class="font-display leading-[0.95] tracking-tight mb-6 sm:mb-8 reveal reveal-delay-1"
                     style="font-size: clamp(3rem, 10vw, 8.5rem);">
                     <span v-if="heroHeadline.start" class="block text-white">{{ heroHeadline.start }}</span>
                     <span class="block gradient-text-light">{{ heroHeadline.last }}</span>
                 </h1>
 
                 <!-- Subhead + CTA side-by-side on desktop -->
-                <div class="grid md:grid-cols-[1fr_auto] gap-6 md:gap-12 items-end mb-10 reveal reveal-delay-2">
+                <div class="grid md:grid-cols-[1fr_auto] gap-6 md:gap-12 items-end mb-8 sm:mb-10 reveal reveal-delay-2">
                     <p class="text-base sm:text-lg text-white/75 leading-relaxed max-w-lg">
                         {{ heroDescription ?? church.description ?? 'A community united in faith, purpose, and love — welcoming all who seek to know God.' }}
                     </p>
                     <div class="flex flex-wrap items-center gap-3 shrink-0">
-                        <AppButton href="/about" size="lg" variant="primary">
+                        <!-- A plain anchor: Inertia's Link would re-request the page for a hash. -->
+                        <a
+                            href="#plan-your-visit"
+                            class="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-7 py-3.5 text-base font-medium text-white shadow-sm transition-colors duration-200 hover:bg-brand-700 active:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-900"
+                        >
                             I'm New Here
-                            <ArrowRight class="w-4 h-4" />
-                        </AppButton>
+                            <ArrowRight class="w-4 h-4" aria-hidden="true" />
+                        </a>
                         <AppButton
                             v-if="props.hasLivestream && sectionVisibility.livestream"
                             href="/live"
@@ -188,7 +192,7 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
                 </div>
 
                 <!-- Bottom divider row: stats + service times -->
-                <div class="flex flex-wrap items-center justify-between gap-y-5 gap-x-8 pt-8 border-t border-white/8 reveal reveal-delay-3">
+                <div class="flex flex-wrap items-center justify-between gap-y-5 gap-x-8 pt-6 sm:pt-8 border-t border-white/8 reveal reveal-delay-3">
                     <!-- Stats — shown only when configured in Settings → Homepage -->
                     <div v-if="stats.length > 0" class="flex flex-wrap gap-x-8 gap-y-3">
                         <div v-for="stat in stats" :key="stat.label" class="flex items-baseline gap-2">
@@ -202,19 +206,39 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
                         rather than treated as decoration. Contrast is set for the
                         worst case — a light hero photo behind the scrim.
                     -->
-                    <div class="flex flex-wrap items-center gap-x-6 gap-y-2.5">
-                        <div
-                            v-for="service in serviceTimes"
-                            :key="service.day"
-                            class="flex items-center gap-2 text-sm"
-                        >
-                            <Calendar class="w-4 h-4 text-brand-300 shrink-0" aria-hidden="true" />
-                            <span class="font-semibold text-white">{{ service.day }}</span>
-                            <span class="whitespace-nowrap text-white/80">{{ service.times.join(' · ') }}</span>
+                    <!-- Join us: when, where, and the way there, in the first screen. -->
+                    <div class="flex w-full flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+                        <div class="flex flex-col gap-2.5">
+                            <ul v-if="serviceTimes.length" class="flex flex-wrap gap-x-6 gap-y-2" aria-label="Service times">
+                                <li
+                                    v-for="service in serviceTimes"
+                                    :key="service.day"
+                                    class="flex items-center gap-2 text-sm sm:text-base"
+                                >
+                                    <Calendar class="w-4 h-4 text-brand-300 shrink-0" aria-hidden="true" />
+                                    <span class="font-semibold text-white">{{ service.day }}</span>
+                                    <span class="whitespace-nowrap text-white/80">{{ service.times.join(' · ') }}</span>
+                                </li>
+                            </ul>
+                            <p v-if="contact.address" class="flex items-start gap-2 text-sm sm:text-base text-white/80">
+                                <MapPin class="mt-0.5 w-4 h-4 text-brand-300 shrink-0" aria-hidden="true" />
+                                <span>{{ contact.address }}</span>
+                            </p>
                         </div>
-                        <AppButton href="/contact" variant="ghost" size="xs"
-                            class="!text-white/85 hover:!text-white hover:!bg-white/15 !px-2 font-medium">
-                            Directions <ArrowRight class="w-3.5 h-3.5" aria-hidden="true" />
+                        <a
+                            v-if="contact.mapsUrl"
+                            :href="contact.mapsUrl"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-lg border border-white/30 px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:border-white/60 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:self-auto"
+                        >
+                            <Navigation class="w-4 h-4" aria-hidden="true" />
+                            Get directions
+                            <span class="sr-only">(opens in a map)</span>
+                        </a>
+                        <AppButton v-else href="/contact" variant="ghost" size="sm"
+                            class="self-start !text-white/85 hover:!text-white hover:!bg-white/15 min-h-11 sm:self-auto">
+                            How to find us <ArrowRight class="w-3.5 h-3.5" aria-hidden="true" />
                         </AppButton>
                     </div>
                 </div>
@@ -427,25 +451,55 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
         </section>
 
         <!-- ── Final CTA ──────────────────────────────────────────────────────── -->
-        <SectionWrapper bg="white" centered>
+        <!-- Plan your visit: where "I'm New Here" lands. Only settings-backed facts. -->
+        <SectionWrapper id="plan-your-visit" bg="white" centered class="scroll-mt-16">
             <div class="max-w-2xl mx-auto">
                 <div class="flex items-center justify-center gap-3 mb-6">
-                    <span class="text-xs font-semibold tracking-[0.2em] uppercase text-brand-500">New Here?</span>
+                    <span class="text-xs font-semibold tracking-[0.2em] uppercase text-brand-600">New Here?</span>
                 </div>
-                <h2 class="text-4xl md:text-5xl font-display text-neutral-900 leading-tight mb-5">
+                <h2 class="text-4xl md:text-5xl font-display text-neutral-900 leading-tight mb-5 text-balance">
                     We would love to meet you.
                 </h2>
-                <p class="text-lg text-neutral-500 leading-relaxed mb-10">
+                <p class="text-lg text-neutral-600 leading-relaxed mb-10">
                     Whether you are searching for faith, community, or just a friendly place to belong —
                     you are welcome here. Come as you are.
                 </p>
+
+                <dl
+                    v-if="serviceTimes.length || contact.address"
+                    class="mx-auto mb-10 grid max-w-xl gap-px overflow-hidden rounded-xl border border-neutral-200 bg-neutral-200 text-left sm:grid-cols-2"
+                >
+                    <div v-if="serviceTimes.length" class="bg-neutral-50 p-6" :class="contact.address ? '' : 'sm:col-span-2'">
+                        <dt class="text-sm font-semibold text-neutral-900">When</dt>
+                        <dd v-for="service in serviceTimes" :key="service.day" class="mt-2 text-neutral-600">
+                            <span class="font-medium text-neutral-900">{{ service.day }}</span>
+                            {{ service.times.join(' · ') }}
+                        </dd>
+                    </div>
+                    <div v-if="contact.address" class="bg-neutral-50 p-6" :class="serviceTimes.length ? '' : 'sm:col-span-2'">
+                        <dt class="text-sm font-semibold text-neutral-900">Where</dt>
+                        <dd class="mt-2 text-neutral-600">{{ contact.address }}</dd>
+                        <dd v-if="contact.mapsUrl" class="mt-3">
+                            <a
+                                :href="contact.mapsUrl"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center gap-1.5 font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 hover:decoration-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded-sm"
+                            >
+                                Get directions <ArrowRight class="w-4 h-4" aria-hidden="true" />
+                                <span class="sr-only">(opens in a map)</span>
+                            </a>
+                        </dd>
+                    </div>
+                </dl>
+
                 <div class="flex flex-wrap justify-center gap-3">
-                    <AppButton href="/about" size="lg" variant="primary">
-                        Learn About Us
+                    <AppButton href="/contact" size="lg" variant="primary">
+                        Get In Touch
                         <ArrowRight class="w-4 h-4" />
                     </AppButton>
-                    <AppButton href="/contact" size="lg" variant="outline">
-                        Get In Touch
+                    <AppButton href="/about" size="lg" variant="outline">
+                        Learn About Us
                     </AppButton>
                 </div>
             </div>

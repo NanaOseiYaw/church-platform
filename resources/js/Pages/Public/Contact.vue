@@ -7,17 +7,26 @@ import AppButton from '@/Components/UI/AppButton.vue'
 import AppInput from '@/Components/UI/AppInput.vue'
 import AppTextarea from '@/Components/UI/AppTextarea.vue'
 import type { ServiceTime } from '@/types'
-import { useChurch } from '@/composables/useChurch'
+import { useChurch, isPlaceholder } from '@/composables/useChurch'
 import { MapPin, Phone, Mail, Clock } from 'lucide-vue-next'
+import { computed } from 'vue'
 
-defineProps<{
-    address: string
-    phone: string
-    email: string
+const props = defineProps<{
+    address: string | null
+    phone: string | null
+    email: string | null
     serviceTimes: ServiceTime[]
 }>()
 
 const { church } = useChurch()
+
+// Placeholder values from seeding ("TODO: …") are treated as not set.
+const address = computed(() => (isPlaceholder(props.address) ? null : props.address!.trim()))
+const phone   = computed(() => (isPlaceholder(props.phone)   ? null : props.phone!.trim()))
+const email   = computed(() => (isPlaceholder(props.email)   ? null : props.email!.trim()))
+const mapsUrl = computed(() =>
+    address.value ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address.value)}` : null,
+)
 
 const form = useForm({
     name:    '',
@@ -50,25 +59,32 @@ function submit() {
                     <div>
                         <h2 class="text-sm font-semibold text-neutral-900 uppercase tracking-widest mb-5">Contact Information</h2>
                         <div class="space-y-4">
-                            <div class="flex items-start gap-3.5">
+                            <div v-if="address" class="flex items-start gap-3.5">
                                 <div class="w-9 h-9 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center shrink-0">
                                     <MapPin class="w-4 h-4 text-brand-600" />
                                 </div>
                                 <div>
                                     <p class="text-xs font-semibold text-neutral-500 uppercase tracking-wider mb-0.5">Address</p>
                                     <p class="text-sm text-neutral-700">{{ address }}</p>
+                                    <a
+                                        v-if="mapsUrl"
+                                        :href="mapsUrl"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="mt-1 inline-block text-sm font-semibold text-brand-700 underline decoration-brand-300 underline-offset-4 hover:decoration-brand-700"
+                                    >Get directions<span class="sr-only"> (opens in a map)</span></a>
                                 </div>
                             </div>
-                            <div class="flex items-start gap-3.5">
+                            <div v-if="phone" class="flex items-start gap-3.5">
                                 <div class="w-9 h-9 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center shrink-0">
                                     <Phone class="w-4 h-4 text-brand-600" />
                                 </div>
                                 <div>
                                     <p class="text-xs font-semibold text-neutral-500 uppercase tracking-wider mb-0.5">Phone</p>
-                                    <a :href="`tel:${phone}`" class="text-sm text-neutral-700 hover:text-brand-600 transition-colors">{{ phone }}</a>
+                                    <a :href="`tel:${phone?.replace(/\s+/g, '')}`" class="text-sm text-neutral-700 hover:text-brand-600 transition-colors">{{ phone }}</a>
                                 </div>
                             </div>
-                            <div class="flex items-start gap-3.5">
+                            <div v-if="email" class="flex items-start gap-3.5">
                                 <div class="w-9 h-9 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center shrink-0">
                                     <Mail class="w-4 h-4 text-brand-600" />
                                 </div>

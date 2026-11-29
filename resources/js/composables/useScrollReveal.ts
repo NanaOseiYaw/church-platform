@@ -38,8 +38,19 @@ export function useScrollReveal() {
             { threshold: 0.1, rootMargin: '0px 0px -48px 0px' },
         )
 
+        // Anything already on screen is shown at once rather than waiting for the
+        // observer's first callback, which a slow phone or busy main thread can
+        // delay by seconds — long enough to leave the hero headline invisible.
+        const onScreen = (el: Element) => {
+            const r = el.getBoundingClientRect()
+            return r.top < window.innerHeight && r.bottom > 0
+        }
+
         const watch = (root: ParentNode) => {
-            root.querySelectorAll('.reveal:not(.reveal-visible)').forEach((el) => io?.observe(el))
+            root.querySelectorAll('.reveal:not(.reveal-visible)').forEach((el) => {
+                if (onScreen(el)) el.classList.add('reveal-visible')
+                else io?.observe(el)
+            })
         }
 
         watch(document)
@@ -47,7 +58,10 @@ export function useScrollReveal() {
         mo = new MutationObserver((records) => {
             records.forEach((r) => r.addedNodes.forEach((node) => {
                 if (!(node instanceof Element)) return
-                if (node.matches('.reveal:not(.reveal-visible)')) io?.observe(node)
+                if (node.matches('.reveal:not(.reveal-visible)')) {
+                    if (onScreen(node)) node.classList.add('reveal-visible')
+                    else io?.observe(node)
+                }
                 watch(node)
             }))
         })
