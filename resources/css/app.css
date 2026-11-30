@@ -169,6 +169,22 @@ body {
         linear-gradient(180deg, transparent 55%, color-mix(in oklab, var(--color-brand-900) 88%, black) 100%);
 }
 
+/* Hero legibility layer over a photo or video (see Home.vue). */
+.hero-scrim {
+    background-color: rgb(0 0 0 / 0.55);
+}
+@media (min-width: 1024px) {
+    .hero-scrim {
+        background-color: transparent;
+        background-image: linear-gradient(
+            to right,
+            rgb(0 0 0 / 0.70) 0%,
+            rgb(0 0 0 / 0.55) 55%,
+            rgb(0 0 0 / 0.22) 100%
+        );
+    }
+}
+
 /* ── Card hover lift (uses new elevated shadow token) ──────────────────────── */
 .card-hover {
     transition: box-shadow 0.25s ease, transform 0.25s ease;

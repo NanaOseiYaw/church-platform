@@ -156,7 +156,13 @@ const ministryAsCards = computed(() =>
             ></video>
 
             <!-- Dark overlay for legibility when an image or video is behind the text -->
-            <div v-if="heroHasMedia" class="absolute inset-0 bg-black/55 pointer-events-none" aria-hidden="true"></div>
+            <!--
+                Legibility layer. Phones: an even 55%, since the text covers the
+                whole frame. From lg up the text sits on the left, so the shade
+                is strongest there (never under 50% behind the headline) and
+                lifts toward the right, where faces and movement show through.
+            -->
+            <div v-if="heroHasMedia" class="hero-scrim absolute inset-0 pointer-events-none" aria-hidden="true"></div>
 
             <!-- z-10 keeps the content above the image overlay and any future
                  decoration layered into the hero. -->
@@ -270,7 +276,7 @@ const ministryAsCards = computed(() =>
                             :href="contact.mapsUrl"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/30 px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:border-white/60 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white md:py-3 md:text-base"
+                            class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/30 px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:border-white/60 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white md:py-3 md:text-base lg:bg-black/30"
                         >
                             <Navigation class="w-4 h-4" aria-hidden="true" />
                             Get directions
@@ -342,7 +348,7 @@ const ministryAsCards = computed(() =>
                                 <span class="block font-semibold leading-snug text-neutral-900 line-clamp-2 group-hover:text-brand-700" :title="s.title">
                                     {{ sermonHeadline(s.title) }}
                                 </span>
-                                <span class="mt-1 block text-sm text-neutral-500">{{ s.date }}</span>
+                                <span class="mt-1 block text-sm text-neutral-600">{{ s.date }}</span>
                             </span>
                         </a>
                     </li>
