@@ -73,7 +73,7 @@ const href = `/sermons/${props.sermon.slug ?? props.sermon.id}`
             </h3>
 
             <!-- Footer -->
-            <div class="flex items-center justify-between gap-3 text-xs text-neutral-500 pt-3 border-t border-neutral-100">
+            <div class="flex items-center justify-between gap-3 text-sm text-neutral-600 pt-3 border-t border-neutral-100">
                 <div v-if="sermon.speaker" class="flex min-w-0 items-center gap-1.5">
                     <User class="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span class="font-medium text-neutral-600 truncate">{{ sermon.speaker }}</span>

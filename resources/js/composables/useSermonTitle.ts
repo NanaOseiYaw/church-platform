@@ -13,8 +13,11 @@
  * church wrote them.
  */
 export function sermonHeadline(title: string): string {
+    // Separators: "||", "|", or an en/em dash with a space on at least one side
+    // ("YOU! —Evangelist …" as YouTube titles are often typed). A plain hyphen
+    // is never a separator, so names like "Ga-Adangbe" stay whole.
     const first = title
-        .split(/\s*(?:\|\||\||\s[–—]\s)\s*/)
+        .split(/\s*(?:\|\||\||\s[–—]|[–—]\s)\s*/)
         .find(s => s.trim().length > 0)
         ?.trim()
 

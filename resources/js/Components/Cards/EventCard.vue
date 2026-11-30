@@ -61,7 +61,7 @@ const resolvedHref = computed(() => props.href ?? `/events/${props.event.id}`)
                 {{ event.title }}
             </h3>
 
-            <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-neutral-500">
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-neutral-600">
                 <div class="flex items-center gap-1.5">
                     <Clock class="w-3.5 h-3.5 shrink-0" />
                     <span>{{ event.time }}</span>

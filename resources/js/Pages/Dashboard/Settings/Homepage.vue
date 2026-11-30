@@ -389,7 +389,7 @@ function removeHeroVideo() {
                 <div class="px-5 py-4">
                     <h3 class="text-sm font-semibold text-neutral-900">First visit — what to expect</h3>
                     <p class="text-xs text-neutral-500 mt-0.5">
-                        Shown in the "New here?" section of the homepage, where the "I'm New Here" button leads.
+                        Shown in the "New here?" section of the homepage, where the "Plan your visit" buttons lead.
                         Answer only what is true for your church; any field left empty is simply not shown.
                     </p>
                 </div>

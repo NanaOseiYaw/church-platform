@@ -202,7 +202,7 @@ const ministryAsCards = computed(() =>
                             @click="onSectionLinkClick($event, 'plan-your-visit')"
                             class="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-7 py-3.5 text-base font-medium text-white shadow-sm transition-colors duration-200 hover:bg-brand-700 active:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-900"
                         >
-                            I'm New Here
+                            Plan your visit
                             <ArrowRight class="w-4 h-4" aria-hidden="true" />
                         </a>
                         <AppButton
@@ -258,7 +258,7 @@ const ministryAsCards = computed(() =>
                             @click="onSectionLinkClick($event, 'plan-your-visit')"
                             class="hidden md:inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-6 py-3 text-base font-medium text-white shadow-sm transition-colors duration-200 hover:bg-brand-700 active:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-900"
                         >
-                            I'm New Here
+                            Plan your visit
                             <ArrowRight class="w-4 h-4" aria-hidden="true" />
                         </a>
                         <span v-if="props.hasLivestream && sectionVisibility.livestream" class="hidden md:contents">
@@ -310,11 +310,12 @@ const ministryAsCards = computed(() =>
             as a short list beside the heading.
         -->
         <SectionWrapper v-if="latestSermons.length > 0 && sectionVisibility.sermons" bg="surface">
-            <div class="grid gap-10 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-8">
+            <!-- Row 1 is only as tall as the heading, so the list follows it directly. -->
+            <div class="grid gap-10 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-8">
                 <SectionHeader
                     eyebrow="Messages"
                     title="Recent Sermons"
-                    :subtitle="sermonsSubtitle ?? 'Grow in faith with teaching that is rooted in scripture and relevant to your life.'"
+                    :subtitle="sermonsSubtitle ?? undefined"
                     href="/sermons"
                     link-label="All sermons"
                     stacked
@@ -327,7 +328,7 @@ const ministryAsCards = computed(() =>
                 />
                 <ul
                     v-if="latestSermons.length > 1"
-                    class="self-start divide-y divide-neutral-200 border-y border-neutral-200 lg:self-end lg:col-span-5 lg:col-start-8 lg:row-start-2"
+                    class="self-start divide-y divide-neutral-200 border-y border-neutral-200 lg:col-span-5 lg:col-start-8 lg:row-start-2"
                 >
                     <li v-for="s in latestSermons.slice(1)" :key="s.id">
                         <a
@@ -363,7 +364,7 @@ const ministryAsCards = computed(() =>
                 <SectionHeader
                     eyebrow="What's On"
                     title="Upcoming Events"
-                    :subtitle="eventsSubtitle ?? 'Join us for worship, community, and service. There is always something happening.'"
+                    :subtitle="eventsSubtitle ?? undefined"
                     href="/events"
                     link-label="All events"
                     stacked
@@ -375,7 +376,7 @@ const ministryAsCards = computed(() =>
                 <SectionHeader
                     eyebrow="What's On"
                     title="Upcoming Events"
-                    :subtitle="eventsSubtitle ?? 'Join us for worship, community, and service. There is always something happening.'"
+                    :subtitle="eventsSubtitle ?? undefined"
                     href="/events"
                     link-label="All events"
                 />
@@ -399,7 +400,7 @@ const ministryAsCards = computed(() =>
                         <div class="flex items-center gap-3 mb-6">
                             <span class="text-xs font-semibold tracking-[0.2em] uppercase text-brand-400">Community</span>
                         </div>
-                        <h2 class="text-4xl md:text-5xl font-display text-white leading-tight mb-6">
+                        <h2 class="text-3xl md:text-4xl font-display text-white leading-tight mb-6">
                             {{ ministryHeading ?? 'Find your place in our community.' }}
                         </h2>
                         <!-- Neutral fallback: it must not name ministries this church may not have. -->
@@ -455,7 +456,7 @@ const ministryAsCards = computed(() =>
             <SectionHeader
                 eyebrow="Community Stories"
                 title="Lives being changed."
-                :subtitle="testimonialsSubtitle ?? 'Hear from people whose lives have been transformed by faith and community.'"
+                :subtitle="testimonialsSubtitle ?? undefined"
                 centered
             />
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -528,7 +529,7 @@ const ministryAsCards = computed(() =>
                         <span class="w-2 h-2 bg-brand-300 rounded-full" aria-hidden="true"></span>
                         <span class="text-white/75 text-sm">Live every {{ mainServiceDay }}</span>
                     </div>
-                    <h2 class="text-4xl md:text-5xl font-display text-white leading-tight mb-5">
+                    <h2 class="text-3xl md:text-4xl font-display text-white leading-tight mb-5">
                         Can't join us in person?<br />Watch online.
                     </h2>
                     <p class="text-white/70 leading-relaxed mb-8 text-lg">
@@ -559,13 +560,13 @@ const ministryAsCards = computed(() =>
         </section>
 
         <!-- ── Final CTA ──────────────────────────────────────────────────────── -->
-        <!-- Plan your visit: where "I'm New Here" lands. Only settings-backed facts. -->
+        <!-- Plan your visit: where the hero and menu "Plan your visit" land. Only settings-backed facts. -->
         <SectionWrapper id="plan-your-visit" bg="white" centered class="scroll-mt-16 focus:outline-none">
             <div class="max-w-2xl mx-auto">
                 <div class="flex items-center justify-center gap-3 mb-6">
                     <span class="text-xs font-semibold tracking-[0.2em] uppercase text-brand-600">New Here?</span>
                 </div>
-                <h2 class="text-4xl md:text-5xl font-display text-neutral-900 leading-tight mb-5 text-balance">
+                <h2 class="text-3xl md:text-4xl font-display text-neutral-900 leading-tight mb-5 text-balance">
                     We would love to meet you.
                 </h2>
                 <p class="text-lg text-neutral-600 leading-relaxed mb-10">

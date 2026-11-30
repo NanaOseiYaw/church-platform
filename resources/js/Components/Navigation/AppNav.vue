@@ -184,7 +184,7 @@ onUnmounted(() => {
                     <Link
                         v-if="!link.children"
                         :href="link.href"
-                        class="px-3.5 py-2 text-sm font-medium rounded-lg transition-all duration-150 text-white/75 hover:text-white hover:bg-white/12"
+                        class="whitespace-nowrap px-3 xl:px-3.5 py-2 text-sm font-medium rounded-lg transition-all duration-150 text-white/75 hover:text-white hover:bg-white/12"
                     >
                         {{ link.label }}
                     </Link>
@@ -198,7 +198,7 @@ onUnmounted(() => {
                     >
                         <Link
                             :href="link.href"
-                            class="flex items-center gap-1 px-3.5 py-2 text-sm font-medium rounded-lg transition-all duration-150 text-white/75 hover:text-white hover:bg-white/12"
+                            class="flex items-center gap-1 whitespace-nowrap px-3 xl:px-3.5 py-2 text-sm font-medium rounded-lg transition-all duration-150 text-white/75 hover:text-white hover:bg-white/12"
                             :aria-expanded="openMenu === link.label"
                             aria-haspopup="true"
                             @focus="openDropdown(link.label)"
@@ -262,8 +262,9 @@ onUnmounted(() => {
                     href="/login"
                     variant="ghost"
                     size="sm"
-                    class="!text-white/75 hover:!text-white hover:!bg-white/12"
+                    class="!hidden xl:!inline-flex whitespace-nowrap !text-white/75 hover:!text-white hover:!bg-white/12"
                 >
+                    <!-- Below xl the footer's Sign in link covers it, leaving room for the visit. -->
                     Sign In
                 </AppButton>
 
@@ -278,6 +279,18 @@ onUnmounted(() => {
                     <span v-if="livestream.live" class="w-2 h-2 bg-rose-400 rounded-full motion-safe:animate-pulse shrink-0" aria-hidden="true"></span>
                     {{ livestream.live ? 'Live now' : 'Live' }}
                 </AppButton>
+
+                <!--
+                    The visit is the one highlighted action, reachable from every
+                    page and after scrolling; it scrolls in place on the homepage.
+                -->
+                <a
+                    href="/#plan-your-visit"
+                    class="inline-flex items-center justify-center whitespace-nowrap rounded-lg bg-white px-3.5 py-2 text-sm font-semibold text-brand-700 hover:bg-brand-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-600"
+                    @click="(e: MouseEvent) => onSectionLinkClick(e, 'plan-your-visit')"
+                >
+                    Plan your visit
+                </a>
 
                 <!-- Give: outlined, so it is easy to find without outshouting the visit. -->
                 <AppButton

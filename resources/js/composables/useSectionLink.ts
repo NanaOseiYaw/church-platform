@@ -1,5 +1,5 @@
 /**
- * In-page links to a section ("I'm New Here" → #plan-your-visit).
+ * In-page links to a section ("Plan your visit" → #plan-your-visit).
  *
  * A plain `href="#id"` is not reliable here: Inertia treats the hash change as
  * a history navigation and restores the old scroll position, so the page

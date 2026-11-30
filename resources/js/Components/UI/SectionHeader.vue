@@ -55,7 +55,8 @@ withDefaults(defineProps<{
                 :href="href"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="group inline-flex shrink-0 items-center gap-1.5 self-start py-2 font-semibold text-brand-700 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded-sm sm:self-auto"
+                class="group inline-flex shrink-0 items-center gap-1.5 self-start py-2 font-semibold text-brand-700 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded-sm"
+                :class="stacked ? '' : 'sm:self-auto'"
             >
                 <slot name="icon" />
                 {{ linkLabel }}
@@ -64,7 +65,8 @@ withDefaults(defineProps<{
             <Link
                 v-else
                 :href="href"
-                class="group inline-flex shrink-0 items-center gap-1.5 self-start py-2 font-semibold text-brand-700 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded-sm sm:self-auto"
+                class="group inline-flex shrink-0 items-center gap-1.5 self-start py-2 font-semibold text-brand-700 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 rounded-sm"
+                :class="stacked ? '' : 'sm:self-auto'"
             >
                 {{ linkLabel }}
                 <ArrowRight class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />

@@ -13,11 +13,15 @@ use Illuminate\Http\Resources\Json\JsonResource;
  */
 class PublicEventResource extends JsonResource
 {
+    /**
+     * Public times use the 24-hour clock ("13:00"), matching the service times
+     * shown across the site and how visitors in the Netherlands read times.
+     */
     public function toArray(Request $request): array
     {
         $time = match (true) {
             (bool) $this->all_day       => 'All day',
-            $this->start_at !== null    => $this->start_at->format('g:i A'),
+            $this->start_at !== null    => $this->start_at->format('H:i'),
             default                     => '',
         };
 
@@ -47,8 +51,8 @@ class PublicEventResource extends JsonResource
     {
         if ($this->all_day) return 'All day';
         if (! $this->start_at) return '';
-        if (! $this->end_at)   return $this->start_at->format('g:i A');
-        return $this->start_at->format('g:i A') . ' – ' . $this->end_at->format('g:i A');
+        if (! $this->end_at)   return $this->start_at->format('H:i');
+        return $this->start_at->format('H:i') . ' – ' . $this->end_at->format('H:i');
     }
 
     private function buildDateRange(): string
