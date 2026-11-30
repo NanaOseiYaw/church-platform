@@ -6,7 +6,7 @@ use App\Http\Controllers\Public\AboutController;
 use App\Http\Controllers\Public\AboutPagesController;
 use App\Http\Controllers\Public\EventsController;
 use App\Http\Controllers\Public\SermonsController;
-use App\Http\Controllers\Public\DepartmentsController;
+use App\Http\Controllers\Public\MinistriesController;
 use App\Http\Controllers\Public\YouthController;
 use App\Http\Controllers\Public\AnnouncementsController    as PublicAnnouncementsController;
 use App\Http\Controllers\Public\ContactController;
@@ -78,8 +78,13 @@ Route::middleware('privacy')->group(function () {
     Route::get('/sermons/{slug}', SermonWatchController::class)->name('sermons.watch');
     Route::get('/series',          [SeriesController::class, 'index'])->name('series');
     Route::get('/series/{series}', [SeriesController::class, 'show'])->name('series.show');
-    Route::get('/ministries', DepartmentsController::class)->name('ministries');
+    // Ministries are a fixed list (App\Support\Ministries), not Departments.
+    // Youth has its own page; it is registered first so {slug} never shadows it.
+    Route::get('/ministries', [MinistriesController::class, 'index'])->name('ministries');
     Route::get('/ministries/youth', YouthController::class)->name('ministries.youth');
+    Route::get('/ministries/{slug}', [MinistriesController::class, 'show'])
+        ->whereIn('slug', \App\Support\Ministries::pageSlugs())
+        ->name('ministries.show');
     Route::get('/announcements', PublicAnnouncementsController::class)->name('announcements');
     Route::get('/contact', [ContactController::class, 'index'])->name('contact');
     Route::post('/contact', [ContactController::class, 'store'])->name('contact.store')->middleware('throttle:10,1');

@@ -13,9 +13,10 @@ use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 /**
- * The public Ministries page shows each ministry as a photo card. The photo is
- * the department's cover image, uploaded in Dashboard → Departments → Edit
- * through App\Support\CoverImage like event and announcement images.
+ * Public ministries are the five ministries of The Church of Pentecost, fixed in
+ * App\Support\Ministries (owner's decision): they are not Departments, and each
+ * has a page of its own. Departments keep their cover-image upload in the
+ * dashboard (tested below), but no longer feed the public ministries.
  */
 class MinistriesPageTest extends TestCase
 {
@@ -63,22 +64,50 @@ class MinistriesPageTest extends TestCase
         return $admin;
     }
 
-    public function test_the_page_sends_each_ministry_with_its_photo_and_link(): void
+    public function test_the_index_lists_the_five_cop_ministries_not_departments(): void
     {
-        $this->department('Women\'s Ministry', ['cover_image' => 'https://example.test/storage/department-images/w.jpg']);
-        $this->department('Youth Ministry');
-        $this->department('Hidden Team', ['visibility' => DepartmentVisibility::PRIVATE]);
+        $this->department('Ushering Team');
 
         $this->get('/ministries')->assertOk()->assertInertia(fn ($page) => $page
             ->component('Public/Ministries')
-            ->has('ministries', 2)
-            ->where('ministries.0.name', 'Women\'s Ministry')
-            ->where('ministries.0.image', 'https://example.test/storage/department-images/w.jpg')
-            ->where('ministries.0.link', null)
-            // Youth has a page of its own, so its card goes there.
-            ->where('ministries.1.name', 'Youth Ministry')
-            ->where('ministries.1.image', null)
-            ->where('ministries.1.link', '/ministries/youth'));
+            ->has('ministries', 5)
+            ->where('ministries.0.slug', 'men')
+            ->where('ministries.0.shortName', 'PEMEM')
+            ->where('ministries.0.href', '/ministries/men')
+            ->where('ministries.2.slug', 'youth')
+            // Youth keeps its own, richer page.
+            ->where('ministries.2.href', '/ministries/youth')
+            ->where('ministries.4.slug', 'evangelism'));
+    }
+
+    public function test_each_ministry_has_its_own_page(): void
+    {
+        foreach (['men', 'women', 'children', 'evangelism'] as $slug) {
+            $this->get("/ministries/{$slug}")->assertOk()->assertInertia(fn ($page) => $page
+                ->component('Public/MinistryShow')
+                ->where('ministry.slug', $slug)
+                ->has('others', 4)
+                // Local details stay empty until the church supplies them.
+                ->where('ministry.leader', null)
+                ->where('ministry.meets', null));
+        }
+
+        $this->get('/ministries/youth')->assertOk()->assertInertia(fn ($page) => $page
+            ->component('Public/Youth'));
+        $this->get('/ministries/ushering-team')->assertNotFound();
+    }
+
+    public function test_the_homepage_links_each_ministry_to_its_page(): void
+    {
+        $this->department('Ushering Team');
+
+        $highlights = $this->get('/')->viewData('page')['props']['ministryHighlights'];
+
+        $this->assertCount(5, $highlights);
+        $this->assertSame("Men's Ministry", $highlights[0]['name']);
+        $this->assertSame('/ministries/men', $highlights[0]['href']);
+        $this->assertNotSame('', $highlights[0]['description']);
+        $this->assertNotContains('Ushering Team', array_column($highlights, 'name'));
     }
 
     public function test_an_admin_can_add_a_card_photo_to_a_ministry(): void

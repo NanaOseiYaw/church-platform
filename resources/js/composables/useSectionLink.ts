@@ -11,8 +11,13 @@ export function scrollToSection(id: string): boolean {
     const el = document.getElementById(id)
     if (!el) return false
 
+    // Scroll the window to an explicit position (honouring the section's
+    // scroll-margin for the sticky nav) rather than scrollIntoView, which was
+    // seen doing nothing at desktop widths with the body's overflow-x clip.
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-    el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+    const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0
+    const top = el.getBoundingClientRect().top + window.scrollY - margin
+    window.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' })
     history.replaceState(history.state, '', `#${id}`)
 
     // Keyboard and screen-reader users continue from the section they jumped to.

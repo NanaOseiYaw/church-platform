@@ -9,7 +9,7 @@ import AnnouncementCard from '@/Components/Cards/AnnouncementCard.vue'
 import InstagramGallery from '@/Components/Public/InstagramGallery.vue'
 import { useChurch } from '@/composables/useChurch'
 import { sermonHeadline, normaliseCaps } from '@/composables/useSermonTitle'
-import { Link } from '@inertiajs/vue3'
+import { Link, usePage } from '@inertiajs/vue3'
 import { onSectionLinkClick, scrollToSection } from '@/composables/useSectionLink'
 import type { Event, Sermon, Announcement, Stat, ServiceTime, Testimonial, MinistryHighlight, InstagramPost } from '@/types'
 import { ArrowRight, Play, Pause, Calendar, Instagram, MapPin, Navigation } from 'lucide-vue-next'
@@ -77,12 +77,18 @@ const videoAllowed = ref(false)
 const videoReady   = ref(false)   // fades in on `canplay`, so no black flash while it loads
 const videoPaused  = ref(false)
 
-// Arriving at /#plan-your-visit from another page (e.g. the phone menu):
-// scroll once the page has laid out, since Inertia restores the top.
+// Arriving at /#plan-your-visit from another page (the phone menu, a ministry
+// page): scroll once the page has laid out, since Inertia restores the top.
+// The hash is read after a beat too: on an in-app visit Inertia writes the new
+// URL after this component mounts.
+const inertiaPage = usePage()
 onMounted(() => {
-    if (window.location.hash === '#plan-your-visit') {
-        window.setTimeout(() => scrollToSection('plan-your-visit'), 50)
-    }
+    const arrivedForVisit = () =>
+        window.location.hash === '#plan-your-visit'
+        || (inertiaPage.url ?? '').endsWith('#plan-your-visit')
+    window.setTimeout(() => {
+        if (arrivedForVisit()) scrollToSection('plan-your-visit')
+    }, 80)
 })
 
 onMounted(async () => {
@@ -114,13 +120,6 @@ function toggleHeroVideo() {
 }
 
 const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
-
-// Cards earn their space only when there are several ministries and each says
-// something about itself; otherwise half-empty boxes, so a plain list instead.
-const ministryAsCards = computed(() =>
-    props.ministryHighlights.length >= 3
-    && props.ministryHighlights.every(m => (m.description ?? '').trim() !== ''),
-)
 </script>
 
 <template>
@@ -416,27 +415,11 @@ const ministryAsCards = computed(() =>
                         </Link>
                     </div>
 
-                    <!-- Enough ministries with descriptions: cards. -->
-                    <div v-if="ministryAsCards" class="grid grid-cols-1 sm:grid-cols-2 gap-3 reveal reveal-delay-2">
-                        <Link
-                            v-for="ministry in ministryHighlights"
-                            :key="ministry.name"
-                            href="/ministries"
-                            class="group block rounded-2xl p-6 border border-white/10 bg-white/5 hover:bg-white/10 hover:-translate-y-1 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                        >
-                            <span class="flex items-center justify-between gap-3 text-white font-semibold mb-2">
-                                {{ normaliseCaps(ministry.name) }}
-                                <ArrowRight class="w-4 h-4 shrink-0 text-white/50 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-white" aria-hidden="true" />
-                            </span>
-                            <span v-if="ministry.description" class="block text-white/75 text-sm leading-relaxed">{{ ministry.description }}</span>
-                        </Link>
-                    </div>
-
-                    <!-- Few ministries, or no descriptions yet: a plain list, no empty boxes. -->
-                    <ul v-else class="divide-y divide-white/10 border-y border-white/10 reveal reveal-delay-2">
+                    <!-- Each ministry links to its own page. -->
+                    <ul class="divide-y divide-white/10 border-y border-white/10 reveal reveal-delay-2">
                         <li v-for="ministry in ministryHighlights" :key="ministry.name">
                             <Link
-                                href="/ministries"
+                                :href="ministry.href"
                                 class="group flex items-center justify-between gap-4 py-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-sm"
                             >
                                 <span class="min-w-0">

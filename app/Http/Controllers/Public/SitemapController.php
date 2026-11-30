@@ -36,6 +36,10 @@ class SitemapController extends Controller
             ['loc' => $baseUrl . '/sermons',       'changefreq' => 'weekly',  'priority' => '0.8'],
             ['loc' => $baseUrl . '/series',        'changefreq' => 'weekly',  'priority' => '0.7'],
             ['loc' => $baseUrl . '/ministries',    'changefreq' => 'monthly', 'priority' => '0.7'],
+            ...array_map(
+                fn (array $m) => ['loc' => $baseUrl . $m['href'], 'changefreq' => 'monthly', 'priority' => '0.6'],
+                \App\Support\Ministries::all(),
+            ),
             ['loc' => $baseUrl . '/announcements', 'changefreq' => 'daily',   'priority' => '0.7'],
             ['loc' => $baseUrl . '/contact',       'changefreq' => 'yearly',  'priority' => '0.6'],
             ['loc' => $baseUrl . '/give',          'changefreq' => 'monthly', 'priority' => '0.6'],

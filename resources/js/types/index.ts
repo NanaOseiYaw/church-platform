@@ -286,17 +286,25 @@ export interface Announcement {
     files?: FileAttachment[]
 }
 
+/**
+ * A public ministry, from the fixed list in App\Support\Ministries (not a
+ * dashboard Department). Local details are null until the church supplies them.
+ */
 export interface Ministry {
-    id: number
+    slug: string
     name: string
-    description: string
+    /** Official short name, e.g. PEMEM, PENSA. */
+    shortName: string | null
     icon: string
-    leader: string
-    color: string
-    /** Card photo, or null for the icon-on-colour fallback. */
+    summary: string
+    /** When and where it meets. */
+    meets: string | null
+    leader: string | null
+    contact: string | null
+    /** Photo, or null for the icon-on-colour fallback. */
     image: string | null
-    /** A ministry's own page, when it has one (currently Youth). */
-    link: string | null
+    /** The ministry's own page. */
+    href: string
 }
 
 export type DepartmentVisibility = 'public' | 'members_only' | 'private'
@@ -402,6 +410,8 @@ export interface Testimonial {
 export interface MinistryHighlight {
     name:        string
     description: string
+    /** The ministry's own page. */
+    href:        string
 }
 
 /**

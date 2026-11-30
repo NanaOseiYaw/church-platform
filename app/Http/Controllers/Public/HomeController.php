@@ -2,11 +2,9 @@
 
 namespace App\Http\Controllers\Public;
 
-use App\Enums\DepartmentVisibility;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\PublicAnnouncementResource;
 use App\Http\Resources\PublicEventResource;
-use App\Models\Department;
 use App\Models\Sermon;
 use App\Services\AnnouncementService;
 use App\Services\EventService;
@@ -82,22 +80,16 @@ class HomeController extends Controller
     }
 
     /**
-     * Pull the first 4 active, publicly-visible departments for the homepage
-     * ministry grid. BelongsToChurch global scope already filters by church_id.
+     * The ministries for the homepage band, each linking to its own page.
+     * A fixed list (App\Support\Ministries), not Departments.
      */
     private function getMinistryHighlights(): array
     {
-        return Department::query()
-            ->where('is_active', true)
-            ->where('visibility', DepartmentVisibility::PUBLIC)
-            ->orderBy('name')
-            ->limit(4)
-            ->get()
-            ->map(fn (Department $d) => [
-                'name'        => $d->name,
-                'description' => $d->description ?? '',
-            ])
-            ->all();
+        return array_map(fn (array $m) => [
+            'name'        => $m['name'],
+            'description' => $m['summary'],
+            'href'        => $m['href'],
+        ], \App\Support\Ministries::all());
     }
 
     /** A sermon shorter than this (a YouTube Short, a clip) never leads the section. */
