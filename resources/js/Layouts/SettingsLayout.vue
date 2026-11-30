@@ -3,11 +3,11 @@ import { computed } from 'vue'
 import { Link } from '@inertiajs/vue3'
 import DashboardLayout from '@/Layouts/DashboardLayout.vue'
 import {
-    LayoutDashboard, Building2, Palette, Share2,
+    Building2, Palette, Share2,
     Globe, Clock, Video, Heart, LayoutGrid,
     Mail, UserPlus, Layers, Bell,
     KeyRound, HardDrive, Lock, TrendingUp,
-    Plug, ScrollText, SlidersHorizontal, Users,
+    Plug, SlidersHorizontal, Users,
 } from 'lucide-vue-next'
 
 // Each settings page passes its own key so the sidebar knows which item is active.
@@ -24,13 +24,23 @@ interface NavGroup {
     items: NavItem[]
 }
 
-const groups: NavGroup[] = [
-    {
-        label: 'Administration',
-        items: [
-            { key: 'overview', label: 'Overview', href: '/dashboard/settings/overview', icon: LayoutDashboard },
-        ],
-    },
+/**
+ * Website content the team edits week to week (homepage, about page, service
+ * times, livestream). These pages show a short "Website" menu of their own;
+ * everything else is platform settings under one name, "Settings".
+ */
+const websiteGroup: NavGroup = {
+    label: 'Website',
+    items: [
+        { key: 'homepage',      label: 'Homepage',         href: '/dashboard/settings/homepage',      icon: LayoutGrid },
+        { key: 'about-content', label: 'About page',       href: '/dashboard/settings/about-content', icon: Users },
+        { key: 'services',      label: 'Service times',    href: '/dashboard/settings/services',      icon: Clock },
+        { key: 'livestream',    label: 'Livestream',       href: '/dashboard/settings/livestream',    icon: Video },
+        { key: 'website',       label: 'Website settings', href: '/dashboard/settings/website',       icon: Globe },
+    ],
+}
+
+const settingsGroups: NavGroup[] = [
     {
         label: 'Church Identity',
         items: [
@@ -40,51 +50,45 @@ const groups: NavGroup[] = [
         ],
     },
     {
-        label: 'Church Life',
-        items: [
-            { key: 'website',       label: 'Public Website', href: '/dashboard/settings/website',       icon: Globe },
-            { key: 'homepage',      label: 'Homepage',       href: '/dashboard/settings/homepage',      icon: LayoutGrid },
-            { key: 'about-content', label: 'About Page',     href: '/dashboard/settings/about-content', icon: Users },
-            { key: 'services',      label: 'Service Times',  href: '/dashboard/settings/services',      icon: Clock },
-            { key: 'livestream',    label: 'Livestream',     href: '/dashboard/settings/livestream',    icon: Video },
-            { key: 'donations',     label: 'Donations',      href: '/dashboard/settings/donations',     icon: Heart },
-        ],
-    },
-    {
         label: 'Operations',
         items: [
-            { key: 'communication', label: 'Communication', href: '/dashboard/settings/communication', icon: Mail },
-            { key: 'membership',    label: 'Membership',    href: '/dashboard/settings/membership',    icon: UserPlus },
-            { key: 'depts',         label: 'Departments',   href: '/dashboard/settings/depts',         icon: Layers },
-            { key: 'notifications', label: 'Notifications', href: '/dashboard/settings/notifications', icon: Bell },
+            { key: 'communication', label: 'Communication',       href: '/dashboard/settings/communication', icon: Mail },
+            { key: 'membership',    label: 'Membership',          href: '/dashboard/settings/membership',    icon: UserPlus },
+            { key: 'donations',     label: 'Donations',           href: '/dashboard/settings/donations',     icon: Heart },
+            { key: 'depts',         label: 'Department settings', href: '/dashboard/settings/depts',         icon: Layers },
+            { key: 'notifications', label: 'Notifications',       href: '/dashboard/settings/notifications', icon: Bell },
         ],
     },
     {
         label: 'Platform',
         items: [
             { key: 'roles',        label: 'Roles & Permissions', href: '/dashboard/settings/roles',        icon: KeyRound },
-            { key: 'media',        label: 'Media Library',       href: '/dashboard/settings/media',        icon: HardDrive },
+            { key: 'media',        label: 'Media settings',      href: '/dashboard/settings/media',        icon: HardDrive },
             { key: 'security',     label: 'Security',            href: '/dashboard/settings/security',     icon: Lock },
             { key: 'seo',          label: 'SEO & Analytics',     href: '/dashboard/settings/seo',          icon: TrendingUp },
             { key: 'integrations', label: 'Integrations',        href: '/dashboard/settings/integrations', icon: Plug },
-            { key: 'audit',        label: 'Audit Logs',          href: '/dashboard/settings/audit',        icon: ScrollText },
             { key: 'advanced',     label: 'Advanced',            href: '/dashboard/settings/advanced',     icon: SlidersHorizontal },
         ],
     },
 ]
 
-const flatItems   = computed(() => groups.flatMap(g => g.items))
-const current     = computed(() => flatItems.value.find(i => i.key === props.section))
+const isWebsite = computed(() => websiteGroup.items.some(i => i.key === props.section))
+const groups    = computed(() => (isWebsite.value ? [websiteGroup] : settingsGroups))
+const area      = computed(() => (isWebsite.value
+    ? { label: 'Website',  href: '/dashboard/settings/homepage' }
+    : { label: 'Settings', href: '/dashboard/settings' }))
+
+const current     = computed(() => [websiteGroup, ...settingsGroups].flatMap(g => g.items).find(i => i.key === props.section))
 const breadcrumbs = computed(() => [
     { label: 'Dashboard', href: '/dashboard' },
-    { label: 'Settings',  href: '/dashboard/settings' },
+    { label: area.value.label, href: area.value.href },
     ...(current.value ? [{ label: current.value.label }] : []),
 ])
 </script>
 
 <template>
     <DashboardLayout
-        :title="`Administration — ${current?.label ?? 'Settings'}`"
+        :title="current ? `${current.label} — ${area.label}` : area.label"
         :breadcrumbs="breadcrumbs"
     >
         <!-- ── Settings tab navigation — shows on all screen sizes ─────────────── -->

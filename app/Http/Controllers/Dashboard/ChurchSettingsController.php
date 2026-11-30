@@ -78,7 +78,8 @@ class ChurchSettingsController extends Controller
     public function index(): RedirectResponse
     {
         $this->authorizeSettings();
-        return redirect()->route('dashboard.settings.overview');
+        // Straight to settings, not a second dashboard repeating the home page's numbers.
+        return redirect()->route('dashboard.settings.profile');
     }
 
     // ══════════════════════════════════════════════════════════════════════════

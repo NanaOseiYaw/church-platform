@@ -20,7 +20,7 @@ import {
     Users, Building2, BarChart3, Settings, LogOut,
     Menu, ChevronRight, ExternalLink, Upload, ChevronDown,
     CalendarCheck2, Search, Command, UserCog, ClipboardList, ShieldCheck,
-    Send, FileText, Images, Heart,
+    Send, FileText, Images, Heart, LayoutGrid, Info, Clock, Video, Globe,
 } from 'lucide-vue-next'
 
 withDefaults(defineProps<{
@@ -90,6 +90,19 @@ const navGroups = computed<NavGroup[]>(() => {
             ],
         },
         {
+            // The public website's content, edited week to week. These pages
+            // need church-settings rights, hence admin-only (Gallery: media.view).
+            label: 'Website',
+            items: [
+                { label: 'Homepage',      href: '/dashboard/settings/homepage',      icon: LayoutGrid, adminOnly: true },
+                { label: 'About page',    href: '/dashboard/settings/about-content', icon: Info,       adminOnly: true },
+                { label: 'Service times', href: '/dashboard/settings/services',      icon: Clock,      adminOnly: true },
+                { label: 'Livestream',    href: '/dashboard/settings/livestream',    icon: Video,      adminOnly: true },
+                { label: 'Gallery',       href: '/dashboard/gallery',                icon: Images,     perm: 'media.view' },
+                { label: 'Website settings', href: '/dashboard/settings/website',    icon: Globe,      adminOnly: true },
+            ],
+        },
+        {
             label: 'Work',
             items: [
                 { label: 'Tasks',      href: '/dashboard/tasks',      icon: CheckSquare,   perm: 'tasks.view_own',
@@ -98,7 +111,6 @@ const navGroups = computed<NavGroup[]>(() => {
                 { label: 'My Schedule',href: '/dashboard/scheduling/my-schedule', icon: CalendarDays,  perm: 'scheduling.view', exact: true },
                 { label: 'Attendance', href: '/dashboard/attendance', icon: CalendarCheck2, perm: 'attendance.view' },
                 { label: 'Media',      href: '/dashboard/media',      icon: Upload,        perm: 'media.view' },
-                { label: 'Gallery',    href: '/dashboard/gallery',    icon: Images,        perm: 'media.view' },
             ],
         },
         {
@@ -120,9 +132,8 @@ const navGroups = computed<NavGroup[]>(() => {
             label: 'Administration',
             items: [
                 { label: 'Reports',       href: '/dashboard/reports',          icon: BarChart3, perm: 'reports.view' },
-                // href stays at /dashboard/settings so startsWith() highlights
-                // the item across all section sub-paths (/branding, /contact, etc.)
-                // The controller redirects /dashboard/settings → /dashboard/settings/branding.
+                // Highlighted for settings sub-pages that no more specific item
+                // claims (see isActive). /dashboard/settings opens Church Profile.
                 { label: 'Settings',      href: '/dashboard/settings', icon: Settings, adminOnly: true },
                 { label: 'Audit Log',     href: '/dashboard/audit',    icon: ShieldCheck, perm: 'audit.view' },
             ],
@@ -139,10 +150,19 @@ const navGroups = computed<NavGroup[]>(() => {
     })).filter(g => g.items.length > 0)
 })
 
+/**
+ * The active item is the most specific match: on /dashboard/settings/homepage
+ * that is "Homepage" (Website), not "Settings" as well.
+ */
 function isActive(item: NavItem) {
     const url = page.url.split('?')[0]
     if (item.exact || item.href === '/dashboard') return url === item.href
-    return url.startsWith(item.href)
+    if (!url.startsWith(item.href)) return false
+    const longest = navGroups.value
+        .flatMap(g => g.items)
+        .filter(i => !i.exact && i.href !== '/dashboard' && url.startsWith(i.href))
+        .reduce((a, b) => (b.href.length > a.href.length ? b : a))
+    return longest.href === item.href
 }
 
 function logout() {
@@ -286,8 +306,8 @@ function closeSidebar() { sidebarOpen.value = false }
                                     <UserCog class="w-3.5 h-3.5" />Profile Settings
                                 </Link>
                                 <!-- Church settings: admins only -->
-                                <Link v-if="auth.isAdmin" href="/dashboard/settings/branding" class="flex items-center gap-2 px-2.5 py-2 rounded-lg text-sm text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900 transition-colors" @click="userMenuOpen = false">
-                                    <Settings class="w-3.5 h-3.5" />Administration Center
+                                <Link v-if="auth.isAdmin" href="/dashboard/settings" class="flex items-center gap-2 px-2.5 py-2 rounded-lg text-sm text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900 transition-colors" @click="userMenuOpen = false">
+                                    <Settings class="w-3.5 h-3.5" />Settings
                                 </Link>
                                 <Link href="/" target="_blank" class="flex items-center gap-2 px-2.5 py-2 rounded-lg text-sm text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900 transition-colors" @click="userMenuOpen = false">
                                     <ExternalLink class="w-3.5 h-3.5" />View Public Site

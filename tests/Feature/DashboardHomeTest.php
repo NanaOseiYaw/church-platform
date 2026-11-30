@@ -65,6 +65,15 @@ class DashboardHomeTest extends TestCase
         $this->assertNull($props['thisWeek']['lastAttendance']);
     }
 
+    public function test_settings_opens_on_church_profile_not_a_second_dashboard(): void
+    {
+        $admin = User::factory()->create(['church_id' => $this->church->id]);
+        $admin->assignRole('church_admin');
+
+        $this->actingAs($admin)->get('/dashboard/settings')
+            ->assertRedirect(route('dashboard.settings.profile'));
+    }
+
     public function test_next_service_counts_today_and_reports_distance(): void
     {
         $sunday = \Illuminate\Support\Carbon::parse('2026-11-29 09:00'); // a Sunday
