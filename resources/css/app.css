@@ -170,17 +170,29 @@ body {
 }
 
 /* Hero legibility layer over a photo or video (see Home.vue). */
+/* Tinted with the church's own darkest blue rather than black, so worship
+   footage reads as the brand's dark-blue header, not a grey wash. */
 .hero-scrim {
-    background-color: rgb(0 0 0 / 0.55);
+    --scrim: var(--color-brand-900);
+    /* Phones: the text fills the frame, so the shade is lightest at the very
+       top and strongest from the headline down, where the times sit. */
+    background-image: linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--scrim) 42%, transparent) 0%,
+        color-mix(in oklab, var(--scrim) 66%, transparent) 24%,
+        color-mix(in oklab, var(--scrim) 70%, transparent) 60%,
+        color-mix(in oklab, var(--scrim) 86%, transparent) 100%
+    );
 }
 @media (min-width: 1024px) {
     .hero-scrim {
-        background-color: transparent;
+        /* Text on the left: strongest there, lifting to the right where faces
+           and movement show. */
         background-image: linear-gradient(
             to right,
-            rgb(0 0 0 / 0.70) 0%,
-            rgb(0 0 0 / 0.55) 55%,
-            rgb(0 0 0 / 0.22) 100%
+            color-mix(in oklab, var(--scrim) 78%, transparent) 0%,
+            color-mix(in oklab, var(--scrim) 62%, transparent) 55%,
+            color-mix(in oklab, var(--scrim) 24%, transparent) 100%
         );
     }
 }

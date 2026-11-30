@@ -171,7 +171,7 @@ const ministryAsCards = computed(() =>
                 <!-- Eyebrow + live chip row -->
                 <div class="flex flex-wrap items-center gap-4 md:gap-8 mb-6 sm:mb-8 reveal">
                     <div class="flex items-center gap-3 min-w-0">
-                        <span class="text-xs font-semibold tracking-[0.2em] uppercase text-brand-400 whitespace-nowrap">
+                        <span class="text-xs font-semibold tracking-[0.2em] uppercase text-brand-200 text-balance">
                             {{ church.name }}
                         </span>
                     </div>
@@ -183,7 +183,7 @@ const ministryAsCards = computed(() =>
 
                 <!-- Massive editorial headline — driven by church.tagline -->
                 <h1 class="font-display leading-[0.95] tracking-tight text-balance mb-6 sm:mb-8 reveal reveal-delay-1"
-                    style="font-size: clamp(2.5rem, 11vw, 8.5rem);">
+                    style="font-size: clamp(2.5rem, 11.6vw, 8.5rem);">
                     <span v-if="heroHeadline.start" class="block text-white">{{ heroHeadline.start }}</span>
                     <span class="block gradient-text-light">{{ heroHeadline.last }}</span>
                 </h1>
