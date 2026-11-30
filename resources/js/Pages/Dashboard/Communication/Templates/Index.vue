@@ -64,10 +64,10 @@ function deleteTemplate(t: BroadcastTemplate) {
 </script>
 
 <template>
-    <DashboardLayout title="Templates">
+    <DashboardLayout title="Message templates">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6">
 
-            <PageHeader title="Templates" description="Reusable message templates to speed up your broadcasts.">
+            <PageHeader title="Message templates" description="Wording you can reuse, so a new message does not start from scratch.">
                 <template #actions>
                     <AppButton v-if="canManage" size="sm" @click="openCreate">
                         <Plus class="w-4 h-4" /> New Template

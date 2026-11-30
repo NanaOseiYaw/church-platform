@@ -48,10 +48,10 @@ function deleteBroadcast(b: Broadcast) {
 </script>
 
 <template>
-    <DashboardLayout title="Broadcasts">
+    <DashboardLayout title="Messages">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6">
 
-            <PageHeader title="Broadcasts" description="Send announcements and messages to your members.">
+            <PageHeader title="Messages" description="Send messages to your members.">
                 <template #actions>
                     <AppButton v-if="canSend" href="/dashboard/communication/broadcasts/create" size="sm">
                         <Plus class="w-4 h-4" /> New Broadcast

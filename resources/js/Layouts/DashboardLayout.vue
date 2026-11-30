@@ -123,9 +123,9 @@ const navGroups = computed<NavGroup[]>(() => {
         {
             label: 'Communication',
             items: [
-                { label: 'Broadcasts', href: '/dashboard/communication/broadcasts', icon: Send,     perm: 'communication.view' },
-                { label: 'Templates',  href: '/dashboard/communication/templates',  icon: FileText, perm: 'communication.view' },
-                { label: 'Audiences',  href: '/dashboard/communication/audiences',  icon: Users,    perm: 'communication.view' },
+                { label: 'Messages',          href: '/dashboard/communication/broadcasts', icon: Send,     perm: 'communication.view' },
+                { label: 'Message templates', href: '/dashboard/communication/templates',  icon: FileText, perm: 'communication.view' },
+                { label: 'Contact lists',     href: '/dashboard/communication/audiences',  icon: Users,    perm: 'communication.view' },
             ],
         },
         {
@@ -163,6 +163,16 @@ function isActive(item: NavItem) {
         .filter(i => !i.exact && i.href !== '/dashboard' && url.startsWith(i.href))
         .reduce((a, b) => (b.href.length > a.href.length ? b : a))
     return longest.href === item.href
+}
+
+/** Role as people say it: church_admin → Administrator. */
+function roleLabel(role?: string | null): string {
+    const names: Record<string, string> = {
+        super_admin: 'Platform admin', church_admin: 'Administrator',
+        coordinator: 'Coordinator', member: 'Member',
+    }
+    if (!role) return 'Member'
+    return names[role] ?? role.replace(/_/g, ' ').replace(/^\w/, c => c.toUpperCase())
 }
 
 function logout() {
@@ -279,7 +289,7 @@ function closeSidebar() { sidebarOpen.value = false }
                         <AppAvatar :name="auth.user?.name" :src="auth.user?.avatar" size="sm" />
                         <div class="flex-1 min-w-0">
                             <p class="text-xs font-semibold text-neutral-900 truncate">{{ auth.user?.name }}</p>
-                            <p class="text-[10px] text-neutral-400 truncate capitalize">{{ auth.user?.roles[0] ?? 'member' }}</p>
+                            <p class="text-xs text-neutral-600 truncate">{{ roleLabel(auth.user?.roles?.[0]) }}</p>
                         </div>
                         <ChevronDown :class="['w-3.5 h-3.5 text-neutral-400 transition-transform duration-150', userMenuOpen && 'rotate-180']" />
                     </button>
@@ -458,7 +468,7 @@ function closeSidebar() { sidebarOpen.value = false }
             :class="page.url.startsWith('/dashboard/members') ? 'text-brand-600' : 'text-neutral-400'"
         >
             <Users class="w-5 h-5 shrink-0" />
-            <span class="text-[10px] font-medium leading-none">People</span>
+            <span class="text-[10px] font-medium leading-none">Members</span>
         </Link>
 
         <!-- More (opens full sidebar) -->

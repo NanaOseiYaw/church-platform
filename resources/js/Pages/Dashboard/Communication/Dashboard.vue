@@ -70,14 +70,14 @@ function fmtDate(iso: string | null): string {
                     class="flex flex-col items-center gap-2 p-4 bg-white border border-neutral-200 rounded-xl hover:border-brand-400 hover:bg-brand-50 transition text-center"
                 >
                     <FileText class="w-5 h-5 text-brand-600" />
-                    <span class="text-sm font-medium text-neutral-700">Templates</span>
+                    <span class="text-sm font-medium text-neutral-700">Message templates</span>
                 </Link>
                 <Link
                     href="/dashboard/communication/audiences"
                     class="flex flex-col items-center gap-2 p-4 bg-white border border-neutral-200 rounded-xl hover:border-brand-400 hover:bg-brand-50 transition text-center"
                 >
                     <Users class="w-5 h-5 text-brand-600" />
-                    <span class="text-sm font-medium text-neutral-700">Audiences</span>
+                    <span class="text-sm font-medium text-neutral-700">Contact lists</span>
                 </Link>
                 <Link
                     href="/dashboard/communication/broadcasts"

@@ -112,6 +112,9 @@ class DashboardController extends Controller
         if ($user->can('audit.view')) {
             try {
                 $activityQuery = AuditLog::where('church_id', $churchId)
+                    // Sign-ins and sign-outs are noise on the home page; the
+                    // Audit Log still records and shows them.
+                    ->where('action', 'not like', 'auth.%')
                     ->with('user:id,name,avatar')
                     ->latest()
                     ->limit(8);

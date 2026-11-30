@@ -73,10 +73,10 @@ function deleteAudience(a: BroadcastAudience) {
 </script>
 
 <template>
-    <DashboardLayout title="Saved Audiences">
+    <DashboardLayout title="Contact lists">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6">
 
-            <PageHeader title="Saved Audiences" description="Reusable audience presets for your broadcasts.">
+            <PageHeader title="Contact lists" description="Saved groups of people to send messages to.">
                 <template #actions>
                     <AppButton v-if="canManage" size="sm" @click="openCreate">
                         <Plus class="w-4 h-4" /> New Audience
