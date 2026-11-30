@@ -19,7 +19,16 @@ export function sermonHeadline(title: string): string {
         ?.trim()
 
     const headline = first && first.length >= 3 ? first : title
-    return isAllCaps(headline) ? toTitleCase(headline) : headline
+    return normaliseCaps(headline)
+}
+
+/**
+ * Text typed in capitals throughout ("WOMEN's MINISTRY") in normal
+ * capitalisation ("Women's Ministry"); anything else exactly as written.
+ * Used for sermon titles and ministry names, which arrive as people typed them.
+ */
+export function normaliseCaps(text: string): string {
+    return isAllCaps(text) ? toTitleCase(text) : text
 }
 
 /** Abbreviations that stay in capitals. */

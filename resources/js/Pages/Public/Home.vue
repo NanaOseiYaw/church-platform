@@ -8,7 +8,7 @@ import SermonCard from '@/Components/Cards/SermonCard.vue'
 import AnnouncementCard from '@/Components/Cards/AnnouncementCard.vue'
 import InstagramGallery from '@/Components/Public/InstagramGallery.vue'
 import { useChurch } from '@/composables/useChurch'
-import { sermonHeadline } from '@/composables/useSermonTitle'
+import { sermonHeadline, normaliseCaps } from '@/composables/useSermonTitle'
 import { Link } from '@inertiajs/vue3'
 import type { Event, Sermon, Announcement, Stat, ServiceTime, Testimonial, MinistryHighlight, InstagramPost } from '@/types'
 import { ArrowRight, Play, Pause, Calendar, Instagram, MapPin, Navigation } from 'lucide-vue-next'
@@ -105,6 +105,13 @@ function toggleHeroVideo() {
 }
 
 const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
+
+// Cards earn their space only when there are several ministries and each says
+// something about itself; otherwise half-empty boxes, so a plain list instead.
+const ministryAsCards = computed(() =>
+    props.ministryHighlights.length >= 3
+    && props.ministryHighlights.every(m => (m.description ?? '').trim() !== ''),
+)
 </script>
 
 <template>
@@ -167,11 +174,13 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
                 </h1>
 
                 <!-- Subhead + CTA side-by-side on desktop -->
-                <div class="grid md:grid-cols-[1fr_auto] gap-6 md:gap-12 items-end mb-8 sm:mb-10 reveal reveal-delay-2">
+                <div class="grid gap-6 mb-8 sm:mb-10 reveal reveal-delay-2">
                     <p class="text-base sm:text-lg text-white/75 leading-relaxed max-w-lg">
                         {{ heroDescription ?? church.description ?? 'A community united in faith, purpose, and love — welcoming all who seek to know God.' }}
                     </p>
-                    <div class="flex flex-wrap items-center gap-3 shrink-0">
+                    <!-- Phones: the next step follows the welcome. From md up it moves
+                         down into the Join us row, beside the times it acts on. -->
+                    <div class="flex flex-wrap items-center gap-3 shrink-0 md:hidden">
                         <!-- A plain anchor: Inertia's Link would re-request the page for a hash. -->
                         <a
                             href="#plan-your-visit"
@@ -227,21 +236,40 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
                                 <span>{{ contact.address }}</span>
                             </p>
                         </div>
+                        <div class="flex flex-wrap items-center gap-3 self-start sm:self-auto">
+                        <a
+                            href="#plan-your-visit"
+                            class="hidden md:inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-6 py-3 text-base font-medium text-white shadow-sm transition-colors duration-200 hover:bg-brand-700 active:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-900"
+                        >
+                            I'm New Here
+                            <ArrowRight class="w-4 h-4" aria-hidden="true" />
+                        </a>
+                        <span v-if="props.hasLivestream && sectionVisibility.livestream" class="hidden md:contents">
+                            <AppButton
+                                href="/live"
+                                variant="outline"
+                                class="!border-white/20 !bg-transparent !text-white/80 hover:!text-white hover:!bg-white/10 hover:!border-white/30 min-h-11"
+                            >
+                                <Play class="w-4 h-4" aria-hidden="true" />
+                                Watch Service
+                            </AppButton>
+                        </span>
                         <a
                             v-if="contact.mapsUrl"
                             :href="contact.mapsUrl"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-lg border border-white/30 px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:border-white/60 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:self-auto"
+                            class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-white/30 px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:border-white/60 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white md:py-3 md:text-base"
                         >
                             <Navigation class="w-4 h-4" aria-hidden="true" />
                             Get directions
                             <span class="sr-only">(opens in a map)</span>
                         </a>
                         <AppButton v-else href="/contact" variant="ghost" size="sm"
-                            class="self-start !text-white/85 hover:!text-white hover:!bg-white/15 min-h-11 sm:self-auto">
+                            class="!text-white/85 hover:!text-white hover:!bg-white/15 min-h-11">
                             How to find us <ArrowRight class="w-3.5 h-3.5" aria-hidden="true" />
                         </AppButton>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -357,16 +385,21 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
                         <h2 class="text-4xl md:text-5xl font-display text-white leading-tight mb-6">
                             {{ ministryHeading ?? 'Find your place in our community.' }}
                         </h2>
-                        <p class="text-white/70 text-lg leading-relaxed mb-8">
-                            {{ ministryBody ?? "From worship to outreach, from youth to women's ministry — there is a place for every person in the family of God." }}
+                        <!-- Neutral fallback: it must not name ministries this church may not have. -->
+                        <p class="text-white/75 text-lg leading-relaxed mb-8">
+                            {{ ministryBody ?? 'There is a place for every person in the family of God.' }}
                         </p>
-                        <AppButton href="/ministries" variant="primary">
-                            Explore Ministries
-                            <ArrowRight class="w-4 h-4" />
-                        </AppButton>
+                        <Link
+                            href="/ministries"
+                            class="group inline-flex items-center gap-1.5 py-2 font-semibold text-white hover:text-brand-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-sm"
+                        >
+                            All ministries
+                            <ArrowRight class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+                        </Link>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 reveal reveal-delay-2">
+                    <!-- Enough ministries with descriptions: cards. -->
+                    <div v-if="ministryAsCards" class="grid grid-cols-1 sm:grid-cols-2 gap-3 reveal reveal-delay-2">
                         <Link
                             v-for="ministry in ministryHighlights"
                             :key="ministry.name"
@@ -374,12 +407,28 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
                             class="group block rounded-2xl p-6 border border-white/10 bg-white/5 hover:bg-white/10 hover:-translate-y-1 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                         >
                             <span class="flex items-center justify-between gap-3 text-white font-semibold mb-2">
-                                {{ ministry.name }}
+                                {{ normaliseCaps(ministry.name) }}
                                 <ArrowRight class="w-4 h-4 shrink-0 text-white/50 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-white" aria-hidden="true" />
                             </span>
-                            <span v-if="ministry.description" class="block text-white/70 text-sm leading-relaxed">{{ ministry.description }}</span>
+                            <span v-if="ministry.description" class="block text-white/75 text-sm leading-relaxed">{{ ministry.description }}</span>
                         </Link>
                     </div>
+
+                    <!-- Few ministries, or no descriptions yet: a plain list, no empty boxes. -->
+                    <ul v-else class="divide-y divide-white/10 border-y border-white/10 reveal reveal-delay-2">
+                        <li v-for="ministry in ministryHighlights" :key="ministry.name">
+                            <Link
+                                href="/ministries"
+                                class="group flex items-center justify-between gap-4 py-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-sm"
+                            >
+                                <span class="min-w-0">
+                                    <span class="block font-display text-2xl text-white group-hover:text-brand-200">{{ normaliseCaps(ministry.name) }}</span>
+                                    <span v-if="ministry.description" class="mt-1 block text-sm leading-relaxed text-white/75">{{ ministry.description }}</span>
+                                </span>
+                                <ArrowRight class="w-5 h-5 shrink-0 text-white/50 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-white" aria-hidden="true" />
+                            </Link>
+                        </li>
+                    </ul>
                 </div>
             </div>
         </section>

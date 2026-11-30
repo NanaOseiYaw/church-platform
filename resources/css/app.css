@@ -159,13 +159,14 @@ body {
 }
 /* Dark brand surface — the hero, page headers and dark bands. The church's own
    darkest blue (tenant colour, set at runtime by useBrandColor), lit softly
-   from the top-left and settling deeper toward the bottom, so it reads as one
+   from the top-left and settling only slightly deeper toward the bottom (it
+   stays blue; a stronger black mix read as near-black on tall bands), so it reads as one
    family with the blue navbar instead of near-black with blue glow spots. */
 .gradient-dark-mesh {
     background-color: var(--color-brand-900);
     background-image:
         radial-gradient(ellipse 80% 70% at 15% 0%, color-mix(in oklab, var(--color-brand-700) 55%, transparent) 0%, transparent 70%),
-        linear-gradient(180deg, transparent 55%, color-mix(in oklab, var(--color-brand-900) 60%, black) 100%);
+        linear-gradient(180deg, transparent 55%, color-mix(in oklab, var(--color-brand-900) 88%, black) 100%);
 }
 
 /* ── Card hover lift (uses new elevated shadow token) ──────────────────────── */
