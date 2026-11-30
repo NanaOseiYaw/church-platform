@@ -7,17 +7,30 @@
  * the section itself and writes the hash with replaceState (which fires no
  * popstate), keeping Inertia's history state intact.
  */
-export function scrollToSection(id: string): boolean {
+export function scrollToSection(id: string, options: { instant?: boolean } = {}): boolean {
     const el = document.getElementById(id)
     if (!el) return false
 
-    // Scroll the window to an explicit position (honouring the section's
-    // scroll-margin for the sticky nav) rather than scrollIntoView, which was
-    // seen doing nothing at desktop widths with the body's overflow-x clip.
+    // An explicit window position (honouring the section's scroll-margin for
+    // the sticky nav). Smooth for an in-page jump; instant when arriving from
+    // another page or when the visitor asked for reduced motion.
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0
-    const top = el.getBoundingClientRect().top + window.scrollY - margin
-    window.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' })
+    const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - margin)
+    const instant = options.instant || reduce
+    const start = window.scrollY
+    // 'instant', not 'auto': the html element's CSS scroll-behavior is smooth.
+    window.scrollTo({ top, behavior: (instant ? 'instant' : 'smooth') as ScrollBehavior })
+
+    // A smooth scroll needs animation frames; where they are throttled (a
+    // background tab) it never starts. Land there directly instead.
+    if (!instant) {
+        window.setTimeout(() => {
+            if (Math.abs(window.scrollY - start) < 2 && Math.abs(top - start) > 2) {
+                window.scrollTo({ top, behavior: 'instant' as ScrollBehavior })
+            }
+        }, 500)
+    }
     history.replaceState(history.state, '', `#${id}`)
 
     // Keyboard and screen-reader users continue from the section they jumped to.

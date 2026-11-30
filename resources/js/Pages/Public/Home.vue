@@ -87,7 +87,7 @@ onMounted(() => {
         window.location.hash === '#plan-your-visit'
         || (inertiaPage.url ?? '').endsWith('#plan-your-visit')
     window.setTimeout(() => {
-        if (arrivedForVisit()) scrollToSection('plan-your-visit')
+        if (arrivedForVisit()) scrollToSection('plan-your-visit', { instant: true })
     }, 80)
 })
 
