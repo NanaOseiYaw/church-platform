@@ -4,6 +4,7 @@ import { Link, usePage } from '@inertiajs/vue3'
 import AppButton from '@/Components/UI/AppButton.vue'
 import { Menu, X, ChevronDown } from 'lucide-vue-next'
 import { useChurch } from '@/composables/useChurch'
+import { onSectionLinkClick } from '@/composables/useSectionLink'
 import { useTenantStore } from '@/stores/useTenantStore'
 
 const { church } = useChurch()
@@ -127,8 +128,16 @@ function handleScroll() {
 }
 
 function handleKeydown(e: KeyboardEvent) {
-    if (e.key === 'Escape') closeDropdown()
+    if (e.key !== 'Escape') return
+    closeDropdown()
+    if (mobileOpen.value) {
+        closeMobile()
+        mobileTrigger.value?.focus()
+    }
 }
+
+// Phone menu trigger, refocused when Escape closes the menu.
+const mobileTrigger = ref<HTMLButtonElement | null>(null)
 
 onMounted(() => {
     window.addEventListener('scroll', handleScroll, { passive: true })
@@ -281,14 +290,18 @@ onUnmounted(() => {
                 </AppButton>
             </div>
 
-            <!-- Mobile hamburger -->
+            <!-- Mobile hamburger: a full 44px tap area, nudged so the icon keeps its edge. -->
             <button
-                class="lg:hidden p-2 rounded-lg text-white/80 hover:text-white hover:bg-white/12 transition-colors"
+                ref="mobileTrigger"
+                type="button"
+                class="lg:hidden -mr-2 inline-flex h-11 w-11 items-center justify-center rounded-lg text-white/85 hover:text-white hover:bg-white/12 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 @click="mobileOpen = !mobileOpen"
                 :aria-label="mobileOpen ? 'Close menu' : 'Open menu'"
+                :aria-expanded="mobileOpen"
+                aria-controls="mobile-menu"
             >
-                <X v-if="mobileOpen" class="w-5 h-5" />
-                <Menu v-else class="w-5 h-5" />
+                <X v-if="mobileOpen" class="w-6 h-6" aria-hidden="true" />
+                <Menu v-else class="w-6 h-6" aria-hidden="true" />
             </button>
         </nav>
 
@@ -303,16 +316,30 @@ onUnmounted(() => {
         >
             <div
                 v-if="mobileOpen"
+                id="mobile-menu"
                 class="lg:hidden bg-brand-700 border-t border-white/10"
             >
                 <div class="mx-auto max-w-7xl px-6 py-4 flex flex-col gap-0.5">
+                    <!--
+                        A newcomer's question first: where and when. A plain anchor,
+                        so on the homepage it scrolls and elsewhere it loads the page
+                        at the visit section.
+                    -->
+                    <a
+                        href="/#plan-your-visit"
+                        class="mb-3 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-white px-5 text-base font-semibold text-brand-700 hover:bg-brand-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-700"
+                        @click="(e: MouseEvent) => { closeMobile(); onSectionLinkClick(e, 'plan-your-visit') }"
+                    >
+                        Plan your visit
+                    </a>
+
                     <template v-for="link in navLinks" :key="link.href">
 
                         <!-- Plain link -->
                         <Link
                             v-if="!link.children"
                             :href="link.href"
-                            class="px-3.5 py-2.5 text-sm font-medium text-white/75 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+                            class="flex min-h-11 items-center px-3.5 text-base font-medium text-white/80 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
                             @click="closeMobile"
                         >
                             {{ link.label }}
@@ -323,14 +350,14 @@ onUnmounted(() => {
                             <div class="flex items-center">
                                 <Link
                                     :href="link.href"
-                                    class="flex-1 px-3.5 py-2.5 text-sm font-medium text-white/75 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+                                    class="flex min-h-11 flex-1 items-center px-3.5 text-base font-medium text-white/80 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
                                     @click="closeMobile"
                                 >
                                     {{ link.label }}
                                 </Link>
                                 <button
                                     type="button"
-                                    class="p-2 mr-1 rounded-lg text-white/60 hover:text-white hover:bg-white/10 transition-colors"
+                                    class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-white/70 hover:text-white hover:bg-white/10 transition-colors"
                                     :aria-expanded="expanded === link.label"
                                     :aria-label="`${expanded === link.label ? 'Collapse' : 'Expand'} ${link.label} menu`"
                                     @click="toggleExpanded(link.label)"
@@ -347,7 +374,7 @@ onUnmounted(() => {
                                     v-for="child in link.children"
                                     :key="child.href"
                                     :href="child.href"
-                                    class="px-3.5 py-2 text-sm text-white/65 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+                                    class="flex min-h-11 items-center px-3.5 text-base text-white/75 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
                                     @click="closeMobile"
                                 >
                                     {{ child.label }}
@@ -356,46 +383,36 @@ onUnmounted(() => {
                         </div>
                     </template>
 
-                    <!-- Mobile CTAs -->
-                    <div class="mt-3 pt-3 border-t border-white/10 space-y-2">
-                        <AppButton
+                    <!--
+                        Live and Give as ordinary rows, so neither outweighs the visit.
+                        Sign In is for staff and members and lives in the footer on
+                        phones; signed-in users still get Dashboard here.
+                    -->
+                    <div class="mt-2 pt-2 border-t border-white/10 flex flex-col gap-0.5">
+                        <Link
+                            v-if="livestream.enabled"
+                            href="/live"
+                            class="flex min-h-11 items-center gap-2.5 px-3.5 text-base font-medium text-white/80 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+                            @click="closeMobile"
+                        >
+                            <span v-if="livestream.live" class="w-2 h-2 bg-rose-400 rounded-full motion-safe:animate-pulse" aria-hidden="true"></span>
+                            {{ livestream.live ? 'Watch live now' : 'Watch Live' }}
+                        </Link>
+                        <Link
+                            href="/give"
+                            class="flex min-h-11 items-center px-3.5 text-base font-medium text-white/80 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+                            @click="closeMobile"
+                        >
+                            Give
+                        </Link>
+                        <Link
                             v-if="authUser"
                             href="/dashboard"
-                            variant="ghost"
-                            size="sm"
-                            class="w-full !text-white/75 hover:!text-white hover:!bg-white/10 !border-white/20"
+                            class="flex min-h-11 items-center px-3.5 text-base font-medium text-white/80 hover:text-white hover:bg-white/10 rounded-lg transition-colors"
+                            @click="closeMobile"
                         >
                             Dashboard
-                        </AppButton>
-                        <AppButton
-                            v-else
-                            href="/login"
-                            variant="ghost"
-                            size="sm"
-                            class="w-full !text-white/75 hover:!text-white hover:!bg-white/10"
-                        >
-                            Sign In
-                        </AppButton>
-                        <div class="flex gap-2">
-                            <AppButton
-                                v-if="livestream.enabled"
-                                href="/live"
-                                variant="ghost"
-                                size="sm"
-                                class="flex-1 !text-white/75 hover:!text-white hover:!bg-white/10"
-                            >
-                                <span v-if="livestream.live" class="w-2 h-2 bg-rose-400 rounded-full motion-safe:animate-pulse" aria-hidden="true"></span>
-                                {{ livestream.live ? 'Watch live now' : 'Watch Live' }}
-                            </AppButton>
-                            <AppButton
-                                href="/give"
-                                size="sm"
-                                variant="ghost"
-                                class="flex-1 !border !border-white/35 !text-white hover:!bg-white/12 font-semibold"
-                            >
-                                Give
-                            </AppButton>
-                        </div>
+                        </Link>
                     </div>
                 </div>
             </div>

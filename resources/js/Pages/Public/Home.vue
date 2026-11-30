@@ -10,6 +10,7 @@ import InstagramGallery from '@/Components/Public/InstagramGallery.vue'
 import { useChurch } from '@/composables/useChurch'
 import { sermonHeadline, normaliseCaps } from '@/composables/useSermonTitle'
 import { Link } from '@inertiajs/vue3'
+import { onSectionLinkClick, scrollToSection } from '@/composables/useSectionLink'
 import type { Event, Sermon, Announcement, Stat, ServiceTime, Testimonial, MinistryHighlight, InstagramPost } from '@/types'
 import { ArrowRight, Play, Pause, Calendar, Instagram, MapPin, Navigation } from 'lucide-vue-next'
 import { computed, ref, onMounted, nextTick } from 'vue'
@@ -75,6 +76,14 @@ const heroVideoEl  = ref<HTMLVideoElement | null>(null)
 const videoAllowed = ref(false)
 const videoReady   = ref(false)   // fades in on `canplay`, so no black flash while it loads
 const videoPaused  = ref(false)
+
+// Arriving at /#plan-your-visit from another page (e.g. the phone menu):
+// scroll once the page has laid out, since Inertia restores the top.
+onMounted(() => {
+    if (window.location.hash === '#plan-your-visit') {
+        window.setTimeout(() => scrollToSection('plan-your-visit'), 50)
+    }
+})
 
 onMounted(async () => {
     if (!props.heroVideo) return
@@ -184,6 +193,7 @@ const ministryAsCards = computed(() =>
                         <!-- A plain anchor: Inertia's Link would re-request the page for a hash. -->
                         <a
                             href="#plan-your-visit"
+                            @click="onSectionLinkClick($event, 'plan-your-visit')"
                             class="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-7 py-3.5 text-base font-medium text-white shadow-sm transition-colors duration-200 hover:bg-brand-700 active:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-900"
                         >
                             I'm New Here
@@ -239,6 +249,7 @@ const ministryAsCards = computed(() =>
                         <div class="flex flex-wrap items-center gap-3 self-start sm:self-auto">
                         <a
                             href="#plan-your-visit"
+                            @click="onSectionLinkClick($event, 'plan-your-visit')"
                             class="hidden md:inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-6 py-3 text-base font-medium text-white shadow-sm transition-colors duration-200 hover:bg-brand-700 active:bg-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-900"
                         >
                             I'm New Here
@@ -277,7 +288,7 @@ const ministryAsCards = computed(() =>
             <button
                 v-if="videoAllowed && videoReady"
                 type="button"
-                class="absolute bottom-5 right-5 z-20 inline-flex items-center justify-center w-9 h-9 rounded-full bg-black/40 text-white/80 border border-white/15 backdrop-blur-sm hover:bg-black/60 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white transition-colors"
+                class="absolute bottom-4 right-4 z-20 inline-flex items-center justify-center w-11 h-11 rounded-full bg-black/40 text-white/80 border border-white/15 backdrop-blur-sm hover:bg-black/60 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white transition-colors"
                 :aria-label="videoPaused ? 'Play background video' : 'Pause background video'"
                 @click="toggleHeroVideo"
             >
@@ -543,7 +554,7 @@ const ministryAsCards = computed(() =>
 
         <!-- ── Final CTA ──────────────────────────────────────────────────────── -->
         <!-- Plan your visit: where "I'm New Here" lands. Only settings-backed facts. -->
-        <SectionWrapper id="plan-your-visit" bg="white" centered class="scroll-mt-16">
+        <SectionWrapper id="plan-your-visit" bg="white" centered class="scroll-mt-16 focus:outline-none">
             <div class="max-w-2xl mx-auto">
                 <div class="flex items-center justify-center gap-3 mb-6">
                     <span class="text-xs font-semibold tracking-[0.2em] uppercase text-brand-600">New Here?</span>

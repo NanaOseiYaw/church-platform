@@ -12,6 +12,8 @@ const page = usePage()
 // Same rule as the navbar: no "Watch Live" link when no stream is set up,
 // since it would lead to a page with nothing to watch.
 const livestreamEnabled = computed(() => (page.props as any).livestream?.enabled === true)
+// Sign In lives here on phones (the phone menu leads with visiting instead).
+const signedIn = computed(() => !!(page.props as any).auth?.user)
 const visible = (items: { label: string; href: string }[] = []) =>
     items.filter(item => livestreamEnabled.value || item.href !== '/live')
 
@@ -80,9 +82,18 @@ const links = computed(() => ({
 
             <!-- Bottom bar -->
             <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <p class="text-xs text-brand-200">
-                    &copy; {{ new Date().getFullYear() }} {{ church.name }}. All rights reserved.
-                </p>
+                <div class="flex flex-col items-center gap-2 sm:flex-row sm:gap-5">
+                    <p class="text-xs text-brand-200 text-balance text-center sm:text-left">
+                        &copy; {{ new Date().getFullYear() }} {{ church.name }}. All rights reserved.
+                    </p>
+                    <Link
+                        v-if="!signedIn"
+                        href="/login"
+                        class="inline-flex min-h-11 items-center text-xs font-medium text-brand-200 underline decoration-white/25 underline-offset-4 hover:text-white hover:decoration-white/60 sm:min-h-0"
+                    >
+                        Sign in
+                    </Link>
+                </div>
 
                 <!-- Socials -->
                 <div class="flex items-center gap-3">
