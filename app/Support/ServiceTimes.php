@@ -66,4 +66,47 @@ class ServiceTimes
 
         return array_values($byDay);
     }
+
+    /**
+     * The next service from today on (today counts, since the service may still
+     * be coming): its day, times, the date and how far away it is. Null when no
+     * service times are set.
+     *
+     * @return array{day: string, times: array<int, string>, date: string, label: string}|null
+     */
+    public static function next(mixed $rows, ?\DateTimeInterface $now = null): ?array
+    {
+        $now  = $now ? \Illuminate\Support\Carbon::instance($now) : now();
+        $days = ['sunday' => 0, 'monday' => 1, 'tuesday' => 2, 'wednesday' => 3,
+                 'thursday' => 4, 'friday' => 5, 'saturday' => 6];
+
+        $best = null;
+        $bestAhead = PHP_INT_MAX;
+        foreach (self::forDisplay($rows) as $service) {
+            $dow = $days[mb_strtolower($service['day'])] ?? null;
+            if ($dow === null) continue;
+            $ahead = ($dow - (int) $now->format('w') + 7) % 7;
+            if ($ahead < $bestAhead) {
+                $bestAhead = $ahead;
+                $best = $service;
+            }
+        }
+
+        if ($best === null) {
+            return null;
+        }
+
+        $date = $now->copy()->addDays($bestAhead);
+
+        return [
+            'day'   => $best['day'],
+            'times' => $best['times'],
+            'date'  => $date->format('D j M'),
+            'label' => match ($bestAhead) {
+                0       => 'Today',
+                1       => 'Tomorrow',
+                default => 'In ' . $bestAhead . ' days',
+            },
+        ];
+    }
 }

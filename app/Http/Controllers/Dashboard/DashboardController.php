@@ -7,14 +7,14 @@ use App\Http\Resources\AnnouncementResource;
 use App\Http\Resources\EventResource;
 use App\Http\Resources\TaskResource;
 use App\Models\Announcement;
+use App\Models\Church;
+use App\Models\Sermon;
+use App\Support\ServiceTimes;
 use App\Models\AttendanceSession;
-use App\Models\Department;
 use App\Models\Event;
 use App\Models\AuditLog;
 use App\Models\Task;
-use App\Models\User;
 use App\Models\VolunteerAssignment;
-use App\Http\Resources\AttendanceSessionResource;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -53,15 +53,14 @@ class DashboardController extends Controller
             ->take(5)
             ->get();
 
-        $stats = $user->hasPermissionTo('reports.view') ? [
-            'total_members'      => User::where('church_id', $churchId)->count(),
-            'upcoming_events'    => Event::forChurch($churchId)->where('start_at', '>=', now())->count(),
-            'pending_tasks'      => Task::forChurch($churchId)->whereIn('status', ['pending', 'in_progress'])->count(),
-            'active_departments' => Department::forChurch($churchId)->where('is_active', true)->count(),
-        ] : null;
+        // ── This week ─────────────────────────────────────────────────────────
+        // The facts a volunteer or leader opens the dashboard for, instead of a
+        // row of totals: the next service, the last attendance (with how long
+        // ago it was) and the latest sermon. Each part only for roles that can
+        // see it; null when there is nothing to show.
+        $church = Church::find($churchId);
 
-        // Recent attendance sessions for dashboard widget (admins/coordinators only)
-        $recentSessions = $user->hasPermissionTo('attendance.view')
+        $lastSession = $user->hasPermissionTo('attendance.view')
             ? AttendanceSession::forChurch($churchId)
                 ->where('status', 'completed')
                 ->orderByDesc('scheduled_at')
@@ -69,9 +68,44 @@ class DashboardController extends Controller
                     'attendances',
                     'attendances as present_count' => fn ($q) => $q->where('status', 'present'),
                 ])
-                ->take(4)
-                ->get()
-            : collect();
+                ->first()
+            : null;
+
+        $latestSermon = $user->hasPermissionTo('sermons.view')
+            ? Sermon::whereNotNull('preached_at')->latest('preached_at')->first()
+            : null;
+
+        $thisWeek = [
+            'nextService' => ServiceTimes::next($church?->service_times ?? []),
+            'lastAttendance' => $lastSession ? [
+                'id'      => $lastSession->id,
+                'title'   => $lastSession->title,
+                'date'    => $lastSession->scheduled_at?->format('D j M'),
+                'ago'     => $lastSession->scheduled_at?->diffForHumans(),
+                'present' => (int) ($lastSession->present_count ?? 0),
+                'total'   => (int) ($lastSession->attendances_count ?? 0),
+            ] : null,
+            'latestSermon' => $latestSermon ? [
+                'id'    => $latestSermon->id,
+                'title' => $latestSermon->title,
+                'date'  => $latestSermon->preached_at?->format('D j M'),
+                'ago'   => $latestSermon->preached_at?->diffForHumans(),
+            ] : null,
+            'canSeeAttendance' => $user->hasPermissionTo('attendance.view'),
+            'canSeeSermons'    => $user->hasPermissionTo('sermons.view'),
+        ];
+
+        // The weekly jobs, as buttons — only the ones this person may do.
+        $quickActions = array_values(array_filter([
+            $user->hasPermissionTo('events.create')
+                ? ['key' => 'event', 'label' => 'New event', 'href' => '/dashboard/events/create'] : null,
+            $user->hasPermissionTo('announcements.create')
+                ? ['key' => 'announcement', 'label' => 'Post announcement', 'href' => '/dashboard/announcements/create'] : null,
+            $user->can('update', Church::class)
+                ? ['key' => 'homepage', 'label' => 'Edit homepage', 'href' => '/dashboard/settings/homepage'] : null,
+            $user->hasPermissionTo('attendance.manage')
+                ? ['key' => 'attendance', 'label' => 'Record attendance', 'href' => '/dashboard/attendance/create'] : null,
+        ]));
 
         // Recent activity widget — only for users with audit.view permission
         $recentActivity = [];
@@ -143,8 +177,8 @@ class DashboardController extends Controller
             'upcomingEvents'      => EventResource::collection($upcomingEvents),
             'recentAnnouncements' => AnnouncementResource::collection($recentAnnouncements),
             'myTasks'             => TaskResource::collection($myTasks),
-            'stats'               => $stats,
-            'recentSessions'      => AttendanceSessionResource::collection($recentSessions),
+            'thisWeek'            => $thisWeek,
+            'quickActions'        => $quickActions,
             'recentActivity'      => $recentActivity,
             'myUpcomingAssignments' => $myUpcomingAssignments,
         ]);
