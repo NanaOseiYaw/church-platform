@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
+import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import { Head, Link, router, usePage } from '@inertiajs/vue3'
 import { route } from 'ziggy-js'
 import { onClickOutside } from '@vueuse/core'
@@ -20,7 +20,7 @@ import {
     Users, Building2, BarChart3, Settings, LogOut,
     Menu, ChevronRight, ExternalLink, Upload, ChevronDown,
     CalendarCheck2, Search, Command, UserCog, ClipboardList, ShieldCheck,
-    Send, FileText, Images, Heart, LayoutGrid, Info, Clock, Video, Globe,
+    Send, FileText, Images, Heart, LayoutGrid, Info, Clock, Video, Globe, X,
 } from 'lucide-vue-next'
 
 withDefaults(defineProps<{
@@ -51,8 +51,35 @@ useRealtimeNotifications()
 const sidebarOpen     = ref(false)
 const userMenuOpen    = ref(false)
 const userMenuRef     = ref<HTMLElement | null>(null)
+// The top bar's account button has its own menu, opened right below it (it
+// used to open the sidebar's menu: ~1,200px away on desktop, off-screen on a
+// phone where the sidebar is hidden).
+const accountMenuOpen = ref(false)
+const accountMenuRef  = ref<HTMLElement | null>(null)
+const sidebarToggle   = ref<HTMLButtonElement | null>(null)
+const sidebarEl       = ref<HTMLElement | null>(null)
 
 onClickOutside(userMenuRef, () => { userMenuOpen.value = false })
+onClickOutside(accountMenuRef, () => { accountMenuOpen.value = false })
+
+// Phone menu: focus moves into it on open and back to the toggle on close, so
+// keyboard and screen-reader users are not left behind the overlay.
+watch(sidebarOpen, async (open) => {
+    if (!window.matchMedia('(max-width: 1023px)').matches) return
+    await nextTick()
+    if (open) sidebarEl.value?.querySelector<HTMLElement>('[data-sidebar-close]')?.focus()
+    else sidebarToggle.value?.focus()
+})
+
+// Escape closes whatever is open, innermost first.
+function onEscape(e: KeyboardEvent) {
+    if (e.key !== 'Escape') return
+    if (accountMenuOpen.value) { accountMenuOpen.value = false; return }
+    if (userMenuOpen.value)    { userMenuOpen.value = false; return }
+    if (sidebarOpen.value)     { sidebarOpen.value = false }
+}
+onMounted(() => window.addEventListener('keydown', onEscape))
+onUnmounted(() => window.removeEventListener('keydown', onEscape))
 
 // ── Navigation definition ────────────────────────────────────────────────────
 interface NavItem {
@@ -228,6 +255,9 @@ function closeSidebar() { sidebarOpen.value = false }
 
         <!-- ── Sidebar ───────────────────────────────────────────────────────── -->
         <aside
+            id="dashboard-sidebar"
+            ref="sidebarEl"
+            aria-label="Main menu"
             :class="[
                 'fixed lg:relative inset-y-0 left-0 z-40 w-60 flex flex-col bg-white border-r border-neutral-100 transition-transform duration-300 lg:translate-x-0',
                 sidebarOpen ? 'translate-x-0' : '-translate-x-full',
@@ -241,6 +271,16 @@ function closeSidebar() { sidebarOpen.value = false }
                     </div>
                     <span class="text-sm font-semibold text-neutral-900 truncate">{{ tenant.churchName }}</span>
                 </Link>
+                <!-- Phones: an explicit way out of the menu (tap outside and Escape work too). -->
+                <button
+                    type="button"
+                    data-sidebar-close
+                    class="lg:hidden ml-auto -mr-2 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-neutral-600 hover:bg-neutral-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                    aria-label="Close menu"
+                    @click="closeSidebar"
+                >
+                    <X class="h-5 w-5" aria-hidden="true" />
+                </button>
             </div>
 
             <!-- Nav groups -->
@@ -283,7 +323,10 @@ function closeSidebar() { sidebarOpen.value = false }
                 <!-- User row + dropdown trigger -->
                 <div ref="userMenuRef" class="relative">
                     <button
+                        type="button"
                         class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg hover:bg-neutral-50 transition-colors text-left"
+                        :aria-expanded="userMenuOpen"
+                        aria-haspopup="menu"
                         @click="userMenuOpen = !userMenuOpen"
                     >
                         <AppAvatar :name="auth.user?.name" :src="auth.user?.avatar" size="sm" />
@@ -341,7 +384,11 @@ function closeSidebar() { sidebarOpen.value = false }
             <header class="h-14 bg-white border-b border-neutral-100 flex items-center gap-3 px-4 lg:px-6 shrink-0">
                 <!-- Mobile sidebar toggle -->
                 <button
-                    class="lg:hidden p-1.5 rounded-lg hover:bg-neutral-100 text-neutral-500"
+                    ref="sidebarToggle"
+                    type="button"
+                    class="lg:hidden -ml-2 inline-flex h-11 w-11 items-center justify-center rounded-lg hover:bg-neutral-100 text-neutral-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                    :aria-expanded="sidebarOpen"
+                    aria-controls="dashboard-sidebar"
                     @click="sidebarOpen = true"
                     aria-label="Open menu"
                 >
@@ -383,7 +430,7 @@ function closeSidebar() { sidebarOpen.value = false }
                     <!-- Mobile search icon button -->
                     <button
                         type="button"
-                        class="sm:hidden p-1.5 rounded-lg hover:bg-neutral-100 text-neutral-500 transition-colors"
+                        class="sm:hidden inline-flex h-11 w-11 items-center justify-center rounded-lg hover:bg-neutral-100 text-neutral-600 transition-colors"
                         @click="search.open()"
                         aria-label="Search"
                     >
@@ -393,16 +440,58 @@ function closeSidebar() { sidebarOpen.value = false }
                     <!-- Notifications -->
                     <NotificationDropdown />
 
-                    <!-- Avatar chip -->
-                    <button
-                        class="flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-lg hover:bg-neutral-100 transition-colors"
-                        @click="userMenuOpen = !userMenuOpen"
-                    >
-                        <AppAvatar :name="auth.user?.name" :src="auth.user?.avatar" size="xs" />
-                        <span class="hidden sm:block text-xs font-medium text-neutral-700 truncate max-w-[100px]">
-                            {{ auth.user?.name?.split(' ')[0] }}
-                        </span>
-                    </button>
+                    <!-- Account: its own menu, opened right below the button -->
+                    <div ref="accountMenuRef" class="relative">
+                        <button
+                            type="button"
+                            class="flex min-h-11 min-w-11 items-center justify-center gap-2 pl-1 pr-2.5 rounded-lg hover:bg-neutral-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                            :aria-expanded="accountMenuOpen"
+                            aria-haspopup="menu"
+                            :aria-label="`Account menu for ${auth.user?.name ?? 'you'}`"
+                            @click="accountMenuOpen = !accountMenuOpen"
+                        >
+                            <AppAvatar :name="auth.user?.name" :src="auth.user?.avatar" size="xs" />
+                            <span class="hidden sm:block text-xs font-medium text-neutral-700 truncate max-w-[100px]">
+                                {{ auth.user?.name?.split(' ')[0] }}
+                            </span>
+                            <ChevronDown :class="['hidden sm:block w-3.5 h-3.5 text-neutral-500 transition-transform duration-150', accountMenuOpen && 'rotate-180']" aria-hidden="true" />
+                        </button>
+
+                        <Transition
+                            enter-active-class="transition duration-100 ease-out"
+                            enter-from-class="opacity-0 -translate-y-1"
+                            enter-to-class="opacity-100 translate-y-0"
+                            leave-active-class="transition duration-75 ease-in"
+                            leave-from-class="opacity-100"
+                            leave-to-class="opacity-0"
+                        >
+                            <div
+                                v-if="accountMenuOpen"
+                                class="absolute right-0 top-full mt-1 w-60 bg-white border border-neutral-200 rounded-xl shadow-xl overflow-hidden z-40"
+                            >
+                                <div class="px-3 py-2.5 border-b border-neutral-100">
+                                    <p class="text-sm font-medium text-neutral-900 truncate">{{ auth.user?.name }}</p>
+                                    <p class="text-xs text-neutral-600 truncate">{{ auth.user?.email }}</p>
+                                </div>
+                                <div class="p-1.5 space-y-0.5">
+                                    <Link href="/dashboard/profile" class="flex min-h-11 items-center gap-2 px-2.5 rounded-lg text-sm text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 transition-colors" @click="accountMenuOpen = false">
+                                        <UserCog class="w-4 h-4" aria-hidden="true" />Profile Settings
+                                    </Link>
+                                    <Link v-if="auth.isAdmin" href="/dashboard/settings" class="flex min-h-11 items-center gap-2 px-2.5 rounded-lg text-sm text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 transition-colors" @click="accountMenuOpen = false">
+                                        <Settings class="w-4 h-4" aria-hidden="true" />Settings
+                                    </Link>
+                                    <a href="/" target="_blank" rel="noopener" class="flex min-h-11 items-center gap-2 px-2.5 rounded-lg text-sm text-neutral-700 hover:bg-neutral-50 hover:text-neutral-900 transition-colors" @click="accountMenuOpen = false">
+                                        <ExternalLink class="w-4 h-4" aria-hidden="true" />View Public Site
+                                    </a>
+                                </div>
+                                <div class="p-1.5 border-t border-neutral-100">
+                                    <button type="button" class="w-full flex min-h-11 items-center gap-2 px-2.5 rounded-lg text-sm text-rose-700 hover:bg-rose-50 transition-colors" @click="logout">
+                                        <LogOut class="w-4 h-4" aria-hidden="true" />Sign out
+                                    </button>
+                                </div>
+                            </div>
+                        </Transition>
+                    </div>
                 </div>
             </header>
 
