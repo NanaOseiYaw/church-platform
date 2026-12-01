@@ -89,7 +89,7 @@ function closeMenus() {
                     @input="onSearch"
                     type="search"
                     placeholder="Search workspaces…"
-                    class="w-full pl-9 pr-3 py-2 text-sm border border-neutral-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-400 placeholder:text-neutral-400 transition"
+                    class="w-full pl-9 pr-3 py-2 text-sm border border-neutral-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-400 placeholder:text-neutral-500 transition"
                 />
             </div>
         </div>
@@ -137,11 +137,11 @@ function closeMenus() {
                                     <p class="text-sm font-semibold text-neutral-900 truncate leading-tight">{{ dept.name }}</p>
                                     <div class="flex items-center gap-1.5 mt-0.5 flex-wrap">
                                         <!-- Visibility badge -->
-                                        <span :class="['inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[10px] font-medium', visibilityBadgeClass(dept.visibility)]">
+                                        <span :class="['inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-xs font-medium', visibilityBadgeClass(dept.visibility)]">
                                             {{ visibilityIcon(dept.visibility) }} {{ visibilityLabel(dept.visibility) }}
                                         </span>
                                         <!-- Active badge -->
-                                        <span :class="['inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-medium', dept.is_active ? 'bg-emerald-50 text-emerald-700' : 'bg-neutral-100 text-neutral-400']">
+                                        <span :class="['inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium', dept.is_active ? 'bg-emerald-50 text-emerald-700' : 'bg-neutral-100 text-neutral-500']">
                                             {{ dept.is_active ? 'Active' : 'Inactive' }}
                                         </span>
                                     </div>
@@ -151,7 +151,7 @@ function closeMenus() {
                             <!-- Context menu -->
                             <div v-if="auth.can('departments.edit') || auth.can('departments.delete')" class="relative shrink-0" @click.stop>
                                 <button
-                                    class="p-1.5 rounded-lg hover:bg-neutral-100 text-neutral-300 group-hover:text-neutral-400 hover:text-neutral-600 transition-colors"
+                                    class="p-1.5 rounded-lg hover:bg-neutral-100 text-neutral-500 group-hover:text-neutral-400 hover:text-neutral-600 transition-colors"
                                     @click="toggleMenu(dept.id)"
                                 >
                                     <MoreHorizontal class="w-4 h-4" />
@@ -193,7 +193,7 @@ function closeMenus() {
                         </p>
 
                         <!-- Stats row -->
-                        <div class="flex items-center gap-3 text-[11px] text-neutral-400">
+                        <div class="flex items-center gap-3 text-xs text-neutral-500">
                             <span class="flex items-center gap-1">
                                 <Users class="w-3.5 h-3.5" />
                                 {{ dept.members_count ?? 0 }}
@@ -214,11 +214,11 @@ function closeMenus() {
 
                         <!-- Footer -->
                         <div class="flex items-center justify-between pt-2 border-t border-neutral-50">
-                            <div v-if="dept.coordinator" class="flex items-center gap-1.5 text-xs text-neutral-400">
+                            <div v-if="dept.coordinator" class="flex items-center gap-1.5 text-xs text-neutral-500">
                                 <UserCheck class="w-3.5 h-3.5" />
                                 <span class="truncate max-w-[100px]">{{ dept.coordinator.name }}</span>
                             </div>
-                            <div v-else class="text-xs text-neutral-300">No coordinator</div>
+                            <div v-else class="text-xs text-neutral-500">No coordinator</div>
 
                             <Link
                                 :href="`/dashboard/departments/${dept.id}`"

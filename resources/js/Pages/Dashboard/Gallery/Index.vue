@@ -101,13 +101,13 @@ function deleteImage(image: GalleryImage) {
                 <div v-else class="flex flex-col items-center gap-2">
                     <Upload class="w-8 h-8 text-neutral-300" />
                     <p class="text-sm text-neutral-500">Click to select an image</p>
-                    <p class="text-xs text-neutral-400">JPG, PNG, WebP — max 10 MB</p>
+                    <p class="text-xs text-neutral-500">JPG, PNG, WebP — max 10 MB</p>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                    <label class="block text-sm font-medium text-neutral-700 mb-1">Title <span class="text-neutral-400 font-normal">(optional)</span></label>
+                    <label class="block text-sm font-medium text-neutral-700 mb-1">Title <span class="text-neutral-500 font-normal">(optional)</span></label>
                     <input
                         v-model="form.title"
                         type="text"
@@ -116,7 +116,7 @@ function deleteImage(image: GalleryImage) {
                     />
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-neutral-700 mb-1">Caption <span class="text-neutral-400 font-normal">(optional)</span></label>
+                    <label class="block text-sm font-medium text-neutral-700 mb-1">Caption <span class="text-neutral-500 font-normal">(optional)</span></label>
                     <input
                         v-model="form.caption"
                         type="text"
@@ -147,7 +147,7 @@ function deleteImage(image: GalleryImage) {
                 <Images class="w-7 h-7 text-neutral-300" />
             </div>
             <p class="text-sm font-medium text-neutral-600 mb-1">No photos yet</p>
-            <p class="text-xs text-neutral-400">Upload your first photo to get started.</p>
+            <p class="text-xs text-neutral-500">Upload your first photo to get started.</p>
         </div>
 
         <!-- Grid -->
@@ -172,7 +172,7 @@ function deleteImage(image: GalleryImage) {
                             :class="image.is_published
                                 ? 'bg-emerald-500 text-white'
                                 : 'bg-neutral-700 text-white/70'"
-                            class="text-[9px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full"
+                            class="text-xs font-bold uppercase tracking-wide px-2 py-0.5 rounded-full"
                         >
                             {{ image.is_published ? 'Published' : 'Draft' }}
                         </span>

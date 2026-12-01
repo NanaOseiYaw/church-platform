@@ -144,7 +144,7 @@ const statusBadgeColor = (s: string): 'neutral' | 'error' => s === 'failed' ? 'e
             <div class="flex items-center gap-3">
                 <a
                     :href="`/dashboard/communication/broadcasts/${broadcast.id}`"
-                    class="p-2 text-neutral-400 hover:text-neutral-700 rounded-lg hover:bg-neutral-100 transition"
+                    class="p-2 text-neutral-500 hover:text-neutral-700 rounded-lg hover:bg-neutral-100 transition"
                 >
                     <ArrowLeft class="w-5 h-5" />
                 </a>
@@ -153,7 +153,7 @@ const statusBadgeColor = (s: string): 'neutral' | 'error' => s === 'failed' ? 'e
                         <Pencil class="w-4 h-4 text-neutral-400 shrink-0" />
                         Edit Draft
                     </h1>
-                    <p class="text-xs text-neutral-400 truncate mt-0.5">{{ broadcast.title }}</p>
+                    <p class="text-xs text-neutral-500 truncate mt-0.5">{{ broadcast.title }}</p>
                 </div>
                 <AppBadge :color="statusBadgeColor(broadcast.status)" class="capitalize">{{ broadcast.status }}</AppBadge>
                 <AppButton type="button" variant="outline" size="sm" @click="loadPreview">
@@ -256,11 +256,11 @@ const statusBadgeColor = (s: string): 'neutral' | 'error' => s === 'failed' ? 'e
                     <!-- Live count badge -->
                     <div class="flex items-center gap-2 pt-1">
                         <div class="h-px flex-1 bg-neutral-100"></div>
-                        <span v-if="countLoading" class="text-xs text-neutral-400">Counting…</span>
+                        <span v-if="countLoading" class="text-xs text-neutral-500">Counting…</span>
                         <AppBadge v-else-if="recipientCount !== null" color="brand">
                             {{ recipientCount }} recipient{{ recipientCount !== 1 ? 's' : '' }}
                         </AppBadge>
-                        <span v-else class="text-xs text-neutral-400">—</span>
+                        <span v-else class="text-xs text-neutral-500">—</span>
                         <div class="h-px flex-1 bg-neutral-100"></div>
                     </div>
                 </div>
@@ -372,7 +372,7 @@ const statusBadgeColor = (s: string): 'neutral' | 'error' => s === 'failed' ? 'e
         <AppModal :open="showPreview" title="Message Preview" @close="showPreview = false">
             <div class="space-y-4">
                 <div class="bg-neutral-50 rounded-lg p-4 text-sm text-neutral-700 whitespace-pre-wrap">{{ preview }}</div>
-                <p class="text-xs text-neutral-400">Variables shown as-is — they are replaced per recipient when delivered.</p>
+                <p class="text-xs text-neutral-500">Variables shown as-is — they are replaced per recipient when delivered.</p>
             </div>
             <template #footer>
                 <AppButton class="w-full" @click="showPreview = false">Close</AppButton>

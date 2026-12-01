@@ -117,7 +117,7 @@ function navigate() {
                     @input="onSearch"
                     type="search"
                     placeholder="Search announcements…"
-                    class="w-56 pl-9 pr-3 py-2 text-sm border border-neutral-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-400 placeholder:text-neutral-400 transition"
+                    class="w-56 pl-9 pr-3 py-2 text-sm border border-neutral-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-400 placeholder:text-neutral-500 transition"
                 />
             </div>
         </div>

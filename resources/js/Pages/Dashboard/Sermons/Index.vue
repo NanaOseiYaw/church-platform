@@ -246,7 +246,7 @@ function vBadge(s: DashboardSermon) {
 
                         <!-- YouTube badge -->
                         <div v-if="sermon.provider === 'youtube'" class="absolute top-2 left-2">
-                            <span class="inline-flex items-center gap-0.5 bg-red-600 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">
+                            <span class="inline-flex items-center gap-0.5 bg-red-600 text-white text-xs font-bold px-1.5 py-0.5 rounded">
                                 <Youtube class="w-2.5 h-2.5" /> YT
                             </span>
                         </div>
@@ -271,7 +271,7 @@ function vBadge(s: DashboardSermon) {
 
                     <!-- Content -->
                     <div class="p-4">
-                        <div v-if="sermon.series" class="text-[11px] font-semibold uppercase tracking-wider text-brand-600 mb-1">
+                        <div v-if="sermon.series" class="text-xs font-semibold uppercase tracking-wider text-brand-600 mb-1">
                             {{ sermon.series }}
                         </div>
                         <h3 class="text-sm font-semibold text-neutral-900 line-clamp-2 leading-snug mb-1 group-hover:text-brand-700 transition-colors">
@@ -279,7 +279,7 @@ function vBadge(s: DashboardSermon) {
                         </h3>
                         <p class="text-xs text-neutral-500 mb-2">{{ sermon.speaker }}</p>
 
-                        <div class="flex items-center justify-between text-xs text-neutral-400">
+                        <div class="flex items-center justify-between text-xs text-neutral-500">
                             <div class="flex items-center gap-2">
                                 <span v-if="sermon.preached_at_formatted">{{ sermon.preached_at_formatted }}</span>
                                 <span v-if="sermon.duration" class="flex items-center gap-0.5">
@@ -299,7 +299,7 @@ function vBadge(s: DashboardSermon) {
                     <!-- Visibility badge — click to cycle -->
                     <button
                         type="button"
-                        :class="['text-[10px] font-semibold px-2 py-0.5 rounded-full transition-colors cursor-pointer', vBadge(sermon).cls]"
+                        :class="['text-xs font-semibold px-2 py-0.5 rounded-full transition-colors cursor-pointer', vBadge(sermon).cls]"
                         :disabled="loading.has(sermon.id)"
                         :title="`Click to cycle visibility`"
                         @click.stop="cycleVisibility(sermon)"
@@ -316,7 +316,7 @@ function vBadge(s: DashboardSermon) {
                                 'p-1.5 rounded-lg transition-colors',
                                 sermon.is_featured
                                     ? 'text-amber-500 bg-amber-50'
-                                    : 'text-neutral-300 hover:text-amber-500 hover:bg-amber-50',
+                                    : 'text-neutral-500 hover:text-amber-500 hover:bg-amber-50',
                             ]"
                             :disabled="loading.has(sermon.id)"
                             @click.stop="toggleFeature(sermon)"
@@ -328,7 +328,7 @@ function vBadge(s: DashboardSermon) {
                             v-if="canDelete"
                             type="button"
                             title="Remove sermon"
-                            class="p-1.5 rounded-lg text-neutral-300 hover:text-rose-500 hover:bg-rose-50 transition-colors"
+                            class="p-1.5 rounded-lg text-neutral-500 hover:text-rose-500 hover:bg-rose-50 transition-colors"
                             @click.stop="confirmDelete(sermon)"
                         >
                             <Trash2 class="w-3.5 h-3.5" />

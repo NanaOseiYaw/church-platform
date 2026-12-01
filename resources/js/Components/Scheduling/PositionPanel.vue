@@ -50,8 +50,8 @@ function removeAssignment(assignment: VolunteerAssignment) {
 </script>
 
 <template>
-    <div class="flex flex-1 flex-col overflow-y-auto bg-gray-50 p-6">
-        <div v-if="positions.length === 0" class="flex flex-1 items-center justify-center text-sm text-gray-400">
+    <div class="flex flex-1 flex-col overflow-y-auto bg-neutral-50 p-6">
+        <div v-if="positions.length === 0" class="flex flex-1 items-center justify-center text-sm text-neutral-500">
             No positions in this department yet.
         </div>
 
@@ -59,18 +59,18 @@ function removeAssignment(assignment: VolunteerAssignment) {
             <div
                 v-for="pp in positions"
                 :key="pp.id"
-                class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm"
+                class="rounded-xl border border-neutral-200 bg-white p-4 shadow-sm"
             >
                 <!-- Position header -->
                 <div class="mb-3 flex items-center justify-between gap-2">
                     <div>
-                        <p class="font-medium text-gray-900">{{ pp.serving_position?.name }}</p>
-                        <p v-if="pp.notes" class="mt-0.5 text-xs text-gray-500">{{ pp.notes }}</p>
+                        <p class="font-medium text-neutral-900">{{ pp.serving_position?.name }}</p>
+                        <p v-if="pp.notes" class="mt-0.5 text-xs text-neutral-500">{{ pp.notes }}</p>
                     </div>
                     <span
                         :class="[
                             'text-xs font-medium',
-                            pp.is_filled ? 'text-green-600' : 'text-gray-400',
+                            pp.is_filled ? 'text-green-600' : 'text-neutral-500',
                         ]"
                     >
                         {{ pp.is_filled ? 'Filled' : 'Open' }}
@@ -92,7 +92,7 @@ function removeAssignment(assignment: VolunteerAssignment) {
                 <button
                     v-if="canManage && planStatus !== 'archived'"
                     type="button"
-                    class="mt-2 flex w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-gray-300 py-2 text-sm text-gray-500 hover:border-brand-400 hover:text-brand-600"
+                    class="mt-2 flex w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-neutral-300 py-2 text-sm text-neutral-500 hover:border-brand-400 hover:text-brand-600"
                     @click="openDrawer(pp.id)"
                 >
                     <UserPlus class="h-3.5 w-3.5" />

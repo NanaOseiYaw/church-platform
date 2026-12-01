@@ -183,7 +183,7 @@ const showGroups = computed(() => store.hasResults && !store.loading)
                                 :value="store.query"
                                 type="text"
                                 placeholder="Search members, events, tasks…"
-                                class="flex-1 bg-transparent text-sm text-neutral-900 placeholder-neutral-400 outline-none"
+                                class="flex-1 bg-transparent text-sm text-neutral-900 placeholder-neutral-500 outline-none"
                                 autocomplete="off"
                                 spellcheck="false"
                                 @input="onInput"
@@ -210,7 +210,7 @@ const showGroups = computed(() => store.hasResults && !store.loading)
                                 v-else
                                 class="flex items-center gap-0.5 shrink-0"
                             >
-                                <kbd class="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-neutral-100 text-neutral-400 text-[10px] rounded-md font-medium">
+                                <kbd class="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-neutral-100 text-neutral-500 text-xs rounded-md font-medium">
                                     <Command class="w-2.5 h-2.5" />K
                                 </kbd>
                             </div>
@@ -235,7 +235,7 @@ const showGroups = computed(() => store.hasResults && !store.loading)
                                     <Search class="w-4.5 h-4.5 w-[18px] h-[18px] text-brand-500" />
                                 </div>
                                 <p class="text-sm font-medium text-neutral-700">Search across your church</p>
-                                <p class="text-xs text-neutral-400 mt-1">
+                                <p class="text-xs text-neutral-500 mt-1">
                                     Members, events, tasks, announcements&hellip;
                                 </p>
                             </div>
@@ -262,23 +262,23 @@ const showGroups = computed(() => store.hasResults && !store.loading)
                             v-if="showGroups"
                             class="flex items-center justify-between gap-4 px-4 py-2 border-t border-neutral-100 bg-neutral-50/60"
                         >
-                            <div class="flex items-center gap-3 text-[10px] text-neutral-400">
+                            <div class="flex items-center gap-3 text-xs text-neutral-500">
                                 <span class="flex items-center gap-1">
-                                    <kbd class="px-1.5 py-0.5 bg-white border border-neutral-200 rounded text-[10px] font-medium">↑↓</kbd>
+                                    <kbd class="px-1.5 py-0.5 bg-white border border-neutral-200 rounded text-xs font-medium">↑↓</kbd>
                                     navigate
                                 </span>
                                 <span class="flex items-center gap-1">
-                                    <kbd class="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-white border border-neutral-200 rounded text-[10px] font-medium">
+                                    <kbd class="inline-flex items-center gap-0.5 px-1.5 py-0.5 bg-white border border-neutral-200 rounded text-xs font-medium">
                                         <CornerDownLeft class="w-2.5 h-2.5" />
                                     </kbd>
                                     open
                                 </span>
                                 <span class="flex items-center gap-1">
-                                    <kbd class="px-1.5 py-0.5 bg-white border border-neutral-200 rounded text-[10px] font-medium">Esc</kbd>
+                                    <kbd class="px-1.5 py-0.5 bg-white border border-neutral-200 rounded text-xs font-medium">Esc</kbd>
                                     close
                                 </span>
                             </div>
-                            <span class="text-[10px] text-neutral-400 tabular-nums">
+                            <span class="text-xs text-neutral-500 tabular-nums">
                                 {{ store.totalCount }} result{{ store.totalCount !== 1 ? 's' : '' }}
                             </span>
                         </div>

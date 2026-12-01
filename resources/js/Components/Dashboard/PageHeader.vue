@@ -14,11 +14,11 @@ const body = props.description ?? props.subtitle
 <template>
     <div class="mb-7">
         <!-- Breadcrumbs -->
-        <nav v-if="breadcrumbs?.length" class="flex items-center gap-1.5 text-xs text-neutral-400 mb-3">
+        <nav v-if="breadcrumbs?.length" class="flex items-center gap-1.5 text-xs text-neutral-500 mb-3">
             <template v-for="(crumb, i) in breadcrumbs" :key="i">
                 <a v-if="crumb.href" :href="crumb.href" class="hover:text-neutral-600 transition-colors">{{ crumb.label }}</a>
                 <span v-else :class="i === breadcrumbs.length - 1 ? 'text-neutral-600 font-medium' : ''">{{ crumb.label }}</span>
-                <span v-if="i < breadcrumbs.length - 1" class="text-neutral-300">/</span>
+                <span v-if="i < breadcrumbs.length - 1" class="text-neutral-500">/</span>
             </template>
         </nav>
 

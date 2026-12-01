@@ -56,7 +56,7 @@ function copySlug() {
                 <div class="p-5">
                     <div class="flex items-center gap-2">
                         <div class="flex-1 flex items-center gap-2.5 px-3.5 py-2.5 bg-neutral-50 border border-neutral-200 rounded-lg">
-                            <span class="text-sm text-neutral-400 font-mono select-none">/</span>
+                            <span class="text-sm text-neutral-500 font-mono select-none">/</span>
                             <span class="text-sm font-mono text-neutral-700">{{ config.slug }}</span>
                         </div>
                         <button
@@ -88,7 +88,7 @@ function copySlug() {
                             :error="form.errors.domain"
                             placeholder="church.yourdomain.com"
                         />
-                        <p class="text-xs text-neutral-400 mt-1.5">
+                        <p class="text-xs text-neutral-500 mt-1.5">
                             Create a CNAME record pointing to the platform DNS before activating.
                         </p>
                     </div>

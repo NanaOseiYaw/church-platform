@@ -33,7 +33,7 @@ function groupByMonth(records: AttendanceRecord[]): { label: string; items: Atte
 
 <template>
     <div class="space-y-6">
-        <div v-if="records.length === 0" class="py-8 text-center text-neutral-400 text-sm">
+        <div v-if="records.length === 0" class="py-8 text-center text-neutral-500 text-sm">
             No attendance history yet.
         </div>
 
@@ -44,7 +44,7 @@ function groupByMonth(records: AttendanceRecord[]): { label: string; items: Atte
                 class="space-y-1"
             >
                 <!-- Month header -->
-                <p class="text-xs font-semibold text-neutral-400 uppercase tracking-wide mb-2 px-1">
+                <p class="text-xs font-semibold text-neutral-500 uppercase tracking-wide mb-2 px-1">
                     {{ group.label }}
                 </p>
 
@@ -65,16 +65,16 @@ function groupByMonth(records: AttendanceRecord[]): { label: string; items: Atte
                             {{ record.session?.title ?? 'Session' }}
                         </p>
                         <div class="flex items-center gap-2 mt-0.5">
-                            <span class="text-xs text-neutral-400">
+                            <span class="text-xs text-neutral-500">
                                 {{ record.session?.scheduled_date_short ?? record.created_at_formatted ?? '—' }}
                             </span>
-                            <span v-if="record.session?.type_label" class="text-xs text-neutral-300">·</span>
-                            <span v-if="record.session?.type_label" class="text-xs text-neutral-400">
+                            <span v-if="record.session?.type_label" class="text-xs text-neutral-500">·</span>
+                            <span v-if="record.session?.type_label" class="text-xs text-neutral-500">
                                 {{ record.session.type_label }}
                             </span>
                             <template v-if="record.session?.department">
-                                <span class="text-xs text-neutral-300">·</span>
-                                <span class="inline-flex items-center gap-1 text-xs text-neutral-400">
+                                <span class="text-xs text-neutral-500">·</span>
+                                <span class="inline-flex items-center gap-1 text-xs text-neutral-500">
                                     <Building2 class="w-3 h-3" />
                                     <!-- department name not in this shape of session, but defensively checking -->
                                 </span>
@@ -83,7 +83,7 @@ function groupByMonth(records: AttendanceRecord[]): { label: string; items: Atte
                     </div>
 
                     <!-- Check-in time -->
-                    <span v-if="record.checked_in_at_formatted" class="text-xs text-neutral-400 shrink-0 hidden sm:block">
+                    <span v-if="record.checked_in_at_formatted" class="text-xs text-neutral-500 shrink-0 hidden sm:block">
                         {{ record.checked_in_at_formatted }}
                     </span>
 

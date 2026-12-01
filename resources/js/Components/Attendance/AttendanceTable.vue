@@ -133,14 +133,14 @@ const unmarkedCount = computed(() => props.modelValue.filter(r => r.status === n
             <span v-if="lateCount"    class="text-amber-600">{{ lateCount }} late</span>
             <span v-if="excusedCount" class="text-blue-600">{{ excusedCount }} excused</span>
             <span v-if="absentCount"  class="text-rose-600">{{ absentCount }} absent</span>
-            <span v-if="unmarkedCount" class="ml-auto text-neutral-400">{{ unmarkedCount }} unmarked</span>
+            <span v-if="unmarkedCount" class="ml-auto text-neutral-500">{{ unmarkedCount }} unmarked</span>
         </div>
 
         <!-- Table -->
         <div class="bg-white border border-neutral-100 rounded-xl overflow-x-auto">
 
             <!-- Empty search state -->
-            <div v-if="filteredRows.length === 0" class="py-12 flex flex-col items-center gap-2 text-neutral-400">
+            <div v-if="filteredRows.length === 0" class="py-12 flex flex-col items-center gap-2 text-neutral-500">
                 <Users class="w-8 h-8" />
                 <p class="text-sm">No members match your search.</p>
             </div>
@@ -175,7 +175,7 @@ const unmarkedCount = computed(() => props.modelValue.filter(r => r.status === n
                         </td>
 
                         <!-- Check-in time -->
-                        <td class="px-4 py-3 text-neutral-400 text-xs hidden sm:table-cell">
+                        <td class="px-4 py-3 text-neutral-500 text-xs hidden sm:table-cell">
                             {{ row.checked_in_at_formatted ?? '—' }}
                         </td>
 
@@ -199,7 +199,7 @@ const unmarkedCount = computed(() => props.modelValue.filter(r => r.status === n
         </div>
 
         <!-- Legend (edit mode) -->
-        <p v-if="!readonly" class="text-xs text-neutral-400 px-1">
+        <p v-if="!readonly" class="text-xs text-neutral-500 px-1">
             <span class="font-medium">P</span> = Present ·
             <span class="font-medium">L</span> = Late ·
             <span class="font-medium">E</span> = Excused ·

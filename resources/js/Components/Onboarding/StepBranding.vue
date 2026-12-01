@@ -80,7 +80,7 @@ function pickPreset(color: string) {
         <div>
             <label class="block text-sm font-medium text-neutral-700 mb-2">
                 Church logo
-                <span class="text-neutral-400 font-normal">(optional)</span>
+                <span class="text-neutral-500 font-normal">(optional)</span>
             </label>
 
             <!-- Preview state -->
@@ -90,7 +90,7 @@ function pickPreset(color: string) {
                 </div>
                 <div class="flex-1 min-w-0">
                     <p class="text-sm font-medium text-neutral-700 truncate">{{ form.logo?.name }}</p>
-                    <p class="text-xs text-neutral-400 mt-0.5">
+                    <p class="text-xs text-neutral-500 mt-0.5">
                         {{ form.logo ? (form.logo.size / 1024).toFixed(0) + ' KB' : '' }}
                     </p>
                     <button
@@ -148,7 +148,7 @@ function pickPreset(color: string) {
                     </div>
                     <div class="text-center">
                         <p class="text-sm font-medium text-neutral-600 group-hover:text-brand-700 transition-colors">Upload logo</p>
-                        <p class="text-xs text-neutral-400">PNG, JPG, WebP up to 2 MB</p>
+                        <p class="text-xs text-neutral-500">PNG, JPG, WebP up to 2 MB</p>
                     </div>
                 </template>
             </button>
@@ -215,7 +215,7 @@ function pickPreset(color: string) {
                 />
                 <div>
                     <p class="text-xs font-medium text-neutral-700">Accent preview</p>
-                    <p class="text-xs text-neutral-400">Your dashboard will use this color</p>
+                    <p class="text-xs text-neutral-500">Your dashboard will use this color</p>
                 </div>
                 <div class="ml-auto">
                     <span

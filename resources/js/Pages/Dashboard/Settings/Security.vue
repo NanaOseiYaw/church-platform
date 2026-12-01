@@ -21,7 +21,7 @@ function submit() {
     form.put('/dashboard/settings/security')
 }
 
-const inputCls = 'w-full px-3.5 py-2.5 text-sm bg-white border border-neutral-200 rounded-lg text-neutral-900 placeholder:text-neutral-400 transition-colors duration-150 focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/10'
+const inputCls = 'w-full px-3.5 py-2.5 text-sm bg-white border border-neutral-200 rounded-lg text-neutral-900 placeholder:text-neutral-500 transition-colors duration-150 focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/10'
 </script>
 
 <template>
@@ -45,7 +45,7 @@ const inputCls = 'w-full px-3.5 py-2.5 text-sm bg-white border border-neutral-20
                 <div class="p-5">
                     <label class="block text-sm font-medium text-neutral-700 mb-1.5">
                         Session timeout
-                        <span class="text-neutral-400 font-normal ml-1">(minutes)</span>
+                        <span class="text-neutral-500 font-normal ml-1">(minutes)</span>
                     </label>
                     <input
                         v-model.number="form.session_timeout_minutes"
@@ -55,7 +55,7 @@ const inputCls = 'w-full px-3.5 py-2.5 text-sm bg-white border border-neutral-20
                         :class="[inputCls, { 'border-rose-400': form.errors.session_timeout_minutes }]"
                     />
                     <p v-if="form.errors.session_timeout_minutes" class="mt-1 text-xs text-rose-500">{{ form.errors.session_timeout_minutes }}</p>
-                    <p class="text-xs text-neutral-400 mt-1.5">
+                    <p class="text-xs text-neutral-500 mt-1.5">
                         e.g. 60 = 1 hour, 1440 = 1 day, 10080 = 1 week
                     </p>
                 </div>
@@ -91,7 +91,7 @@ const inputCls = 'w-full px-3.5 py-2.5 text-sm bg-white border border-neutral-20
                 <div class="p-5">
                     <label class="block text-sm font-medium text-neutral-700 mb-1.5">
                         Max login attempts
-                        <span class="text-neutral-400 font-normal ml-1">before lockout</span>
+                        <span class="text-neutral-500 font-normal ml-1">before lockout</span>
                     </label>
                     <input
                         v-model.number="form.max_login_attempts"

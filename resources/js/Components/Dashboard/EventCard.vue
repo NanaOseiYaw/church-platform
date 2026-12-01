@@ -53,9 +53,9 @@ function confirmDelete() {
         <div class="flex gap-0">
             <!-- Date column (uses pre-formatted fields from EventResource) -->
             <div class="w-16 shrink-0 flex flex-col items-center justify-start pt-5 pb-4 bg-neutral-50 border-r border-neutral-100">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-neutral-400 leading-none">{{ event.start_month }}</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-neutral-500 leading-none">{{ event.start_month }}</span>
                 <span class="text-2xl font-bold text-neutral-900 leading-none mt-0.5">{{ event.start_day }}</span>
-                <span class="text-[10px] text-neutral-400 mt-1">{{ event.start_weekday }}</span>
+                <span class="text-xs text-neutral-500 mt-1">{{ event.start_weekday }}</span>
             </div>
 
             <!-- Content -->
@@ -67,7 +67,7 @@ function confirmDelete() {
                     <!-- Department badge -->
                     <span
                         v-if="event.department"
-                        class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium"
+                        class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium"
                         :style="{
                             background: deptColor(event.department.color) + '18',
                             color:      deptColor(event.department.color),
@@ -80,13 +80,13 @@ function confirmDelete() {
                     <!-- Church-wide badge -->
                     <span
                         v-else-if="event.visibility === 'public' || event.visibility === 'members_only'"
-                        class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-brand-50 text-brand-600"
+                        class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-brand-50 text-brand-600"
                     >
                         <Globe class="w-2.5 h-2.5" /> Church-wide
                     </span>
 
                     <!-- Category -->
-                    <span v-if="event.category" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-neutral-100 text-neutral-500">
+                    <span v-if="event.category" class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-neutral-100 text-neutral-500">
                         {{ event.category }}
                     </span>
 
@@ -97,7 +97,7 @@ function confirmDelete() {
                         @click.stop
                     >
                         <button
-                            class="p-1 rounded-lg hover:bg-neutral-100 text-neutral-300 group-hover:text-neutral-400 transition-colors"
+                            class="p-1 rounded-lg hover:bg-neutral-100 text-neutral-500 group-hover:text-neutral-400 transition-colors"
                             @click="menuOpen = !menuOpen"
                         >
                             <MoreHorizontal class="w-4 h-4" />
@@ -157,14 +157,14 @@ function confirmDelete() {
                 </div>
 
                 <!-- Excerpt -->
-                <p v-if="excerpt" class="text-xs text-neutral-400 leading-relaxed mb-3">
+                <p v-if="excerpt" class="text-xs text-neutral-500 leading-relaxed mb-3">
                     {{ excerpt }}
                 </p>
 
                 <!-- Footer: RSVP counts + buttons -->
                 <div class="flex items-center justify-between gap-3 pt-2 border-t border-neutral-50">
                     <!-- RSVP counts -->
-                    <div v-if="event.rsvp_enabled" class="flex items-center gap-3 text-[11px] text-neutral-400">
+                    <div v-if="event.rsvp_enabled" class="flex items-center gap-3 text-xs text-neutral-500">
                         <span v-if="(event.going_count ?? 0) > 0" class="flex items-center gap-1">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                             {{ event.going_count }} going
@@ -187,7 +187,7 @@ function confirmDelete() {
                     <!-- Read more -->
                     <Link
                         :href="`/dashboard/events/${event.id}`"
-                        class="text-[11px] font-medium text-brand-600 hover:text-brand-800 transition-colors shrink-0 ml-auto"
+                        class="text-xs font-medium text-brand-600 hover:text-brand-800 transition-colors shrink-0 ml-auto"
                     >
                         Details →
                     </Link>

@@ -16,7 +16,7 @@ function get(p: string) {
 </script>
 
 <template>
-    <span :class="['inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold', get(priority).classes]">
+    <span :class="['inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold', get(priority).classes]">
         <span :class="['w-1.5 h-1.5 rounded-full', get(priority).dot]" />
         {{ get(priority).label }}
     </span>

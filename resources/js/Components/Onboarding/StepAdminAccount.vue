@@ -82,7 +82,7 @@ const strength = computed(() => passwordStrength(props.form.admin_password))
         <div>
             <label for="admin_password" class="block text-sm font-medium text-neutral-700 mb-1.5">
                 Password
-                <span class="text-neutral-400 font-normal ml-1">Min. 8 characters</span>
+                <span class="text-neutral-500 font-normal ml-1">Min. 8 characters</span>
             </label>
             <div class="relative">
                 <input
@@ -97,7 +97,7 @@ const strength = computed(() => passwordStrength(props.form.admin_password))
                 />
                 <button
                     type="button"
-                    class="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 text-neutral-400 hover:text-neutral-600 transition-colors"
+                    class="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 text-neutral-500 hover:text-neutral-600 transition-colors"
                     @click="showPassword = !showPassword"
                 >
                     <EyeOff v-if="showPassword" class="w-4 h-4" />
@@ -148,7 +148,7 @@ const strength = computed(() => passwordStrength(props.form.admin_password))
                 />
                 <button
                     type="button"
-                    class="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 text-neutral-400 hover:text-neutral-600 transition-colors"
+                    class="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 text-neutral-500 hover:text-neutral-600 transition-colors"
                     @click="showPasswordConfirm = !showPasswordConfirm"
                 >
                     <EyeOff v-if="showPasswordConfirm" class="w-4 h-4" />

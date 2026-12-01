@@ -79,9 +79,9 @@ const FILTER_TABS = [
         <!-- Stats strip -->
         <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5 mb-5 text-sm text-neutral-500">
             <span><span class="font-semibold text-neutral-800">{{ stats.total }}</span> total</span>
-            <span class="text-neutral-300">·</span>
+            <span class="text-neutral-500">·</span>
             <span><span class="font-semibold text-amber-700">{{ stats.unanswered }}</span> unanswered</span>
-            <span class="text-neutral-300">·</span>
+            <span class="text-neutral-500">·</span>
             <span><span class="font-semibold text-emerald-700">{{ stats.answered }}</span> answered</span>
         </div>
 
@@ -106,7 +106,7 @@ const FILTER_TABS = [
                 <Heart class="w-6 h-6 text-neutral-300" />
             </div>
             <p class="text-sm font-medium text-neutral-600">No requests yet</p>
-            <p class="text-xs text-neutral-400 mt-0.5">Prayer requests submitted from your website will appear here.</p>
+            <p class="text-xs text-neutral-500 mt-0.5">Prayer requests submitted from your website will appear here.</p>
         </div>
 
         <!-- List -->
@@ -133,15 +133,15 @@ const FILTER_TABS = [
                     <div class="flex-1 min-w-0">
                         <div class="flex items-center gap-2 flex-wrap">
                             <span class="text-sm font-semibold text-neutral-900">{{ item.display_name }}</span>
-                            <span v-if="item.is_anonymous" class="inline-flex items-center gap-1 text-[10px] text-neutral-400">
+                            <span v-if="item.is_anonymous" class="inline-flex items-center gap-1 text-xs text-neutral-500">
                                 <EyeOff class="w-3 h-3" /> Anonymous
                             </span>
-                            <span v-if="item.is_private" class="inline-flex items-center gap-1 text-[10px] text-neutral-400">
+                            <span v-if="item.is_private" class="inline-flex items-center gap-1 text-xs text-neutral-500">
                                 <Lock class="w-3 h-3" /> Private
                             </span>
                             <span
                                 v-if="item.is_answered"
-                                class="text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700"
+                                class="text-xs font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700"
                             >Answered</span>
                         </div>
                         <p class="text-xs text-neutral-500 mt-0.5">{{ item.created_at }}</p>

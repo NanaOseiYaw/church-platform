@@ -51,17 +51,17 @@ function archivePlan() {
 </script>
 
 <template>
-    <aside class="flex w-60 flex-shrink-0 flex-col border-r border-gray-200 bg-white">
+    <aside class="flex w-60 flex-shrink-0 flex-col border-r border-neutral-200 bg-white">
         <!-- Plan header -->
-        <div class="border-b border-gray-100 px-4 py-4">
+        <div class="border-b border-neutral-100 px-4 py-4">
             <div class="flex items-start justify-between gap-2">
                 <div class="min-w-0">
-                    <p class="truncate text-sm font-semibold text-gray-900">{{ plan.title }}</p>
-                    <p class="mt-0.5 text-xs text-gray-500">
+                    <h1 class="truncate text-sm font-semibold text-neutral-900">{{ plan.title }}</h1>
+                    <p class="mt-0.5 text-xs text-neutral-500">
                         {{ plan.scheduled_at_formatted }}
                         <span v-if="plan.scheduled_time"> · {{ plan.scheduled_time }}</span>
                     </p>
-                    <p v-if="plan.location" class="text-xs text-gray-400">{{ plan.location }}</p>
+                    <p v-if="plan.location" class="text-xs text-neutral-500">{{ plan.location }}</p>
                 </div>
                 <StatusBadge :status="plan.status" />
             </div>
@@ -77,13 +77,13 @@ function archivePlan() {
                     'flex w-full items-center gap-2.5 px-4 py-2.5 text-left text-sm transition',
                     selectedDeptId === group.id
                         ? 'bg-brand-50 text-brand-700 font-medium'
-                        : 'text-gray-700 hover:bg-gray-50',
+                        : 'text-neutral-700 hover:bg-neutral-50',
                 ]"
                 @click="emit('selectDept', group.id)"
             >
-                <Building2 class="h-4 w-4 flex-shrink-0 text-gray-400" />
+                <Building2 class="h-4 w-4 flex-shrink-0 text-neutral-400" />
                 <span class="min-w-0 flex-1 truncate">{{ group.name }}</span>
-                <span class="text-xs font-mono text-gray-400">
+                <span class="text-xs font-mono text-neutral-500">
                     {{ filledCount(group.positions) }}/{{ group.positions.length }}
                 </span>
             </button>
@@ -100,7 +100,7 @@ function archivePlan() {
         </nav>
 
         <!-- Actions -->
-        <div v-if="canManage || canPublish" class="border-t border-gray-100 px-4 py-3 space-y-2">
+        <div v-if="canManage || canPublish" class="border-t border-neutral-100 px-4 py-3 space-y-2">
             <button
                 v-if="canPublish && plan.status === 'draft'"
                 type="button"
@@ -112,7 +112,7 @@ function archivePlan() {
             <button
                 v-if="canManage && plan.status !== 'archived'"
                 type="button"
-                class="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm font-medium text-gray-600 hover:bg-gray-50"
+                class="w-full rounded-lg border border-neutral-200 px-3 py-2 text-sm font-medium text-neutral-600 hover:bg-neutral-50"
                 @click="archivePlan"
             >
                 Archive Plan
@@ -120,8 +120,8 @@ function archivePlan() {
         </div>
 
         <!-- Attendance session link -->
-        <div class="border-t border-gray-100 px-4 py-3">
-            <p class="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide text-gray-400 mb-2">
+        <div class="border-t border-neutral-100 px-4 py-3">
+            <p class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-neutral-500 mb-2">
                 <CalendarCheck2 class="h-3 w-3" />
                 Attendance
             </p>
@@ -133,7 +133,7 @@ function archivePlan() {
                     <span class="truncate">{{ attendanceSession.title }}</span>
                     <ArrowRight class="h-3 w-3 shrink-0" />
                 </a>
-                <p class="text-[10px] text-gray-400 mt-0.5 capitalize">{{ attendanceSession.status }}</p>
+                <p class="text-xs text-neutral-500 mt-0.5 capitalize">{{ attendanceSession.status }}</p>
             </template>
             <template v-else-if="canManage">
                 <a
@@ -144,7 +144,7 @@ function archivePlan() {
                     <ArrowRight class="h-3 w-3" />
                 </a>
             </template>
-            <p v-else class="text-xs text-gray-400 italic">Not linked</p>
+            <p v-else class="text-xs text-neutral-500 italic">Not linked</p>
         </div>
     </aside>
 </template>

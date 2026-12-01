@@ -223,7 +223,7 @@ function removeHeroVideo() {
                         <Upload class="w-3.5 h-3.5 mr-1.5" />
                         {{ heroImagePreviewUrl ? 'Replace image' : 'Upload image' }}
                     </AppButton>
-                    <p class="text-xs text-neutral-400 mt-1.5">JPG, PNG or WebP · max 5 MB</p>
+                    <p class="text-xs text-neutral-500 mt-1.5">JPG, PNG or WebP · max 5 MB</p>
                     <p v-if="heroImageForm.errors.hero_image" class="text-xs text-rose-500 mt-1">
                         {{ (heroImageForm.errors as any).hero_image }}
                     </p>
@@ -235,7 +235,7 @@ function removeHeroVideo() {
                 <div class="px-5 py-4 flex items-center gap-2">
                     <Film class="w-4 h-4 text-neutral-400 shrink-0" />
                     <div>
-                        <h3 class="text-sm font-semibold text-neutral-900">Hero video <span class="font-normal text-neutral-400">(optional)</span></h3>
+                        <h3 class="text-sm font-semibold text-neutral-900">Hero video <span class="font-normal text-neutral-500">(optional)</span></h3>
                         <p class="text-xs text-neutral-500 mt-0.5">
                             Plays silently on a loop behind the homepage heading. The hero image above is shown
                             while it loads, and instead of it for visitors who have reduced motion or data saving
@@ -283,7 +283,7 @@ function removeHeroVideo() {
                         <div class="h-full bg-brand-500 transition-all" :style="{ width: `${heroVideoForm.progress.percentage}%` }"></div>
                     </div>
 
-                    <p class="text-xs text-neutral-400 mt-1.5">
+                    <p class="text-xs text-neutral-500 mt-1.5">
                         MP4 or WebM · max 10 MB · 10–20 seconds without sound works best
                     </p>
                     <p v-if="heroVideoError || heroVideoForm.errors.hero_video" class="text-xs text-rose-500 mt-1">
@@ -310,7 +310,7 @@ function removeHeroVideo() {
                         rows="3"
                         maxlength="300"
                         placeholder="A welcoming community where faith grows, lives change, and everyone belongs."
-                        class="w-full px-3.5 py-2.5 text-sm bg-white border border-neutral-200 rounded-lg text-neutral-900 placeholder:text-neutral-400 transition-colors duration-150 focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/10 resize-none"
+                        class="w-full px-3.5 py-2.5 text-sm bg-white border border-neutral-200 rounded-lg text-neutral-900 placeholder:text-neutral-500 transition-colors duration-150 focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/10 resize-none"
                         :class="{ 'border-rose-400': (form.errors as any).hero_description }"
                     />
                     <div class="flex items-center justify-between mt-1">
@@ -318,7 +318,7 @@ function removeHeroVideo() {
                             {{ (form.errors as any).hero_description }}
                         </p>
                         <span v-else />
-                        <p class="text-[11px] text-neutral-400">{{ form.hero_description.length }}/300</p>
+                        <p class="text-xs text-neutral-500">{{ form.hero_description.length }}/300</p>
                     </div>
                 </div>
             </div>
@@ -487,8 +487,8 @@ function removeHeroVideo() {
 
                 <!-- Empty state -->
                 <div v-if="form.stats.length === 0" class="px-5 py-8 text-center">
-                    <p class="text-sm text-neutral-400">No stats added — the stats banner will be hidden on the public site.</p>
-                    <p class="text-xs text-neutral-400 mt-1">Add up to 6 stats (e.g. "500+ Members", "12 Departments").</p>
+                    <p class="text-sm text-neutral-500">No stats added — the stats banner will be hidden on the public site.</p>
+                    <p class="text-xs text-neutral-500 mt-1">Add up to 6 stats (e.g. "500+ Members", "12 Departments").</p>
                 </div>
 
                 <!-- Stat rows -->
@@ -498,14 +498,14 @@ function removeHeroVideo() {
                     class="p-5"
                 >
                     <div class="flex items-center justify-between mb-3">
-                        <div class="flex items-center gap-2 text-neutral-400">
+                        <div class="flex items-center gap-2 text-neutral-500">
                             <GripVertical class="w-4 h-4" />
                             <span class="text-xs font-medium text-neutral-500">Stat {{ i + 1 }}</span>
                         </div>
                         <button
                             type="button"
                             @click="removeStat(i)"
-                            class="p-1.5 rounded-lg text-neutral-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                            class="p-1.5 rounded-lg text-neutral-500 hover:text-rose-600 hover:bg-rose-50 transition-colors"
                         >
                             <Trash2 class="w-4 h-4" />
                         </button>
@@ -547,7 +547,7 @@ function removeHeroVideo() {
 
                 <!-- Empty state -->
                 <div v-if="form.testimonials.length === 0" class="px-5 py-8 text-center">
-                    <p class="text-sm text-neutral-400">No testimonials added — the testimonials section will be hidden.</p>
+                    <p class="text-sm text-neutral-500">No testimonials added — the testimonials section will be hidden.</p>
                 </div>
 
                 <!-- Testimonial rows -->
@@ -557,14 +557,14 @@ function removeHeroVideo() {
                     class="p-5 space-y-4"
                 >
                     <div class="flex items-center justify-between">
-                        <div class="flex items-center gap-2 text-neutral-400">
+                        <div class="flex items-center gap-2 text-neutral-500">
                             <GripVertical class="w-4 h-4" />
                             <span class="text-xs font-medium text-neutral-500">Quote {{ i + 1 }}</span>
                         </div>
                         <button
                             type="button"
                             @click="removeTestimonial(i)"
-                            class="p-1.5 rounded-lg text-neutral-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                            class="p-1.5 rounded-lg text-neutral-500 hover:text-rose-600 hover:bg-rose-50 transition-colors"
                         >
                             <Trash2 class="w-4 h-4" />
                         </button>

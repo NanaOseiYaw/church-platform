@@ -23,8 +23,8 @@ defineProps<{
             <AppAvatar :name="name" :src="avatar" size="lg" />
 
             <div class="flex-1 min-w-0">
-                <h2 class="text-lg font-semibold text-neutral-900 truncate">{{ name }}</h2>
-                <p v-if="email" class="text-sm text-neutral-400 truncate">{{ email }}</p>
+                <h1 class="text-lg font-semibold text-neutral-900 truncate">{{ name }}</h1>
+                <p v-if="email" class="text-sm text-neutral-500 truncate">{{ email }}</p>
 
                 <!-- Rate bar -->
                 <div v-if="stats.rate !== null" class="mt-3">
@@ -54,19 +54,19 @@ defineProps<{
         <div class="grid grid-cols-4 gap-3 mt-5 pt-5 border-t border-neutral-50">
             <div class="text-center">
                 <p class="text-lg font-semibold text-emerald-600">{{ stats.present }}</p>
-                <p class="text-xs text-neutral-400 mt-0.5">Present</p>
+                <p class="text-xs text-neutral-500 mt-0.5">Present</p>
             </div>
             <div class="text-center">
                 <p class="text-lg font-semibold text-amber-600">{{ stats.late }}</p>
-                <p class="text-xs text-neutral-400 mt-0.5">Late</p>
+                <p class="text-xs text-neutral-500 mt-0.5">Late</p>
             </div>
             <div class="text-center">
                 <p class="text-lg font-semibold text-blue-600">{{ stats.excused }}</p>
-                <p class="text-xs text-neutral-400 mt-0.5">Excused</p>
+                <p class="text-xs text-neutral-500 mt-0.5">Excused</p>
             </div>
             <div class="text-center">
                 <p class="text-lg font-semibold text-rose-500">{{ stats.absent }}</p>
-                <p class="text-xs text-neutral-400 mt-0.5">Absent</p>
+                <p class="text-xs text-neutral-500 mt-0.5">Absent</p>
             </div>
         </div>
     </div>

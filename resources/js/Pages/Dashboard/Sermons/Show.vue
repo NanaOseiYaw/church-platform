@@ -279,7 +279,7 @@ const showAudio = computed(() =>
                         </span>
                         <div>
                             <p class="text-sm font-semibold text-neutral-800">Audio Recording</p>
-                            <p v-if="sermon.duration" class="text-xs text-neutral-400">{{ sermon.duration }}</p>
+                            <p v-if="sermon.duration" class="text-xs text-neutral-500">{{ sermon.duration }}</p>
                         </div>
                     </div>
                     <audio
@@ -310,23 +310,23 @@ const showAudio = computed(() =>
 
                 <!-- Metadata card -->
                 <div class="bg-white border border-neutral-100 rounded-xl p-5 space-y-4">
-                    <h3 class="text-xs font-semibold uppercase tracking-wider text-neutral-400">Details</h3>
+                    <h3 class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Details</h3>
 
                     <dl class="space-y-3">
                         <div v-if="sermon.speaker">
-                            <dt class="text-xs text-neutral-400 mb-0.5">Speaker</dt>
+                            <dt class="text-xs text-neutral-500 mb-0.5">Speaker</dt>
                             <dd class="text-sm font-medium text-neutral-800">{{ sermon.speaker }}</dd>
                         </div>
                         <div v-if="sermon.series">
-                            <dt class="text-xs text-neutral-400 mb-0.5">Series</dt>
+                            <dt class="text-xs text-neutral-500 mb-0.5">Series</dt>
                             <dd class="text-sm font-medium text-brand-700">{{ sermon.series }}</dd>
                         </div>
                         <div v-if="sermon.preached_at_long">
-                            <dt class="text-xs text-neutral-400 mb-0.5">Preached</dt>
+                            <dt class="text-xs text-neutral-500 mb-0.5">Preached</dt>
                             <dd class="text-sm text-neutral-700">{{ sermon.preached_at_long }}</dd>
                         </div>
                         <div v-if="sermon.duration">
-                            <dt class="text-xs text-neutral-400 mb-0.5">Duration</dt>
+                            <dt class="text-xs text-neutral-500 mb-0.5">Duration</dt>
                             <dd class="text-sm text-neutral-700">{{ sermon.duration }}</dd>
                         </div>
                     </dl>
@@ -336,7 +336,7 @@ const showAudio = computed(() =>
                         <span
                             :class="[
                                 'inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full font-medium',
-                                sermon.video_url ? 'bg-blue-50 text-blue-700' : 'bg-neutral-100 text-neutral-400',
+                                sermon.video_url ? 'bg-blue-50 text-blue-700' : 'bg-neutral-100 text-neutral-500',
                             ]"
                         >
                             <Play class="w-3 h-3" :class="sermon.video_url ? 'fill-blue-600' : ''" />
@@ -345,7 +345,7 @@ const showAudio = computed(() =>
                         <span
                             :class="[
                                 'inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full font-medium',
-                                sermon.audio_url ? 'bg-amber-50 text-amber-700' : 'bg-neutral-100 text-neutral-400',
+                                sermon.audio_url ? 'bg-amber-50 text-amber-700' : 'bg-neutral-100 text-neutral-500',
                             ]"
                         >
                             <Headphones class="w-3 h-3" />
@@ -355,7 +355,7 @@ const showAudio = computed(() =>
 
                     <!-- Uploader -->
                     <div v-if="sermon.uploader" class="pt-2 border-t border-neutral-100">
-                        <p class="text-xs text-neutral-400 mb-1.5">Uploaded by</p>
+                        <p class="text-xs text-neutral-500 mb-1.5">Uploaded by</p>
                         <div class="flex items-center gap-2">
                             <AppAvatar
                                 :name="sermon.uploader.name"
@@ -369,7 +369,7 @@ const showAudio = computed(() =>
 
                 <!-- Related sermons -->
                 <div v-if="related.length" class="bg-white border border-neutral-100 rounded-xl p-5">
-                    <h3 class="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-3">
+                    <h3 class="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-3">
                         {{ sermon.series ? `More from ${sermon.series}` : 'More sermons' }}
                     </h3>
                     <div class="space-y-2">
@@ -393,7 +393,7 @@ const showAudio = computed(() =>
                                 <p class="text-xs font-semibold text-neutral-800 line-clamp-2 leading-snug group-hover:text-brand-700 transition-colors">
                                     {{ r.title }}
                                 </p>
-                                <p class="text-[10px] text-neutral-400 mt-0.5">{{ r.preached_at_formatted ?? r.speaker }}</p>
+                                <p class="text-xs text-neutral-500 mt-0.5">{{ r.preached_at_formatted ?? r.speaker }}</p>
                             </div>
                             <ChevronRight class="w-3.5 h-3.5 text-neutral-300 group-hover:text-brand-500 shrink-0 mt-1 transition-colors" />
                         </a>

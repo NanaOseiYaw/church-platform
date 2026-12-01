@@ -10,6 +10,6 @@ defineProps<{ query: string }>()
             <SearchX class="w-5 h-5 text-neutral-400" />
         </div>
         <p class="text-sm font-medium text-neutral-700">No results for "{{ query }}"</p>
-        <p class="text-xs text-neutral-400 mt-1">Try a different keyword or check your spelling.</p>
+        <p class="text-xs text-neutral-500 mt-1">Try a different keyword or check your spelling.</p>
     </div>
 </template>

@@ -119,7 +119,7 @@ function fmtDate(iso: string | null): string {
                     <h2 class="text-sm font-semibold text-neutral-700 mb-4 flex items-center gap-2">
                         <Calendar class="w-4 h-4 text-amber-500" /> Upcoming Scheduled
                     </h2>
-                    <div v-if="upcoming.length === 0" class="text-sm text-neutral-400 text-center py-6">
+                    <div v-if="upcoming.length === 0" class="text-sm text-neutral-500 text-center py-6">
                         No scheduled broadcasts
                     </div>
                     <div v-else class="space-y-3">
@@ -143,7 +143,7 @@ function fmtDate(iso: string | null): string {
                     <h2 class="text-sm font-semibold text-neutral-700 mb-4 flex items-center gap-2">
                         <CheckCircle2 class="w-4 h-4 text-emerald-500" /> Recent Sent
                     </h2>
-                    <div v-if="recent.length === 0" class="text-sm text-neutral-400 text-center py-6">
+                    <div v-if="recent.length === 0" class="text-sm text-neutral-500 text-center py-6">
                         No broadcasts sent yet
                     </div>
                     <div v-else class="space-y-3">

@@ -175,7 +175,7 @@ function submit() {
                             <component :is="opt.icon" class="w-4 h-4 shrink-0" />
                             <div>
                                 <p class="font-medium leading-none mb-0.5">{{ opt.label }}</p>
-                                <p class="text-[11px] font-normal text-neutral-500">{{ opt.description }}</p>
+                                <p class="text-xs font-normal text-neutral-500">{{ opt.description }}</p>
                             </div>
                         </button>
                     </div>
@@ -281,14 +281,14 @@ function submit() {
                     <div>
                         <label class="block text-sm font-medium text-neutral-700 mb-1.5">
                             Expiry date
-                            <span class="font-normal text-neutral-400">(optional)</span>
+                            <span class="font-normal text-neutral-500">(optional)</span>
                         </label>
                         <input
                             type="datetime-local"
                             v-model="form.expires_at"
                             class="w-full px-3.5 py-2.5 text-sm bg-white border border-neutral-200 rounded-lg text-neutral-900 transition-colors focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/10"
                         />
-                        <p class="mt-1 text-xs text-neutral-400">After this time, the announcement will be marked as expired.</p>
+                        <p class="mt-1 text-xs text-neutral-500">After this time, the announcement will be marked as expired.</p>
                         <p v-if="form.errors.expires_at" class="mt-1 text-xs text-rose-500">{{ form.errors.expires_at }}</p>
                     </div>
 
@@ -314,11 +314,11 @@ function submit() {
                             class="w-4 h-4 rounded border-neutral-300 text-brand-600 focus:ring-brand-500 disabled:opacity-40"
                         />
                         <span class="flex items-center gap-1.5 text-sm"
-                            :class="form.visibility !== 'public' ? 'text-neutral-400' : 'text-neutral-700'"
+                            :class="form.visibility !== 'public' ? 'text-neutral-500' : 'text-neutral-700'"
                         >
                             <Star class="w-3.5 h-3.5 text-amber-400" />
                             Feature on public homepage
-                            <span v-if="form.visibility !== 'public'" class="text-xs text-neutral-400">(requires Public visibility)</span>
+                            <span v-if="form.visibility !== 'public'" class="text-xs text-neutral-500">(requires Public visibility)</span>
                         </span>
                     </label>
                 </div>

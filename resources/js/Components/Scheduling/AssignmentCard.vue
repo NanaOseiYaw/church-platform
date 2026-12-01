@@ -13,7 +13,7 @@ defineEmits<{ remove: [assignment: VolunteerAssignment] }>()
 </script>
 
 <template>
-    <div class="flex items-center gap-3 rounded-lg border border-gray-100 bg-gray-50 px-3 py-2">
+    <div class="flex items-center gap-3 rounded-lg border border-neutral-100 bg-neutral-50 px-3 py-2">
         <!-- Avatar -->
         <div class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-brand-100 text-xs font-semibold text-brand-700">
             <img
@@ -25,7 +25,7 @@ defineEmits<{ remove: [assignment: VolunteerAssignment] }>()
             <span v-else>{{ assignment.volunteer?.name?.slice(0, 1).toUpperCase() ?? '?' }}</span>
         </div>
 
-        <span class="min-w-0 flex-1 truncate text-sm font-medium text-gray-800">
+        <span class="min-w-0 flex-1 truncate text-sm font-medium text-neutral-800">
             {{ assignment.volunteer?.name ?? 'Unknown' }}
         </span>
 
@@ -34,7 +34,7 @@ defineEmits<{ remove: [assignment: VolunteerAssignment] }>()
         <button
             v-if="canManage"
             type="button"
-            class="ml-1 rounded p-0.5 text-gray-400 hover:bg-red-50 hover:text-red-500"
+            class="ml-1 rounded p-0.5 text-neutral-500 hover:bg-red-50 hover:text-red-500"
             title="Remove assignment"
             @click="$emit('remove', assignment)"
         >

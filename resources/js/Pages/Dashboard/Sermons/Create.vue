@@ -110,7 +110,7 @@ function submit() {
                             type="text"
                             list="speaker-suggestions"
                             placeholder="e.g. Pastor John Smith"
-                            class="w-full px-3.5 py-2.5 text-sm bg-white border border-neutral-200 rounded-lg text-neutral-900 placeholder:text-neutral-400 transition-colors focus:outline-none focus:border-brand-400 focus:ring-3 focus:ring-brand-500/10"
+                            class="w-full px-3.5 py-2.5 text-sm bg-white border border-neutral-200 rounded-lg text-neutral-900 placeholder:text-neutral-500 transition-colors focus:outline-none focus:border-brand-400 focus:ring-3 focus:ring-brand-500/10"
                             :class="{ 'border-rose-400': form.errors.speaker }"
                         />
                         <datalist id="speaker-suggestions">
@@ -176,7 +176,7 @@ function submit() {
                     <h3 class="text-sm font-semibold text-neutral-900 flex items-center gap-2">
                         <Play class="w-4 h-4 text-neutral-400" />
                         Media
-                        <span class="text-xs font-normal text-neutral-400">— all optional</span>
+                        <span class="text-xs font-normal text-neutral-500">— all optional</span>
                     </h3>
 
                     <AppInput
@@ -232,7 +232,7 @@ function submit() {
                                    :class="form.visibility === opt.value ? 'text-brand-700' : 'text-neutral-700'">
                                     {{ opt.label }}
                                 </p>
-                                <p class="text-[11px] text-neutral-500">{{ opt.desc }}</p>
+                                <p class="text-xs text-neutral-500">{{ opt.desc }}</p>
                             </div>
                         </button>
                     </div>
@@ -246,10 +246,10 @@ function submit() {
                             class="w-4 h-4 rounded border-neutral-300 text-brand-600 focus:ring-brand-500 disabled:opacity-40"
                         />
                         <span class="flex items-center gap-1.5 text-sm"
-                            :class="form.visibility !== 'public' ? 'text-neutral-400' : 'text-neutral-700'">
+                            :class="form.visibility !== 'public' ? 'text-neutral-500' : 'text-neutral-700'">
                             <Star class="w-3.5 h-3.5 text-amber-400" />
                             Feature on public homepage
-                            <span v-if="form.visibility !== 'public'" class="text-xs text-neutral-400">(requires Public)</span>
+                            <span v-if="form.visibility !== 'public'" class="text-xs text-neutral-500">(requires Public)</span>
                         </span>
                     </label>
                     <p v-if="form.errors.visibility" class="text-xs text-rose-500">{{ form.errors.visibility }}</p>

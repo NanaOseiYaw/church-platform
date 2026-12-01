@@ -259,7 +259,7 @@ function confirmDelete() {
                     <!-- Delete -->
                     <button
                         v-if="auth.can('attendance.delete')"
-                        class="p-2 text-neutral-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
+                        class="p-2 text-neutral-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
                         title="Delete session"
                         @click="deletingModal = true"
                     >
@@ -278,10 +278,10 @@ function confirmDelete() {
         <div class="bg-white border border-neutral-100 rounded-2xl p-5">
             <h2 class="text-sm font-semibold text-neutral-900 mb-4 flex items-center gap-2">
                 Attendance
-                <span v-if="isReadonly" class="text-xs font-normal text-neutral-400">(read-only)</span>
+                <span v-if="isReadonly" class="text-xs font-normal text-neutral-500">(read-only)</span>
             </h2>
 
-            <div v-if="localAttendees.length === 0" class="py-8 text-center text-neutral-400 text-sm">
+            <div v-if="localAttendees.length === 0" class="py-8 text-center text-neutral-500 text-sm">
                 No expected attendees found for this session.
                 <span v-if="!localSession.department_id && !localSession.event_id">
                     Link a department or event to auto-populate the list.

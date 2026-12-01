@@ -70,7 +70,7 @@ const integrations = [
                     </div>
                     <span
                         :class="[
-                            'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border',
+                            'inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold border',
                             item.status === 'available'
                                 ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                                 : 'bg-amber-50 text-amber-600 border-amber-200',
@@ -90,7 +90,7 @@ const integrations = [
                 >
                     Configure →
                 </a>
-                <span v-else class="text-xs text-neutral-300">–</span>
+                <span v-else class="text-xs text-neutral-500">–</span>
             </div>
         </div>
 

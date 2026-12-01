@@ -82,13 +82,13 @@ function formatAction(action: string): string {
             <div class="flex-1 min-w-0">
                 <div class="flex items-center gap-2 flex-wrap">
                     <h2 class="text-base font-semibold text-neutral-900 truncate">{{ church.name }}</h2>
-                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-brand-50 text-brand-700 border border-brand-200">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-200">
                         {{ planLabel }}
                     </span>
                 </div>
                 <p v-if="church.tagline" class="text-sm text-neutral-500 truncate mt-0.5">{{ church.tagline }}</p>
             </div>
-            <p class="text-xs text-neutral-400 shrink-0 hidden sm:block">
+            <p class="text-xs text-neutral-500 shrink-0 hidden sm:block">
                 Updated {{ lastUpdated }}
             </p>
         </div>
@@ -110,7 +110,7 @@ function formatAction(action: string): string {
                     <component :is="stat.icon" class="w-3.5 h-3.5 text-neutral-300" />
                 </div>
                 <p class="text-2xl font-bold text-neutral-900 tabular-nums">{{ stat.value }}</p>
-                <Link :href="stat.href" class="text-[11px] text-brand-600 hover:text-brand-700 mt-1 inline-flex items-center gap-0.5">
+                <Link :href="stat.href" class="text-xs text-brand-600 hover:text-brand-700 mt-1 inline-flex items-center gap-0.5">
                     View <ArrowRight class="w-2.5 h-2.5" />
                 </Link>
             </div>
@@ -155,8 +155,8 @@ function formatAction(action: string): string {
             <!-- Empty state -->
             <div v-if="!recentActivity.length" class="px-5 py-10 flex flex-col items-center text-center">
                 <CheckCircle2 class="w-8 h-8 text-neutral-200 mb-2" />
-                <p class="text-sm text-neutral-400">No activity logged yet.</p>
-                <p class="text-xs text-neutral-300 mt-0.5">Changes you make to settings will appear here.</p>
+                <p class="text-sm text-neutral-500">No activity logged yet.</p>
+                <p class="text-xs text-neutral-500 mt-0.5">Changes you make to settings will appear here.</p>
             </div>
 
             <!-- Activity rows -->
@@ -171,9 +171,9 @@ function formatAction(action: string): string {
                     </div>
                     <div class="flex-1 min-w-0">
                         <p class="text-xs font-medium text-neutral-700 capitalize">{{ formatAction(item.action) }}</p>
-                        <p class="text-[11px] text-neutral-400">{{ item.actor ?? 'System' }}</p>
+                        <p class="text-xs text-neutral-500">{{ item.actor ?? 'System' }}</p>
                     </div>
-                    <p v-if="item.created_at" class="text-[11px] text-neutral-400 shrink-0">
+                    <p v-if="item.created_at" class="text-xs text-neutral-500 shrink-0">
                         {{ new Date(item.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) }}
                     </p>
                 </div>

@@ -98,8 +98,8 @@ function submitStripe() {
 
                 <!-- Empty state -->
                 <div v-if="form.funds.length === 0" class="px-5 py-8 text-center">
-                    <p class="text-sm text-neutral-400">No custom funds configured.</p>
-                    <p class="text-xs text-neutral-400 mt-1">
+                    <p class="text-sm text-neutral-500">No custom funds configured.</p>
+                    <p class="text-xs text-neutral-500 mt-1">
                         Default funds (General, Building, Missions, Benevolence) will be shown on the public site.
                     </p>
                 </div>
@@ -111,14 +111,14 @@ function submitStripe() {
                     class="p-5 space-y-4"
                 >
                     <div class="flex items-center justify-between mb-1">
-                        <div class="flex items-center gap-2 text-neutral-400">
+                        <div class="flex items-center gap-2 text-neutral-500">
                             <GripVertical class="w-4 h-4" />
                             <span class="text-xs font-medium text-neutral-500">Fund {{ i + 1 }}</span>
                         </div>
                         <button
                             type="button"
                             @click="removeFund(i)"
-                            class="p-1.5 rounded-lg text-neutral-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                            class="p-1.5 rounded-lg text-neutral-500 hover:text-rose-600 hover:bg-rose-50 transition-colors"
                             :aria-label="`Remove ${fund.name || 'fund'}`"
                         >
                             <Trash2 class="w-4 h-4" />
@@ -193,7 +193,7 @@ function submitStripe() {
                 </div>
 
                 <div class="px-5 py-4">
-                    <div v-if="form.suggested_amounts.length === 0" class="text-sm text-neutral-400 text-center py-2">
+                    <div v-if="form.suggested_amounts.length === 0" class="text-sm text-neutral-500 text-center py-2">
                         No custom amounts set. Default amounts (25, 50, 100, 250, 500) will be used.
                     </div>
                     <div v-else class="flex flex-wrap gap-2">
@@ -214,7 +214,7 @@ function submitStripe() {
                             <button
                                 type="button"
                                 @click="removeAmount(i)"
-                                class="p-1 rounded text-neutral-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                                class="p-1 rounded text-neutral-500 hover:text-rose-600 hover:bg-rose-50 transition-colors"
                                 :aria-label="`Remove amount ${i + 1}`"
                             >
                                 <Trash2 class="w-3.5 h-3.5" />
@@ -275,7 +275,7 @@ function submitStripe() {
                                 : 'sk_live_...'"
                             :error="(stripeForm.errors as any).stripe_secret_key"
                         />
-                        <p class="text-xs text-neutral-400 mt-1">
+                        <p class="text-xs text-neutral-500 mt-1">
                             <span v-if="props.settings.stripe_has_secret_key" class="text-emerald-600 font-medium">✓ Key saved.</span>
                             Leave blank to keep existing key.
                         </p>
@@ -292,11 +292,11 @@ function submitStripe() {
                                 : 'whsec_...'"
                             :error="(stripeForm.errors as any).stripe_webhook_secret"
                         />
-                        <p class="text-xs text-neutral-400 mt-1">
+                        <p class="text-xs text-neutral-500 mt-1">
                             <span v-if="props.settings.stripe_has_webhook_secret" class="text-emerald-600 font-medium">✓ Secret saved.</span>
                             In Stripe Dashboard → Developers → Webhooks → Add endpoint.
-                            Register URL: <code class="text-[11px] bg-neutral-100 px-1.5 py-0.5 rounded font-mono">{{ webhookUrl }}</code>
-                            · Event: <code class="text-[11px] bg-neutral-100 px-1.5 py-0.5 rounded font-mono">checkout.session.completed</code>
+                            Register URL: <code class="text-xs bg-neutral-100 px-1.5 py-0.5 rounded font-mono">{{ webhookUrl }}</code>
+                            · Event: <code class="text-xs bg-neutral-100 px-1.5 py-0.5 rounded font-mono">checkout.session.completed</code>
                         </p>
                     </div>
                 </div>

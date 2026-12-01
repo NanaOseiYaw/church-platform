@@ -58,7 +58,7 @@ function deleteTask() {
                 <Link
                     :href="`/dashboard/tasks/${task.id}`"
                     class="text-sm font-medium text-neutral-900 hover:text-brand-600 transition-colors line-clamp-2 leading-snug"
-                    :class="{ 'line-through text-neutral-400': task.status === 'cancelled' || task.status === 'completed' }"
+                    :class="{ 'line-through text-neutral-500': task.status === 'cancelled' || task.status === 'completed' }"
                 >
                     {{ task.title }}
                 </Link>
@@ -92,14 +92,14 @@ function deleteTask() {
                 <span
                     v-if="task.due_at"
                     class="inline-flex items-center gap-1 text-xs"
-                    :class="isOverdue ? 'text-rose-500 font-medium' : 'text-neutral-400'"
+                    :class="isOverdue ? 'text-rose-500 font-medium' : 'text-neutral-500'"
                 >
                     <Calendar class="w-3 h-3" />
                     {{ isOverdue ? 'Due ' : '' }}{{ task.due_at_short }}
                 </span>
 
                 <!-- Assignee -->
-                <span v-if="task.assignee" class="inline-flex items-center gap-1 text-xs text-neutral-400">
+                <span v-if="task.assignee" class="inline-flex items-center gap-1 text-xs text-neutral-500">
                     <User class="w-3 h-3" />
                     {{ task.assignee.name }}
                 </span>

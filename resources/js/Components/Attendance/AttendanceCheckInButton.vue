@@ -75,7 +75,7 @@ function select(value: AttendanceStatus) {
                 'w-8 h-7 text-xs font-semibold border-r border-neutral-200 last:border-r-0 transition-colors focus:outline-none focus:z-10',
                 status === opt.value
                     ? opt.activeClasses
-                    : ['text-neutral-400 bg-white', opt.hoverClasses],
+                    : ['text-neutral-500 bg-white', opt.hoverClasses],
             ]"
             :title="opt.value.charAt(0).toUpperCase() + opt.value.slice(1)"
             :aria-pressed="status === opt.value"

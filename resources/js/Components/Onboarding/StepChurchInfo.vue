@@ -44,7 +44,7 @@ const props = defineProps<{
             <div>
                 <label for="denomination" class="block text-sm font-medium text-neutral-700 mb-1.5">
                     Denomination
-                    <span class="text-neutral-400 font-normal">(optional)</span>
+                    <span class="text-neutral-500 font-normal">(optional)</span>
                 </label>
                 <select
                     id="denomination"
@@ -61,7 +61,7 @@ const props = defineProps<{
             <div>
                 <label for="country" class="block text-sm font-medium text-neutral-700 mb-1.5">
                     Country
-                    <span class="text-neutral-400 font-normal">(optional)</span>
+                    <span class="text-neutral-500 font-normal">(optional)</span>
                 </label>
                 <select
                     id="country"
@@ -89,7 +89,7 @@ const props = defineProps<{
             >
                 <option v-for="tz in timezones" :key="tz.value" :value="tz.value">{{ tz.label }}</option>
             </select>
-            <p class="text-xs text-neutral-400 mt-1.5">
+            <p class="text-xs text-neutral-500 mt-1.5">
                 Used for scheduling events and attendance sessions.
             </p>
         </div>

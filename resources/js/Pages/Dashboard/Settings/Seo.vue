@@ -84,7 +84,7 @@ const robotsOptions = [
                             :error="form.errors.meta_title"
                             placeholder="Grace Community Church — A Place to Belong"
                         />
-                        <p class="text-[11px] text-neutral-400 mt-1">
+                        <p class="text-xs text-neutral-500 mt-1">
                             {{ form.meta_title.length }}/80 characters — keep under 60 for best display.
                         </p>
                     </div>
@@ -95,13 +95,13 @@ const robotsOptions = [
                             rows="3"
                             maxlength="200"
                             placeholder="A welcoming community church in the heart of the city..."
-                            class="w-full px-3.5 py-2.5 text-sm bg-white border border-neutral-200 rounded-lg text-neutral-900 placeholder:text-neutral-400 transition-colors duration-150 focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/10 resize-none"
+                            class="w-full px-3.5 py-2.5 text-sm bg-white border border-neutral-200 rounded-lg text-neutral-900 placeholder:text-neutral-500 transition-colors duration-150 focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/10 resize-none"
                             :class="{ 'border-rose-400': form.errors.meta_description }"
                         />
                         <div class="flex items-center justify-between mt-1">
                             <p v-if="form.errors.meta_description" class="text-xs text-rose-500">{{ form.errors.meta_description }}</p>
                             <span v-else />
-                            <p class="text-[11px] text-neutral-400">{{ form.meta_description.length }}/200</p>
+                            <p class="text-xs text-neutral-500">{{ form.meta_description.length }}/200</p>
                         </div>
                     </div>
                     <AppSelect
@@ -131,7 +131,7 @@ const robotsOptions = [
                                 alt="Social share preview"
                                 class="w-full h-full object-cover"
                             />
-                            <span v-else class="text-[10px] text-neutral-400 text-center px-2 leading-snug">No image set — church logo used</span>
+                            <span v-else class="text-xs text-neutral-500 text-center px-2 leading-snug">No image set — church logo used</span>
                         </div>
                         <div class="flex flex-col gap-2">
                             <input
@@ -151,7 +151,7 @@ const robotsOptions = [
                                 {{ ogForm.processing ? 'Uploading…' : (ogPreviewUrl ? 'Replace image' : 'Upload image') }}
                             </AppButton>
                             <p v-if="ogForm.errors.og_image" class="text-xs text-rose-500">{{ ogForm.errors.og_image }}</p>
-                            <p class="text-[11px] text-neutral-400 leading-relaxed">PNG, JPG or WebP · max 5 MB</p>
+                            <p class="text-xs text-neutral-500 leading-relaxed">PNG, JPG or WebP · max 5 MB</p>
                         </div>
                     </div>
                 </div>

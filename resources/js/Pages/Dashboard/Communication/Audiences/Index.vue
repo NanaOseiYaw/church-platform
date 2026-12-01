@@ -118,7 +118,7 @@ function deleteAudience(a: BroadcastAudience) {
                                 square
                                 size="sm"
                                 variant="ghost"
-                                class="!text-neutral-400 hover:!text-rose-600 hover:!bg-rose-50"
+                                class="!text-neutral-500 hover:!text-rose-600 hover:!bg-rose-50"
                                 @click="deleteAudience(a)"
                             >
                                 <Trash2 class="w-3.5 h-3.5" />

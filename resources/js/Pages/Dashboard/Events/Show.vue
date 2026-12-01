@@ -109,7 +109,7 @@ function confirmDelete() {
                         <!-- Department badge -->
                         <span
                             v-if="event.department"
-                            class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium"
+                            class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium"
                             :style="{
                                 background: deptColor(event.department.color) + '18',
                                 color:      deptColor(event.department.color),
@@ -121,14 +121,14 @@ function confirmDelete() {
 
                         <span
                             v-else
-                            class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-brand-50 text-brand-600"
+                            class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-brand-50 text-brand-600"
                         >
                             <Globe class="w-2.5 h-2.5" /> Church-wide
                         </span>
 
                         <EventBadge :visibility="event.visibility" />
 
-                        <span v-if="event.category" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-neutral-100 text-neutral-500">
+                        <span v-if="event.category" class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-neutral-100 text-neutral-500">
                             {{ event.category }}
                         </span>
                     </div>
@@ -152,7 +152,7 @@ function confirmDelete() {
                         <div class="flex items-start gap-3">
                             <Calendar class="w-4 h-4 text-neutral-400 mt-0.5 shrink-0" />
                             <div>
-                                <dt class="text-[10px] font-semibold uppercase tracking-wider text-neutral-400 mb-0.5">Date</dt>
+                                <dt class="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-0.5">Date</dt>
                                 <dd class="text-sm font-medium text-neutral-800">{{ event.date_range }}</dd>
                             </div>
                         </div>
@@ -160,7 +160,7 @@ function confirmDelete() {
                         <div class="flex items-start gap-3">
                             <Clock class="w-4 h-4 text-neutral-400 mt-0.5 shrink-0" />
                             <div>
-                                <dt class="text-[10px] font-semibold uppercase tracking-wider text-neutral-400 mb-0.5">Time</dt>
+                                <dt class="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-0.5">Time</dt>
                                 <dd class="text-sm font-medium text-neutral-800">{{ event.time_range }}</dd>
                             </div>
                         </div>
@@ -168,7 +168,7 @@ function confirmDelete() {
                         <div v-if="event.location" class="flex items-start gap-3">
                             <MapPin class="w-4 h-4 text-neutral-400 mt-0.5 shrink-0" />
                             <div>
-                                <dt class="text-[10px] font-semibold uppercase tracking-wider text-neutral-400 mb-0.5">Location</dt>
+                                <dt class="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-0.5">Location</dt>
                                 <dd class="text-sm font-medium text-neutral-800">{{ event.location }}</dd>
                             </div>
                         </div>
@@ -176,7 +176,7 @@ function confirmDelete() {
                         <div v-if="event.capacity" class="flex items-start gap-3">
                             <Users class="w-4 h-4 text-neutral-400 mt-0.5 shrink-0" />
                             <div>
-                                <dt class="text-[10px] font-semibold uppercase tracking-wider text-neutral-400 mb-0.5">Capacity</dt>
+                                <dt class="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-0.5">Capacity</dt>
                                 <dd class="text-sm font-medium text-neutral-800">{{ event.capacity }} people</dd>
                             </div>
                         </div>
@@ -211,14 +211,14 @@ function confirmDelete() {
                             <Check class="w-3 h-3 text-emerald-600" />
                         </span>
                         <span class="font-semibold text-neutral-900">{{ event.going_count ?? 0 }}</span>
-                        <span class="text-neutral-400">going</span>
+                        <span class="text-neutral-500">going</span>
                     </div>
                     <div class="flex items-center gap-1.5 text-sm">
                         <span class="w-5 h-5 rounded-full bg-amber-100 flex items-center justify-center">
                             <Minus class="w-3 h-3 text-amber-600" />
                         </span>
                         <span class="font-semibold text-neutral-900">{{ event.maybe_count ?? 0 }}</span>
-                        <span class="text-neutral-400">maybe</span>
+                        <span class="text-neutral-500">maybe</span>
                     </div>
                 </div>
 
@@ -230,11 +230,11 @@ function confirmDelete() {
                         :current="myRsvp"
                         :can-rsvp="canRsvp"
                     />
-                    <p v-if="myRsvp" class="mt-2 text-xs text-neutral-400">
+                    <p v-if="myRsvp" class="mt-2 text-xs text-neutral-500">
                         Click your current response to remove it.
                     </p>
                 </div>
-                <p v-else class="text-xs text-neutral-400 italic">
+                <p v-else class="text-xs text-neutral-500 italic">
                     {{ event.status === 'completed' ? 'This event has ended.' : 'RSVP is not available.' }}
                 </p>
             </div>
@@ -253,8 +253,8 @@ function confirmDelete() {
 <style scoped>
 .event-body :deep(p)       { margin-bottom: 0.75rem; }
 .event-body :deep(h2),
-.event-body :deep(h3)     { font-weight: 600; margin-bottom: 0.5rem; color: #171717; }
+.event-body :deep(h3)     { font-weight: 600; margin-bottom: 0.5rem; color: var(--color-neutral-900); }
 .event-body :deep(ul)     { list-style-type: disc; padding-left: 1.25rem; margin-bottom: 0.75rem; }
 .event-body :deep(ol)     { list-style-type: decimal; padding-left: 1.25rem; margin-bottom: 0.75rem; }
-.event-body :deep(strong) { font-weight: 600; color: #171717; }
+.event-body :deep(strong) { font-weight: 600; color: var(--color-neutral-900); }
 </style>

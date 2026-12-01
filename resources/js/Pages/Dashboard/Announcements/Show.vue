@@ -38,7 +38,7 @@ const statusBadge = computed(() => {
         draft:     { label: 'Draft',     classes: 'bg-neutral-100 text-neutral-500' },
         scheduled: { label: 'Scheduled', classes: 'bg-brand-50 text-brand-600' },
         published: { label: '',          classes: '' },
-        expired:   { label: 'Expired',   classes: 'bg-neutral-100 text-neutral-400' },
+        expired:   { label: 'Expired',   classes: 'bg-neutral-100 text-neutral-500' },
     }
     return map[props.announcement.status] ?? map.draft
 })
@@ -149,14 +149,14 @@ function confirmDelete() {
 
                         <span
                             v-if="statusBadge.label"
-                            :class="['inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold', statusBadge.classes]"
+                            :class="['inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold', statusBadge.classes]"
                         >
                             {{ statusBadge.label }}
                         </span>
 
                         <span
                             v-if="announcement.is_pinned"
-                            class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-600"
+                            class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-600"
                         >
                             <Pin class="w-2.5 h-2.5" /> Pinned
                         </span>
@@ -164,7 +164,7 @@ function confirmDelete() {
                         <!-- Department -->
                         <span
                             v-if="announcement.department"
-                            class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium"
+                            class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium"
                             :style="{
                                 background: deptColor(announcement.department.color) + '18',
                                 color:      deptColor(announcement.department.color),
@@ -177,19 +177,19 @@ function confirmDelete() {
 
                         <span
                             v-else-if="announcement.visibility === 'public' || announcement.is_church_wide"
-                            class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-brand-50 text-brand-600"
+                            class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-brand-50 text-brand-600"
                         >
                             <Globe class="w-2.5 h-2.5" /> Public
                         </span>
                         <span
                             v-else-if="announcement.visibility === 'members_only'"
-                            class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-neutral-100 text-neutral-600"
+                            class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-neutral-100 text-neutral-600"
                         >
                             Members only
                         </span>
                         <span
                             v-else-if="announcement.visibility === 'private'"
-                            class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-neutral-100 text-neutral-500"
+                            class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-neutral-100 text-neutral-500"
                         >
                             Private
                         </span>
@@ -207,7 +207,7 @@ function confirmDelete() {
                             <AppAvatar :name="announcement.creator.name" :src="announcement.creator.avatar" size="sm" />
                             <div>
                                 <p class="text-xs font-semibold text-neutral-800">{{ announcement.creator.name }}</p>
-                                <p class="text-[10px] text-neutral-400">Author</p>
+                                <p class="text-xs text-neutral-500">Author</p>
                             </div>
                         </div>
 
@@ -224,7 +224,7 @@ function confirmDelete() {
                         </div>
 
                         <!-- Read count -->
-                        <div v-if="(announcement.reads_count ?? 0) > 0" class="flex items-center gap-1 text-xs text-neutral-400 ml-auto shrink-0">
+                        <div v-if="(announcement.reads_count ?? 0) > 0" class="flex items-center gap-1 text-xs text-neutral-500 ml-auto shrink-0">
                             <Eye class="w-3.5 h-3.5" />
                             {{ announcement.reads_count }}
                             {{ announcement.reads_count === 1 ? 'read' : 'reads' }}
@@ -262,7 +262,7 @@ function confirmDelete() {
 .announcement-body :deep(p)        { margin-bottom: 0.75rem; }
 .announcement-body :deep(h1),
 .announcement-body :deep(h2),
-.announcement-body :deep(h3)      { font-weight: 600; margin-bottom: 0.5rem; color: #171717; }
+.announcement-body :deep(h3)      { font-weight: 600; margin-bottom: 0.5rem; color: var(--color-neutral-900); }
 .announcement-body :deep(h1)      { font-size: 1.125rem; }
 .announcement-body :deep(h2)      { font-size: 1rem; }
 .announcement-body :deep(ul),
@@ -270,12 +270,12 @@ function confirmDelete() {
 .announcement-body :deep(li)      { margin-bottom: 0.25rem; }
 .announcement-body :deep(ul)      { list-style-type: disc; }
 .announcement-body :deep(ol)      { list-style-type: decimal; }
-.announcement-body :deep(strong)  { font-weight: 600; color: #171717; }
-.announcement-body :deep(a)       { color: #4f46e5; text-decoration: underline; }
+.announcement-body :deep(strong)  { font-weight: 600; color: var(--color-neutral-900); }
+.announcement-body :deep(a)       { color: var(--color-brand-700); text-decoration: underline; }
 .announcement-body :deep(blockquote) {
-    border-left: 3px solid #e5e7eb;
+    border-left: 3px solid var(--color-neutral-200);
     padding-left: 1rem;
-    color: #6b7280;
+    color: var(--color-neutral-600);
     font-style: italic;
 }
 </style>

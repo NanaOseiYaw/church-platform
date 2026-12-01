@@ -17,7 +17,7 @@ defineEmits<{
 <template>
     <div>
         <!-- Group header -->
-        <p class="px-3 pt-3 pb-1.5 text-[10px] font-semibold uppercase tracking-widest text-neutral-400 select-none">
+        <p class="px-3 pt-3 pb-1.5 text-xs font-semibold uppercase tracking-widest text-neutral-500 select-none">
             {{ group.label }}
         </p>
 

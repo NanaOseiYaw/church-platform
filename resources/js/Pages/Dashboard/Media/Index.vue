@@ -131,7 +131,7 @@ async function deleteFile(file: FileAttachment) {
                     {{ tab.label }}
                     <span
                         :class="[
-                            'text-[10px] font-semibold tabular-nums px-1.5 py-0.5 rounded-full',
+                            'text-xs font-semibold tabular-nums px-1.5 py-0.5 rounded-full',
                             activeType === tab.key
                                 ? 'bg-white/20 text-white'
                                 : 'bg-neutral-100 text-neutral-500',

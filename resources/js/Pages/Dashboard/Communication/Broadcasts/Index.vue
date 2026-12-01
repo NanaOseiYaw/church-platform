@@ -104,7 +104,7 @@ function deleteBroadcast(b: Broadcast) {
                                     square
                                     size="sm"
                                     variant="ghost"
-                                    class="!text-neutral-400 hover:!text-rose-600 hover:!bg-rose-50"
+                                    class="!text-neutral-500 hover:!text-rose-600 hover:!bg-rose-50"
                                     @click="deleteBroadcast(b)"
                                 >
                                     <Trash2 class="w-4 h-4" />

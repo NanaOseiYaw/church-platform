@@ -219,7 +219,7 @@ onUnmounted(() => window.removeEventListener('realtime:notification', onRealtime
                         </button>
                         <button
                             type="button"
-                            class="p-1 text-neutral-400 hover:text-neutral-600 rounded-md hover:bg-neutral-100 transition-colors"
+                            class="p-1 text-neutral-500 hover:text-neutral-600 rounded-md hover:bg-neutral-100 transition-colors"
                             @click="open = false"
                         >
                             <X class="w-3.5 h-3.5" />
@@ -241,7 +241,7 @@ onUnmounted(() => window.removeEventListener('realtime:notification', onRealtime
                         <Bell class="w-5 h-5 text-neutral-400" />
                     </div>
                     <p class="text-sm font-medium text-neutral-600">All caught up</p>
-                    <p class="text-xs text-neutral-400 mt-0.5">No notifications yet.</p>
+                    <p class="text-xs text-neutral-500 mt-0.5">No notifications yet.</p>
                 </div>
 
                 <!-- Notification list -->
@@ -286,7 +286,7 @@ onUnmounted(() => window.removeEventListener('realtime:notification', onRealtime
                             <p class="text-xs text-neutral-500 leading-snug mt-0.5 line-clamp-2">
                                 {{ n.data.body }}
                             </p>
-                            <p class="text-[10px] text-neutral-400 mt-1">
+                            <p class="text-xs text-neutral-500 mt-1">
                                 {{ relativeTime(n.created_at) }}
                             </p>
                         </div>
@@ -295,7 +295,7 @@ onUnmounted(() => window.removeEventListener('realtime:notification', onRealtime
                         <button
                             v-if="!n.read_at"
                             type="button"
-                            class="opacity-0 group-hover:opacity-100 shrink-0 self-start mt-0.5 p-1 rounded text-neutral-300 hover:text-brand-600 hover:bg-brand-50 transition-all"
+                            class="opacity-0 group-hover:opacity-100 shrink-0 self-start mt-0.5 p-1 rounded text-neutral-500 hover:text-brand-600 hover:bg-brand-50 transition-all"
                             title="Mark as read"
                             @click.stop="markRead(n)"
                         >

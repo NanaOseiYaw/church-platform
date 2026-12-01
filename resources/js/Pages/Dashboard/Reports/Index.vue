@@ -177,7 +177,7 @@ const priorityColors: Record<string, string> = {
     High:   'bg-amber-100 text-amber-700',
     Medium: 'bg-blue-100 text-blue-700',
     Low:    'bg-neutral-100 text-neutral-500',
-    None:   'bg-neutral-100 text-neutral-400',
+    None:   'bg-neutral-100 text-neutral-500',
 }
 
 // ── Computed summary values ───────────────────────────────────────────────────
@@ -214,7 +214,7 @@ const typeLabels: Record<string, string> = {
                 <p class="text-sm text-neutral-500 mt-0.5">Operational insights for church leadership.</p>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
-                <span class="text-xs text-neutral-400 hidden sm:inline">Export CSV:</span>
+                <span class="text-xs text-neutral-500 hidden sm:inline">Export CSV:</span>
                 <a
                     v-for="section in exportSections"
                     :key="section"
@@ -230,7 +230,7 @@ const typeLabels: Record<string, string> = {
 
         <!-- ── Filters ────────────────────────────────────────────────────── -->
         <div class="flex items-center gap-3 flex-wrap mb-7 p-3 bg-white border border-neutral-100 rounded-xl">
-            <span class="text-xs font-semibold text-neutral-400 uppercase tracking-wider">Filter analytics:</span>
+            <span class="text-xs font-semibold text-neutral-500 uppercase tracking-wider">Filter analytics:</span>
 
             <!-- Date range -->
             <select
@@ -253,7 +253,7 @@ const typeLabels: Record<string, string> = {
                 </option>
             </select>
 
-            <span class="text-xs text-neutral-400 ml-auto hidden sm:inline">
+            <span class="text-xs text-neutral-500 ml-auto hidden sm:inline">
                 Showing: {{ dateRangeLabel }}{{ deptId ? ` · ${departments.find(d => String(d.id) === deptId)?.name}` : '' }}
             </span>
         </div>
@@ -264,7 +264,7 @@ const typeLabels: Record<string, string> = {
 
         <!-- People -->
         <section class="mb-8">
-            <h2 class="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-3 flex items-center gap-2">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-3 flex items-center gap-2">
                 <Users class="w-3.5 h-3.5" /> People
             </h2>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -273,7 +273,7 @@ const typeLabels: Record<string, string> = {
                         {{ stats.people.total_members.toLocaleString() }}
                     </p>
                     <p class="text-xs text-neutral-500 mt-0.5">Total members</p>
-                    <p v-if="verificationPct !== null" class="text-[10px] text-neutral-400 mt-1">
+                    <p v-if="verificationPct !== null" class="text-xs text-neutral-500 mt-1">
                         {{ verificationPct }}% email-verified
                     </p>
                 </div>
@@ -282,14 +282,14 @@ const typeLabels: Record<string, string> = {
                         {{ analytics.members.active_count.toLocaleString() }}
                     </p>
                     <p class="text-xs text-neutral-500 mt-0.5">Active members</p>
-                    <p class="text-[10px] text-neutral-400 mt-1">Attended in last 90 days</p>
+                    <p class="text-xs text-neutral-500 mt-1">Attended in last 90 days</p>
                 </div>
                 <div class="bg-white border border-neutral-100 rounded-xl p-4">
                     <p class="text-2xl font-bold text-neutral-500 tabular-nums">
                         {{ (stats.people.total_members - analytics.members.active_count).toLocaleString() }}
                     </p>
                     <p class="text-xs text-neutral-500 mt-0.5">Inactive members</p>
-                    <p class="text-[10px] text-neutral-400 mt-1">No attendance in 90 days</p>
+                    <p class="text-xs text-neutral-500 mt-1">No attendance in 90 days</p>
                 </div>
                 <div class="bg-white border border-neutral-100 rounded-xl p-4">
                     <p class="text-xs font-semibold text-neutral-500 mb-2">Roles</p>
@@ -302,7 +302,7 @@ const typeLabels: Record<string, string> = {
                             <span class="text-neutral-600">{{ roleLabel(r.role) }}</span>
                             <span class="font-semibold text-neutral-800 tabular-nums">{{ r.count }}</span>
                         </li>
-                        <li v-if="!stats.people.role_breakdown.length" class="text-xs text-neutral-400 italic">
+                        <li v-if="!stats.people.role_breakdown.length" class="text-xs text-neutral-500 italic">
                             No role data
                         </li>
                     </ul>
@@ -312,7 +312,7 @@ const typeLabels: Record<string, string> = {
 
         <!-- Events -->
         <section class="mb-8">
-            <h2 class="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-3 flex items-center gap-2">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-3 flex items-center gap-2">
                 <CalendarDays class="w-3.5 h-3.5" /> Events
             </h2>
             <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
@@ -325,7 +325,7 @@ const typeLabels: Record<string, string> = {
                     <p class="text-xs text-neutral-500 mt-0.5">Upcoming</p>
                 </div>
                 <div class="bg-white border border-neutral-100 rounded-xl p-4">
-                    <p class="text-2xl font-bold text-neutral-400 tabular-nums">{{ stats.events.past }}</p>
+                    <p class="text-2xl font-bold text-neutral-500 tabular-nums">{{ stats.events.past }}</p>
                     <p class="text-xs text-neutral-500 mt-0.5">Past</p>
                 </div>
                 <div class="bg-white border border-neutral-100 rounded-xl p-4">
@@ -333,21 +333,21 @@ const typeLabels: Record<string, string> = {
                         {{ analytics.events.rsvp_totals.going.toLocaleString() }}
                     </p>
                     <p class="text-xs text-neutral-500 mt-0.5">RSVPs going</p>
-                    <p class="text-[10px] text-neutral-400 mt-1">{{ dateRangeLabel }}</p>
+                    <p class="text-xs text-neutral-500 mt-1">{{ dateRangeLabel }}</p>
                 </div>
                 <div class="bg-white border border-neutral-100 rounded-xl p-4">
                     <p class="text-2xl font-bold text-amber-500 tabular-nums">
                         {{ analytics.events.rsvp_totals.maybe.toLocaleString() }}
                     </p>
                     <p class="text-xs text-neutral-500 mt-0.5">RSVPs maybe</p>
-                    <p class="text-[10px] text-neutral-400 mt-1">{{ dateRangeLabel }}</p>
+                    <p class="text-xs text-neutral-500 mt-1">{{ dateRangeLabel }}</p>
                 </div>
             </div>
         </section>
 
         <!-- Tasks -->
         <section class="mb-8">
-            <h2 class="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-3 flex items-center gap-2">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-3 flex items-center gap-2">
                 <CheckSquare class="w-3.5 h-3.5" /> Tasks
             </h2>
             <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
@@ -368,7 +368,7 @@ const typeLabels: Record<string, string> = {
                         <p class="text-2xl font-bold tabular-nums"
                            :class="stats.tasks.completion_rate !== null
                                ? (stats.tasks.completion_rate >= 75 ? 'text-green-600' : stats.tasks.completion_rate >= 50 ? 'text-amber-500' : 'text-rose-500')
-                               : 'text-neutral-400'"
+                               : 'text-neutral-500'"
                         >
                             {{ stats.tasks.completion_rate !== null ? `${stats.tasks.completion_rate}%` : '—' }}
                         </p>
@@ -392,25 +392,25 @@ const typeLabels: Record<string, string> = {
 
         <!-- Attendance -->
         <section class="mb-8">
-            <h2 class="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-3 flex items-center gap-2">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-3 flex items-center gap-2">
                 <UserCheck class="w-3.5 h-3.5" /> Attendance
             </h2>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
                 <div class="bg-white border border-neutral-100 rounded-xl p-4">
                     <p class="text-2xl font-bold text-neutral-900 tabular-nums">{{ stats.attendance.total_sessions }}</p>
                     <p class="text-xs text-neutral-500 mt-0.5">Total sessions</p>
-                    <p class="text-[10px] text-neutral-400 mt-1">{{ stats.attendance.completed_sessions }} completed</p>
+                    <p class="text-xs text-neutral-500 mt-1">{{ stats.attendance.completed_sessions }} completed</p>
                 </div>
                 <div class="bg-white border border-neutral-100 rounded-xl p-4">
                     <p class="text-2xl font-bold tabular-nums"
                        :class="stats.attendance.avg_rate !== null
                            ? (stats.attendance.avg_rate >= 75 ? 'text-green-600' : stats.attendance.avg_rate >= 50 ? 'text-amber-500' : 'text-rose-500')
-                           : 'text-neutral-400'"
+                           : 'text-neutral-500'"
                     >
                         {{ stats.attendance.avg_rate !== null ? `${stats.attendance.avg_rate}%` : '—' }}
                     </p>
                     <p class="text-xs text-neutral-500 mt-0.5">Avg. attendance rate</p>
-                    <p class="text-[10px] text-neutral-400 mt-1">Completed sessions only</p>
+                    <p class="text-xs text-neutral-500 mt-1">Completed sessions only</p>
                 </div>
                 <!-- Recent 5 sessions mini chart -->
                 <div class="bg-white border border-neutral-100 rounded-xl p-4">
@@ -421,16 +421,16 @@ const typeLabels: Record<string, string> = {
                     <div v-if="stats.attendance.recent_rates.length" class="flex items-end gap-1.5 h-14">
                         <div v-for="(r, i) in stats.attendance.recent_rates" :key="i"
                              class="flex-1 flex flex-col items-center justify-end gap-0.5 h-full">
-                            <span class="text-[8px] text-neutral-400 tabular-nums leading-none">{{ r.rate }}%</span>
+                            <span class="text-[8px] text-neutral-500 tabular-nums leading-none">{{ r.rate }}%</span>
                             <div :class="['w-full rounded-sm transition-all', rateColor(r.rate)]"
                                  :style="{ height: barHeight(r.rate) }"
                                  :title="`${r.label}: ${r.rate}%`" />
-                            <span class="text-[8px] text-neutral-400 truncate w-full text-center leading-none">
+                            <span class="text-[8px] text-neutral-500 truncate w-full text-center leading-none">
                                 {{ r.label }}
                             </span>
                         </div>
                     </div>
-                    <p v-else class="text-xs text-neutral-400 italic text-center py-3">No completed sessions yet</p>
+                    <p v-else class="text-xs text-neutral-500 italic text-center py-3">No completed sessions yet</p>
                 </div>
             </div>
         </section>
@@ -441,7 +441,7 @@ const typeLabels: Record<string, string> = {
 
         <div class="border-t border-neutral-100 pt-6 mb-6">
             <h2 class="text-sm font-semibold text-neutral-900 mb-1">Detailed Analytics</h2>
-            <p class="text-xs text-neutral-400">
+            <p class="text-xs text-neutral-500">
                 Showing data for <strong class="text-neutral-600">{{ dateRangeLabel }}</strong>
                 <span v-if="deptId"> · {{ departments.find(d => String(d.id) === deptId)?.name }}</span>
             </p>
@@ -449,7 +449,7 @@ const typeLabels: Record<string, string> = {
 
         <!-- ── Attendance Trends ───────────────────────────────────────────── -->
         <section class="mb-8">
-            <h2 class="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-3 flex items-center gap-2">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-3 flex items-center gap-2">
                 <CalendarCheck2 class="w-3.5 h-3.5" /> Attendance Trends
             </h2>
 
@@ -464,7 +464,7 @@ const typeLabels: Record<string, string> = {
                             :key="m.month"
                             class="flex-1 flex flex-col items-center justify-end gap-1 h-full min-w-0"
                         >
-                            <span class="text-[8px] text-neutral-400 tabular-nums leading-none">
+                            <span class="text-[8px] text-neutral-500 tabular-nums leading-none">
                                 {{ m.avg_rate }}%
                             </span>
                             <div
@@ -472,12 +472,12 @@ const typeLabels: Record<string, string> = {
                                 :style="{ height: barPct(m.avg_rate, maxMonthlyRate) }"
                                 :title="`${m.month}: ${m.avg_rate}% avg rate (${m.sessions} sessions)`"
                             />
-                            <span class="text-[8px] text-neutral-400 truncate w-full text-center leading-none mt-0.5">
+                            <span class="text-[8px] text-neutral-500 truncate w-full text-center leading-none mt-0.5">
                                 {{ m.month.slice(0, 3) }}
                             </span>
                         </div>
                     </div>
-                    <p v-else class="text-sm text-neutral-400 italic text-center py-6">
+                    <p v-else class="text-sm text-neutral-500 italic text-center py-6">
                         No completed sessions in this period.
                     </p>
                 </div>
@@ -503,10 +503,10 @@ const typeLabels: Record<string, string> = {
                                 <span :class="['w-10 text-right tabular-nums font-semibold shrink-0', rateText(d.avg_rate)]">
                                     {{ d.avg_rate }}%
                                 </span>
-                                <span class="text-neutral-400 w-16 shrink-0">{{ d.sessions }} sessions</span>
+                                <span class="text-neutral-500 w-16 shrink-0">{{ d.sessions }} sessions</span>
                             </div>
                         </div>
-                        <p v-else class="text-xs text-neutral-400 italic">No data for this period.</p>
+                        <p v-else class="text-xs text-neutral-500 italic">No data for this period.</p>
                     </div>
 
                     <!-- By type -->
@@ -521,13 +521,13 @@ const typeLabels: Record<string, string> = {
                                 <span class="text-xs font-medium text-neutral-700">
                                     {{ typeLabels[t.type] ?? t.type }}
                                 </span>
-                                <span class="text-xs text-neutral-400">{{ t.sessions }}×</span>
+                                <span class="text-xs text-neutral-500">{{ t.sessions }}×</span>
                                 <span :class="['text-xs font-semibold', rateText(t.avg_rate)]">
                                     {{ t.avg_rate }}%
                                 </span>
                             </div>
                         </div>
-                        <p v-else class="text-xs text-neutral-400 italic">No data for this period.</p>
+                        <p v-else class="text-xs text-neutral-500 italic">No data for this period.</p>
                     </div>
                 </div>
             </div>
@@ -535,7 +535,7 @@ const typeLabels: Record<string, string> = {
 
         <!-- ── Member Insights ────────────────────────────────────────────── -->
         <section class="mb-8">
-            <h2 class="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-3 flex items-center gap-2">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-3 flex items-center gap-2">
                 <Users class="w-3.5 h-3.5" /> Member Insights
             </h2>
 
@@ -550,18 +550,18 @@ const typeLabels: Record<string, string> = {
                             :key="m.month"
                             class="flex-1 flex flex-col items-center justify-end gap-1 h-full min-w-0"
                         >
-                            <span class="text-[8px] text-neutral-400 tabular-nums leading-none">{{ m.count }}</span>
+                            <span class="text-[8px] text-neutral-500 tabular-nums leading-none">{{ m.count }}</span>
                             <div
                                 class="w-full bg-brand-400 rounded-t transition-all"
                                 :style="{ height: barPct(m.count, maxMonthlyGrowth) }"
                                 :title="`${m.month}: ${m.count} new members`"
                             />
-                            <span class="text-[8px] text-neutral-400 truncate w-full text-center leading-none mt-0.5">
+                            <span class="text-[8px] text-neutral-500 truncate w-full text-center leading-none mt-0.5">
                                 {{ m.month.slice(0, 3) }}
                             </span>
                         </div>
                     </div>
-                    <p v-else class="text-sm text-neutral-400 italic text-center py-6">
+                    <p v-else class="text-sm text-neutral-500 italic text-center py-6">
                         No new members in this period.
                     </p>
                 </div>
@@ -587,14 +587,14 @@ const typeLabels: Record<string, string> = {
                             </span>
                         </div>
                     </div>
-                    <p v-else class="text-xs text-neutral-400 italic">No department data.</p>
+                    <p v-else class="text-xs text-neutral-500 italic">No department data.</p>
                 </div>
             </div>
         </section>
 
         <!-- ── Task Insights ──────────────────────────────────────────────── -->
         <section class="mb-8">
-            <h2 class="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-3 flex items-center gap-2">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-3 flex items-center gap-2">
                 <ClipboardList class="w-3.5 h-3.5" /> Task Insights
             </h2>
 
@@ -619,12 +619,12 @@ const typeLabels: Record<string, string> = {
                                     :style="{ width: d.total > 0 ? `${Math.round(d.completed / d.total * 100)}%` : '0%' }"
                                 />
                             </div>
-                            <span class="text-neutral-400 w-16 text-right shrink-0">
+                            <span class="text-neutral-500 w-16 text-right shrink-0">
                                 {{ d.completed }}/{{ d.total }}
                             </span>
                         </div>
                     </div>
-                    <p v-else class="text-xs text-neutral-400 italic">No tasks in this period.</p>
+                    <p v-else class="text-xs text-neutral-500 italic">No tasks in this period.</p>
                 </div>
 
                 <!-- By priority -->
@@ -637,7 +637,7 @@ const typeLabels: Record<string, string> = {
                             class="flex items-center justify-between text-xs"
                         >
                             <span
-                                :class="['px-2 py-0.5 rounded-full text-[10px] font-semibold shrink-0', priorityColors[p.priority] ?? 'bg-neutral-100 text-neutral-500']"
+                                :class="['px-2 py-0.5 rounded-full text-xs font-semibold shrink-0', priorityColors[p.priority] ?? 'bg-neutral-100 text-neutral-500']"
                             >
                                 {{ p.priority }}
                             </span>
@@ -652,21 +652,21 @@ const typeLabels: Record<string, string> = {
                             </span>
                         </div>
                     </div>
-                    <p v-else class="text-xs text-neutral-400 italic">No tasks in this period.</p>
+                    <p v-else class="text-xs text-neutral-500 italic">No tasks in this period.</p>
                 </div>
             </div>
         </section>
 
         <!-- ── Event RSVPs ────────────────────────────────────────────────── -->
         <section class="mb-8">
-            <h2 class="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-3 flex items-center gap-2">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-3 flex items-center gap-2">
                 <CalendarDays class="w-3.5 h-3.5" /> Event RSVPs
             </h2>
 
             <div v-if="analytics.events.top_events.length" class="bg-white border border-neutral-100 rounded-xl overflow-x-auto">
                 <table class="w-full text-sm">
                     <thead>
-                        <tr class="border-b border-neutral-100 text-xs text-neutral-400 uppercase tracking-wider">
+                        <tr class="border-b border-neutral-100 text-xs text-neutral-500 uppercase tracking-wider">
                             <th class="text-left px-5 py-3 font-semibold">Event</th>
                             <th class="text-left px-5 py-3 font-semibold">Date</th>
                             <th class="text-right px-5 py-3 font-semibold">Going</th>
@@ -704,14 +704,14 @@ const typeLabels: Record<string, string> = {
                 </table>
             </div>
             <div v-else class="bg-white border border-neutral-100 rounded-xl p-8 text-center">
-                <p class="text-sm text-neutral-400">No RSVP data for this period.</p>
-                <p class="text-xs text-neutral-300 mt-1">Enable RSVPs on events to track participation.</p>
+                <p class="text-sm text-neutral-500">No RSVP data for this period.</p>
+                <p class="text-xs text-neutral-500 mt-1">Enable RSVPs on events to track participation.</p>
             </div>
         </section>
 
         <!-- ── Volunteer Participation ─────────────────────────────────────── -->
         <section class="mb-8">
-            <h2 class="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-3 flex items-center gap-2">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-3 flex items-center gap-2">
                 <Star class="w-3.5 h-3.5" /> Volunteer Participation
             </h2>
 
@@ -724,18 +724,18 @@ const typeLabels: Record<string, string> = {
                             {{ analytics.volunteers.total_assignments.toLocaleString() }}
                         </p>
                         <p class="text-xs text-neutral-500 mt-0.5">Total assignments</p>
-                        <p class="text-[10px] text-neutral-400 mt-1">{{ dateRangeLabel }}</p>
+                        <p class="text-xs text-neutral-500 mt-1">{{ dateRangeLabel }}</p>
                     </div>
                     <div class="bg-white border border-neutral-100 rounded-xl p-4">
                         <p class="text-2xl font-bold tabular-nums"
                            :class="volunteerParticipationRate !== null
                                ? (volunteerParticipationRate >= 75 ? 'text-green-600' : volunteerParticipationRate >= 50 ? 'text-amber-500' : 'text-rose-500')
-                               : 'text-neutral-400'"
+                               : 'text-neutral-500'"
                         >
                             {{ volunteerParticipationRate !== null ? `${volunteerParticipationRate}%` : '—' }}
                         </p>
                         <p class="text-xs text-neutral-500 mt-0.5">Participation rate</p>
-                        <p class="text-[10px] text-neutral-400 mt-1">Confirmed / total</p>
+                        <p class="text-xs text-neutral-500 mt-1">Confirmed / total</p>
                     </div>
                     <div class="bg-white border border-neutral-100 rounded-xl p-4">
                         <p class="text-2xl font-bold text-green-600 tabular-nums">
@@ -745,7 +745,7 @@ const typeLabels: Record<string, string> = {
                     </div>
                     <div class="bg-white border border-neutral-100 rounded-xl p-4">
                         <p class="text-2xl font-bold tabular-nums"
-                           :class="analytics.volunteers.declined > 0 ? 'text-rose-500' : 'text-neutral-400'">
+                           :class="analytics.volunteers.declined > 0 ? 'text-rose-500' : 'text-neutral-500'">
                             {{ analytics.volunteers.declined }}
                         </p>
                         <p class="text-xs text-neutral-500 mt-0.5">Declined</p>
@@ -770,7 +770,7 @@ const typeLabels: Record<string, string> = {
                             </span>
                         </div>
                     </div>
-                    <p v-else class="text-xs text-neutral-400 italic text-center py-4">
+                    <p v-else class="text-xs text-neutral-500 italic text-center py-4">
                         No confirmed assignments in this period.
                     </p>
                 </div>
@@ -779,7 +779,7 @@ const typeLabels: Record<string, string> = {
 
         <!-- ── Communication Analytics ────────────────────────────────────── -->
         <section class="mb-8">
-            <h2 class="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-3 flex items-center gap-2">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-3 flex items-center gap-2">
                 <Mail class="w-3.5 h-3.5" /> Communication
             </h2>
 
@@ -790,7 +790,7 @@ const typeLabels: Record<string, string> = {
                         {{ analytics.communication.total_broadcasts.toLocaleString() }}
                     </p>
                     <p class="text-xs text-neutral-500 mt-0.5">Total broadcasts</p>
-                    <p class="text-[10px] text-neutral-400 mt-1">{{ dateRangeLabel }}</p>
+                    <p class="text-xs text-neutral-500 mt-1">{{ dateRangeLabel }}</p>
                 </div>
                 <div class="bg-white border border-neutral-100 rounded-xl p-4">
                     <p class="text-2xl font-bold text-green-600 tabular-nums">
@@ -802,21 +802,21 @@ const typeLabels: Record<string, string> = {
                     <p class="text-2xl font-bold tabular-nums"
                        :class="analytics.communication.overall_delivery_rate !== null
                            ? (analytics.communication.overall_delivery_rate >= 90 ? 'text-green-600' : analytics.communication.overall_delivery_rate >= 70 ? 'text-amber-500' : 'text-rose-500')
-                           : 'text-neutral-400'"
+                           : 'text-neutral-500'"
                     >
                         {{ analytics.communication.overall_delivery_rate !== null
                             ? `${analytics.communication.overall_delivery_rate}%`
                             : '—' }}
                     </p>
                     <p class="text-xs text-neutral-500 mt-0.5">Delivery rate</p>
-                    <p class="text-[10px] text-neutral-400 mt-1">
+                    <p class="text-xs text-neutral-500 mt-1">
                         {{ analytics.communication.total_delivered.toLocaleString() }} /
                         {{ analytics.communication.total_recipients.toLocaleString() }} delivered
                     </p>
                 </div>
                 <div class="bg-white border border-neutral-100 rounded-xl p-4">
                     <p class="text-2xl font-bold tabular-nums"
-                       :class="analytics.communication.failed > 0 ? 'text-rose-500' : 'text-neutral-400'">
+                       :class="analytics.communication.failed > 0 ? 'text-rose-500' : 'text-neutral-500'">
                         {{ analytics.communication.failed }}
                     </p>
                     <p class="text-xs text-neutral-500 mt-0.5 flex items-center gap-1">
@@ -830,7 +830,7 @@ const typeLabels: Record<string, string> = {
             <div v-if="analytics.communication.recent_broadcasts.length" class="bg-white border border-neutral-100 rounded-xl overflow-x-auto">
                 <table class="w-full text-sm">
                     <thead>
-                        <tr class="border-b border-neutral-100 text-xs text-neutral-400 uppercase tracking-wider">
+                        <tr class="border-b border-neutral-100 text-xs text-neutral-500 uppercase tracking-wider">
                             <th class="text-left px-5 py-3 font-semibold">Broadcast</th>
                             <th class="text-left px-5 py-3 font-semibold">Sent</th>
                             <th class="text-right px-5 py-3 font-semibold">Recipients</th>
@@ -857,14 +857,14 @@ const typeLabels: Record<string, string> = {
                 </table>
             </div>
             <div v-else class="bg-white border border-neutral-100 rounded-xl p-8 text-center">
-                <p class="text-sm text-neutral-400">No sent broadcasts in this period.</p>
-                <p class="text-xs text-neutral-300 mt-1">Send a broadcast to see delivery analytics here.</p>
+                <p class="text-sm text-neutral-500">No sent broadcasts in this period.</p>
+                <p class="text-xs text-neutral-500 mt-1">Send a broadcast to see delivery analytics here.</p>
             </div>
         </section>
 
         <!-- Content -->
         <section class="mb-8">
-            <h2 class="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-3 flex items-center gap-2">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-3 flex items-center gap-2">
                 <Megaphone class="w-3.5 h-3.5" /> Content
             </h2>
             <div class="grid grid-cols-2 gap-3">
@@ -873,14 +873,14 @@ const typeLabels: Record<string, string> = {
                         {{ stats.content.announcements_total }}
                     </p>
                     <p class="text-xs text-neutral-500 mt-0.5">Announcements</p>
-                    <p class="text-[10px] text-neutral-400 mt-1">{{ stats.content.announcements_published }} published</p>
+                    <p class="text-xs text-neutral-500 mt-1">{{ stats.content.announcements_published }} published</p>
                 </div>
                 <div class="bg-white border border-neutral-100 rounded-xl p-4">
                     <p class="text-2xl font-bold text-neutral-900 tabular-nums">
                         {{ stats.content.sermons_total }}
                     </p>
                     <p class="text-xs text-neutral-500 mt-0.5">Sermons</p>
-                    <p class="text-[10px] text-neutral-400 mt-1">{{ stats.content.sermons_public }} public</p>
+                    <p class="text-xs text-neutral-500 mt-1">{{ stats.content.sermons_public }} public</p>
                 </div>
             </div>
         </section>

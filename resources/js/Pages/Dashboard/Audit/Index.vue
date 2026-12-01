@@ -132,12 +132,12 @@ function moduleColor(action: string): string {
         media:        'bg-slate-50 text-slate-700 border-slate-200',
         schedule:     'bg-brand-50 text-brand-700 border-brand-200',
         sermon:       'bg-rose-50 text-rose-700 border-rose-200',
-        settings:     'bg-gray-50 text-gray-700 border-gray-200',
+        settings:     'bg-neutral-50 text-neutral-700 border-neutral-200',
         notification: 'bg-teal-50 text-teal-700 border-teal-200',
         admin:        'bg-red-50 text-red-700 border-red-200',
         role:         'bg-pink-50 text-pink-700 border-pink-200',
     }
-    return colors[prefix] ?? 'bg-gray-50 text-gray-700 border-gray-200'
+    return colors[prefix] ?? 'bg-neutral-50 text-neutral-700 border-neutral-200'
 }
 
 function hasDetails(entry: LogEntry): boolean {
@@ -163,7 +163,7 @@ const hasActiveFilters = computed(() =>
                 <!-- Module -->
                 <select
                     v-model="module"
-                    class="rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"
+                    class="rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"
                 >
                     <option value="">All modules</option>
                     <option v-for="m in modules" :key="m" :value="m">{{ m }}</option>
@@ -173,7 +173,7 @@ const hasActiveFilters = computed(() =>
                 <select
                     v-if="isAdmin"
                     v-model="userId"
-                    class="rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"
+                    class="rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"
                 >
                     <option value="">All actors</option>
                     <option v-for="actor in actors" :key="actor.id" :value="String(actor.id)">{{ actor.name }}</option>
@@ -183,7 +183,7 @@ const hasActiveFilters = computed(() =>
                 <select
                     v-if="isAdmin"
                     v-model="deptId"
-                    class="rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"
+                    class="rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"
                 >
                     <option value="">All departments</option>
                     <option v-for="d in departments" :key="d.id" :value="String(d.id)">{{ d.name }}</option>
@@ -194,7 +194,7 @@ const hasActiveFilters = computed(() =>
                     v-model="dateFrom"
                     type="date"
                     placeholder="From date"
-                    class="rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"
+                    class="rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"
                 />
 
                 <!-- Date to -->
@@ -202,14 +202,14 @@ const hasActiveFilters = computed(() =>
                     v-model="dateTo"
                     type="date"
                     placeholder="To date"
-                    class="rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"
+                    class="rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"
                 />
 
                 <!-- Clear -->
                 <button
                     v-if="hasActiveFilters"
                     type="button"
-                    class="rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-500 hover:bg-gray-50"
+                    class="rounded-lg border border-neutral-200 px-3 py-2 text-sm text-neutral-500 hover:bg-neutral-50"
                     @click="clearFilters"
                 >
                     Clear filters
@@ -218,7 +218,7 @@ const hasActiveFilters = computed(() =>
         </div>
 
         <!-- Stats pill -->
-        <p class="mb-3 text-xs text-gray-500">
+        <p class="mb-3 text-xs text-neutral-500">
             {{ logs.total }} total entries
             <span v-if="hasActiveFilters"> matching current filters</span>
         </p>
@@ -226,16 +226,16 @@ const hasActiveFilters = computed(() =>
         <!-- Empty state -->
         <div
             v-if="logs.data.length === 0"
-            class="flex flex-col items-center justify-center rounded-xl border border-gray-200 bg-white p-12 text-center shadow-sm"
+            class="flex flex-col items-center justify-center rounded-xl border border-neutral-200 bg-white p-12 text-center shadow-sm"
         >
-            <ShieldCheck class="mb-3 h-8 w-8 text-gray-200" />
-            <p class="text-sm font-medium text-gray-600">No audit entries found</p>
-            <p class="mt-1 text-xs text-gray-400">Try adjusting your filters.</p>
+            <ShieldCheck class="mb-3 h-8 w-8 text-neutral-200" />
+            <p class="text-sm font-medium text-neutral-600">No audit entries found</p>
+            <p class="mt-1 text-xs text-neutral-500">Try adjusting your filters.</p>
         </div>
 
         <!-- Log table -->
-        <div v-else class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
-            <div class="divide-y divide-gray-50">
+        <div v-else class="overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-sm">
+            <div class="divide-y divide-neutral-50">
                 <div
                     v-for="entry in logs.data"
                     :key="entry.id"
@@ -243,41 +243,41 @@ const hasActiveFilters = computed(() =>
                 >
                     <!-- Main row -->
                     <div
-                        class="flex items-start gap-3 px-5 py-3.5 hover:bg-gray-50/60 transition-colors cursor-default"
+                        class="flex items-start gap-3 px-5 py-3.5 hover:bg-neutral-50/60 transition-colors cursor-default"
                         :class="{ 'cursor-pointer': hasDetails(entry) }"
                         @click="hasDetails(entry) && toggleExpand(entry.id)"
                     >
                         <!-- Module badge -->
                         <span
-                            :class="['inline-flex shrink-0 items-center rounded-md border px-2 py-0.5 text-[10px] font-semibold', moduleColor(entry.action)]"
+                            :class="['inline-flex shrink-0 items-center rounded-md border px-2 py-0.5 text-xs font-semibold', moduleColor(entry.action)]"
                         >
                             {{ entry.action.split('.').pop() }}
                         </span>
 
                         <!-- Details -->
                         <div class="min-w-0 flex-1">
-                            <p class="text-xs font-medium capitalize text-gray-800">
+                            <p class="text-xs font-medium capitalize text-neutral-800">
                                 {{ formatAction(entry.action) }}
-                                <span v-if="entry.target_name" class="font-normal text-gray-500">
+                                <span v-if="entry.target_name" class="font-normal text-neutral-500">
                                     — {{ entry.target_name }}
                                 </span>
                             </p>
-                            <p class="mt-0.5 text-[11px] text-gray-400">
+                            <p class="mt-0.5 text-xs text-neutral-500">
                                 {{ entry.actor?.name ?? 'System' }}
-                                <span v-if="entry.ip_address" class="text-gray-300"> · {{ entry.ip_address }}</span>
+                                <span v-if="entry.ip_address" class="text-neutral-500"> · {{ entry.ip_address }}</span>
                             </p>
                         </div>
 
                         <!-- Timestamp + expand -->
                         <div class="flex shrink-0 items-center gap-2">
                             <div class="text-right">
-                                <p class="text-[11px] text-gray-500">{{ timeAgo(entry.created_at) }}</p>
-                                <p class="text-[10px] text-gray-300">{{ formatDate(entry.created_at) }}</p>
+                                <p class="text-xs text-neutral-500">{{ timeAgo(entry.created_at) }}</p>
+                                <p class="text-xs text-neutral-500">{{ formatDate(entry.created_at) }}</p>
                             </div>
                             <button
                                 v-if="hasDetails(entry)"
                                 type="button"
-                                class="rounded p-0.5 text-gray-300 hover:text-gray-500"
+                                class="rounded p-0.5 text-neutral-500 hover:text-neutral-500"
                             >
                                 <ChevronDown v-if="!expanded.has(entry.id)" class="h-3.5 w-3.5" />
                                 <ChevronUp   v-else class="h-3.5 w-3.5" />
@@ -288,19 +288,19 @@ const hasActiveFilters = computed(() =>
                     <!-- Expandable details -->
                     <div
                         v-if="expanded.has(entry.id) && hasDetails(entry)"
-                        class="border-t border-gray-50 bg-gray-50/50 px-5 py-3 font-mono text-xs text-gray-600"
+                        class="border-t border-neutral-50 bg-neutral-50/50 px-5 py-3 font-mono text-xs text-neutral-600"
                     >
                         <div v-if="entry.old_values" class="mb-2">
-                            <p class="mb-1 font-sans text-[10px] font-semibold uppercase tracking-wider text-gray-400">Before</p>
-                            <pre class="whitespace-pre-wrap break-all text-[11px]">{{ JSON.stringify(entry.old_values, null, 2) }}</pre>
+                            <p class="mb-1 font-sans text-xs font-semibold uppercase tracking-wider text-neutral-500">Before</p>
+                            <pre class="whitespace-pre-wrap break-all text-xs">{{ JSON.stringify(entry.old_values, null, 2) }}</pre>
                         </div>
                         <div v-if="entry.new_values" class="mb-2">
-                            <p class="mb-1 font-sans text-[10px] font-semibold uppercase tracking-wider text-gray-400">After</p>
-                            <pre class="whitespace-pre-wrap break-all text-[11px]">{{ JSON.stringify(entry.new_values, null, 2) }}</pre>
+                            <p class="mb-1 font-sans text-xs font-semibold uppercase tracking-wider text-neutral-500">After</p>
+                            <pre class="whitespace-pre-wrap break-all text-xs">{{ JSON.stringify(entry.new_values, null, 2) }}</pre>
                         </div>
                         <div v-if="entry.metadata">
-                            <p class="mb-1 font-sans text-[10px] font-semibold uppercase tracking-wider text-gray-400">Context</p>
-                            <pre class="whitespace-pre-wrap break-all text-[11px]">{{ JSON.stringify(entry.metadata, null, 2) }}</pre>
+                            <p class="mb-1 font-sans text-xs font-semibold uppercase tracking-wider text-neutral-500">Context</p>
+                            <pre class="whitespace-pre-wrap break-all text-xs">{{ JSON.stringify(entry.metadata, null, 2) }}</pre>
                         </div>
                     </div>
                 </div>

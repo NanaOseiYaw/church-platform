@@ -184,7 +184,7 @@ function typeLabel(type: string): string {
             >
                 <section v-for="group in groups" :key="group.label">
                     <!-- Group label -->
-                    <p class="text-xs font-semibold text-neutral-400 uppercase tracking-wide mb-2 px-1">
+                    <p class="text-xs font-semibold text-neutral-500 uppercase tracking-wide mb-2 px-1">
                         {{ group.label }}
                     </p>
 
@@ -236,13 +236,13 @@ function typeLabel(type: string): string {
 
                                     <!-- Right: time + mark-read -->
                                     <div class="flex flex-col items-end gap-1.5 shrink-0">
-                                        <span class="text-xs text-neutral-400 whitespace-nowrap">
+                                        <span class="text-xs text-neutral-500 whitespace-nowrap">
                                             {{ relativeTime(n.created_at) }}
                                         </span>
                                         <button
                                             v-if="!n.read_at"
                                             type="button"
-                                            class="flex items-center gap-1 text-[11px] font-medium text-neutral-400 hover:text-brand-600 transition-colors"
+                                            class="flex items-center gap-1 text-xs font-medium text-neutral-500 hover:text-brand-600 transition-colors"
                                             title="Mark as read"
                                             @click.stop="markRead(n)"
                                         >
@@ -253,7 +253,7 @@ function typeLabel(type: string): string {
 
                                 <!-- Type chip -->
                                 <div class="mt-1.5">
-                                    <span class="text-[10px] font-medium text-neutral-400 bg-neutral-100 rounded px-1.5 py-0.5">
+                                    <span class="text-xs font-medium text-neutral-500 bg-neutral-100 rounded px-1.5 py-0.5">
                                         {{ typeLabel(n.data.type) }}
                                     </span>
                                 </div>
@@ -274,7 +274,7 @@ function typeLabel(type: string): string {
                 <p class="text-sm font-semibold text-neutral-700">
                     {{ filter === 'unread' ? 'All caught up!' : 'No notifications yet' }}
                 </p>
-                <p class="text-sm text-neutral-400 mt-1">
+                <p class="text-sm text-neutral-500 mt-1">
                     {{ filter === 'unread'
                         ? 'You have no unread notifications.'
                         : 'Notifications for tasks, events, and more will appear here.' }}

@@ -59,7 +59,7 @@ function handleClick() {
             >
                 {{ file.original_name }}
             </p>
-            <p class="text-xs text-neutral-400 mt-0.5 flex items-center gap-1.5">
+            <p class="text-xs text-neutral-500 mt-0.5 flex items-center gap-1.5">
                 <span>{{ file.formatted_size }}</span>
                 <span class="text-neutral-200">·</span>
                 <span>{{ file.uploaded_at_formatted }}</span>
@@ -80,7 +80,7 @@ function handleClick() {
             <a
                 :href="file.url"
                 download
-                class="p-1.5 rounded text-neutral-400 hover:text-neutral-700 hover:bg-neutral-100 transition-colors"
+                class="p-1.5 rounded text-neutral-500 hover:text-neutral-700 hover:bg-neutral-100 transition-colors"
                 title="Download"
                 @click.stop
             >
@@ -94,8 +94,8 @@ function handleClick() {
                 :class="[
                     'p-1.5 rounded transition-colors',
                     deleting
-                        ? 'text-neutral-300 cursor-default'
-                        : 'text-neutral-400 hover:text-rose-600 hover:bg-rose-50',
+                        ? 'text-neutral-500 cursor-default'
+                        : 'text-neutral-500 hover:text-rose-600 hover:bg-rose-50',
                 ]"
                 :title="deleting ? 'Deleting…' : 'Delete'"
                 @click.stop="!deleting && emit('delete', file)"

@@ -25,7 +25,7 @@ function stepState(i: number): 'done' | 'active' | 'upcoming' {
                         'w-8 h-8 rounded-full flex items-center justify-center font-semibold text-xs transition-all duration-300',
                         stepState(i) === 'done'     && 'bg-brand-600 text-white',
                         stepState(i) === 'active'   && 'bg-brand-600 text-white ring-4 ring-brand-100',
-                        stepState(i) === 'upcoming' && 'bg-neutral-100 text-neutral-400',
+                        stepState(i) === 'upcoming' && 'bg-neutral-100 text-neutral-500',
                     ]"
                 >
                     <Check v-if="stepState(i) === 'done'" class="w-4 h-4" />
@@ -34,8 +34,8 @@ function stepState(i: number): 'done' | 'active' | 'upcoming' {
                 <!-- Label -->
                 <span
                     :class="[
-                        'text-[11px] font-medium whitespace-nowrap transition-colors duration-200 hidden sm:block',
-                        stepState(i) === 'upcoming' ? 'text-neutral-400' : 'text-neutral-700',
+                        'text-xs font-medium whitespace-nowrap transition-colors duration-200 hidden sm:block',
+                        stepState(i) === 'upcoming' ? 'text-neutral-500' : 'text-neutral-700',
                     ]"
                 >
                     {{ label }}

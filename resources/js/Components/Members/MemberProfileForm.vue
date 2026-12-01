@@ -60,7 +60,7 @@ const maritalOptions = [
     { value: 'divorced', label: 'Divorced' },
 ]
 
-const inputCls = 'w-full px-3 py-2 text-sm bg-white border border-neutral-200 rounded-lg text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/10 transition-colors'
+const inputCls = 'w-full px-3 py-2 text-sm bg-white border border-neutral-200 rounded-lg text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/10 transition-colors'
 </script>
 
 <template>
@@ -68,7 +68,7 @@ const inputCls = 'w-full px-3 py-2 text-sm bg-white border border-neutral-200 ro
 
         <!-- Personal details -->
         <div>
-            <p class="text-[10px] font-semibold uppercase tracking-widest text-neutral-400 mb-3">Personal</p>
+            <p class="text-xs font-semibold uppercase tracking-widest text-neutral-500 mb-3">Personal</p>
             <div class="space-y-3">
                 <div>
                     <label class="block text-xs font-medium text-neutral-600 mb-1">Date of birth</label>
@@ -92,7 +92,7 @@ const inputCls = 'w-full px-3 py-2 text-sm bg-white border border-neutral-200 ro
 
         <!-- Emergency contact -->
         <div>
-            <p class="text-[10px] font-semibold uppercase tracking-widest text-neutral-400 mb-3">Emergency contact</p>
+            <p class="text-xs font-semibold uppercase tracking-widest text-neutral-500 mb-3">Emergency contact</p>
             <div class="space-y-3">
                 <AppInput label="Name" v-model="form.emergency_contact_name" :error="form.errors.emergency_contact_name" placeholder="Full name" />
                 <AppInput label="Relationship" v-model="form.emergency_contact_relationship" :error="form.errors.emergency_contact_relationship" placeholder="e.g. Spouse, Parent" />
@@ -102,7 +102,7 @@ const inputCls = 'w-full px-3 py-2 text-sm bg-white border border-neutral-200 ro
 
         <!-- Church journey — admin only -->
         <div v-if="canEditAdminFields">
-            <p class="text-[10px] font-semibold uppercase tracking-widest text-neutral-400 mb-3">Church journey</p>
+            <p class="text-xs font-semibold uppercase tracking-widest text-neutral-500 mb-3">Church journey</p>
             <div class="space-y-3">
                 <div>
                     <label class="block text-xs font-medium text-neutral-600 mb-1">Membership date</label>

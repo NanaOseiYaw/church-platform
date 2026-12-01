@@ -84,7 +84,7 @@ function submit() {
                     </div>
                     <div>
                         <h1 class="text-lg font-semibold text-neutral-900">New Attendance Session</h1>
-                        <p class="text-sm text-neutral-400">Create a session to track who attended.</p>
+                        <p class="text-sm text-neutral-500">Create a session to track who attended.</p>
                     </div>
                 </div>
 
@@ -133,7 +133,7 @@ function submit() {
                     <!-- End time (optional) -->
                     <div>
                         <label class="block text-sm font-medium text-neutral-700 mb-1.5">
-                            Ends at <span class="text-neutral-400 font-normal text-xs">(optional)</span>
+                            Ends at <span class="text-neutral-500 font-normal text-xs">(optional)</span>
                         </label>
                         <input
                             v-model="form.ended_at"

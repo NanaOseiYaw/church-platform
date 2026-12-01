@@ -142,7 +142,7 @@ function deleteSeries(series: SermonSeries) {
         >
             <BookOpen class="w-8 h-8 text-neutral-300 mx-auto mb-3" />
             <p class="text-sm font-medium text-neutral-500">No series yet</p>
-            <p class="text-xs text-neutral-400 mt-1 mb-4">
+            <p class="text-xs text-neutral-500 mt-1 mb-4">
                 Create a series to group sermons into teaching collections.
             </p>
             <AppButton variant="primary" size="sm" @click="openCreate">
@@ -177,10 +177,10 @@ function deleteSeries(series: SermonSeries) {
                         <!-- Active badge -->
                         <span
                             :class="[
-                                'inline-flex items-center gap-1 text-[10px] font-semibold px-1.5 py-0.5 rounded-full',
+                                'inline-flex items-center gap-1 text-xs font-semibold px-1.5 py-0.5 rounded-full',
                                 series.is_active
                                     ? 'bg-green-50 text-green-700'
-                                    : 'bg-neutral-100 text-neutral-400',
+                                    : 'bg-neutral-100 text-neutral-500',
                             ]"
                         >
                             <component :is="series.is_active ? ToggleRight : ToggleLeft" class="w-3 h-3" />
@@ -188,7 +188,7 @@ function deleteSeries(series: SermonSeries) {
                         </span>
                     </div>
 
-                    <div class="flex items-center gap-3 mt-0.5 text-xs text-neutral-400">
+                    <div class="flex items-center gap-3 mt-0.5 text-xs text-neutral-500">
                         <!-- Sermon count -->
                         <span class="flex items-center gap-1">
                             <Mic2 class="w-3 h-3" />
@@ -210,7 +210,7 @@ function deleteSeries(series: SermonSeries) {
                 <div class="flex items-center gap-1 shrink-0">
                     <button
                         type="button"
-                        class="p-1.5 rounded-lg text-neutral-400 hover:text-brand-600 hover:bg-brand-50 transition-colors"
+                        class="p-1.5 rounded-lg text-neutral-500 hover:text-brand-600 hover:bg-brand-50 transition-colors"
                         title="Edit series"
                         @click="openEdit(series)"
                     >
@@ -218,7 +218,7 @@ function deleteSeries(series: SermonSeries) {
                     </button>
                     <button
                         type="button"
-                        class="p-1.5 rounded-lg text-neutral-400 hover:text-rose-500 hover:bg-rose-50 transition-colors"
+                        class="p-1.5 rounded-lg text-neutral-500 hover:text-rose-500 hover:bg-rose-50 transition-colors"
                         title="Delete series"
                         @click="deleteSeries(series)"
                     >

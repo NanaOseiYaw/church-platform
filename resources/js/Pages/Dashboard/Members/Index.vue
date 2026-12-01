@@ -198,17 +198,17 @@ function getRoleColor(member: Member): string {
         <!-- Stats strip -->
         <div class="flex flex-wrap items-center gap-x-4 gap-y-1 mb-5 text-sm text-neutral-500">
             <span><span class="font-semibold text-neutral-800">{{ stats.total }}</span> total</span>
-            <span class="text-neutral-300">·</span>
+            <span class="text-neutral-500">·</span>
             <span><span class="font-semibold text-emerald-700">{{ stats.active }}</span> active</span>
-            <span v-if="stats.inactive > 0" class="text-neutral-300">·</span>
+            <span v-if="stats.inactive > 0" class="text-neutral-500">·</span>
             <span v-if="stats.inactive > 0">
                 <span class="font-semibold text-rose-600">{{ stats.inactive }}</span> deactivated
             </span>
-            <span class="text-neutral-300">·</span>
+            <span class="text-neutral-500">·</span>
             <span><span class="font-semibold text-neutral-800">{{ stats.admins }}</span> admins</span>
-            <span class="text-neutral-300">·</span>
+            <span class="text-neutral-500">·</span>
             <span><span class="font-semibold text-neutral-800">{{ stats.coordinators }}</span> coordinators</span>
-            <span class="text-neutral-300">·</span>
+            <span class="text-neutral-500">·</span>
             <span><span class="font-semibold text-neutral-800">{{ stats.members }}</span> members</span>
         </div>
 
@@ -266,9 +266,9 @@ function getRoleColor(member: Member): string {
             <table class="w-full text-sm">
                 <thead>
                     <tr class="border-b border-neutral-50">
-                        <th class="text-left px-5 py-3 text-[11px] font-semibold uppercase tracking-wide text-neutral-400">Member</th>
-                        <th class="text-left px-5 py-3 text-[11px] font-semibold uppercase tracking-wide text-neutral-400 hidden sm:table-cell">Role</th>
-                        <th class="text-left px-5 py-3 text-[11px] font-semibold uppercase tracking-wide text-neutral-400 hidden md:table-cell">Depts</th>
+                        <th class="text-left px-5 py-3 text-xs font-semibold uppercase tracking-wide text-neutral-500">Member</th>
+                        <th class="text-left px-5 py-3 text-xs font-semibold uppercase tracking-wide text-neutral-500 hidden sm:table-cell">Role</th>
+                        <th class="text-left px-5 py-3 text-xs font-semibold uppercase tracking-wide text-neutral-500 hidden md:table-cell">Depts</th>
                         <th class="w-10"></th>
                     </tr>
                 </thead>
@@ -285,20 +285,20 @@ function getRoleColor(member: Member): string {
                                 </div>
                                 <div class="min-w-0">
                                     <div class="flex items-center gap-2">
-                                        <p class="font-medium truncate" :class="member.is_active ? 'text-neutral-900' : 'text-neutral-400'">{{ member.name }}</p>
+                                        <p class="font-medium truncate" :class="member.is_active ? 'text-neutral-900' : 'text-neutral-500'">{{ member.name }}</p>
                                         <span
                                             v-if="!member.is_active"
-                                            class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-rose-50 text-rose-600 border border-rose-100 shrink-0"
+                                            class="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-semibold bg-rose-50 text-rose-600 border border-rose-100 shrink-0"
                                         >
                                             Deactivated
                                         </span>
                                     </div>
-                                    <p class="text-xs text-neutral-400 truncate">{{ member.email }}</p>
+                                    <p class="text-xs text-neutral-500 truncate">{{ member.email }}</p>
                                 </div>
                             </div>
                         </td>
                         <td class="px-5 py-3 hidden sm:table-cell">
-                            <span :class="['inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium capitalize', getRoleColor(member)]">
+                            <span :class="['inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium capitalize', getRoleColor(member)]">
                                 {{ primaryRole(member) }}
                             </span>
                         </td>
@@ -308,7 +308,7 @@ function getRoleColor(member: Member): string {
                         <td class="px-3 py-3">
                             <Link
                                 :href="`/dashboard/members/${member.id}`"
-                                class="p-1.5 rounded-lg hover:bg-neutral-100 text-neutral-400 hover:text-neutral-600 transition-colors flex"
+                                class="p-1.5 rounded-lg hover:bg-neutral-100 text-neutral-500 hover:text-neutral-600 transition-colors flex"
                             >
                                 <ChevronRight class="w-4 h-4" />
                             </Link>
@@ -366,7 +366,7 @@ function getRoleColor(member: Member): string {
                         <span class="text-sm font-mono text-neutral-800">{{ createdMember.temp_password }}</span>
                     </div>
                 </div>
-                <p class="text-xs text-neutral-400">Ask the member to change their password after first sign-in.</p>
+                <p class="text-xs text-neutral-500">Ask the member to change their password after first sign-in.</p>
             </div>
             <template #footer>
                 <div class="flex gap-2">

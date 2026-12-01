@@ -150,7 +150,7 @@ function deletePlan() {
                 />
             </div>
 
-            <div v-else class="flex flex-1 items-center justify-center text-sm text-neutral-400">
+            <div v-else class="flex flex-1 items-center justify-center text-sm text-neutral-500">
                 <div class="text-center">
                     <p>No positions added to this plan yet.</p>
                     <button
@@ -171,7 +171,7 @@ function deletePlan() {
                 <div class="w-full max-w-lg rounded-xl bg-white shadow-2xl">
                     <div class="flex items-center justify-between border-b border-neutral-100 px-5 py-4">
                         <h2 class="font-semibold text-neutral-900">Edit Plan</h2>
-                        <button @click="showEditModal = false" class="text-neutral-400 hover:text-neutral-600">
+                        <button @click="showEditModal = false" class="text-neutral-500 hover:text-neutral-600">
                             <X class="h-5 w-5" />
                         </button>
                     </div>
@@ -211,7 +211,7 @@ function deletePlan() {
                 <div class="w-full max-w-md rounded-xl bg-white shadow-2xl">
                     <div class="flex items-center justify-between border-b border-neutral-100 px-5 py-4">
                         <h2 class="font-semibold text-neutral-900">Add Position from Library</h2>
-                        <button @click="showAddPosition = false" class="text-neutral-400 hover:text-neutral-600">
+                        <button @click="showAddPosition = false" class="text-neutral-500 hover:text-neutral-600">
                             <X class="h-5 w-5" />
                         </button>
                     </div>

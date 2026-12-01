@@ -68,7 +68,7 @@ async function deleteFile(file: FileAttachment) {
             Attachments
             <span
                 v-if="localFiles.length"
-                class="ml-auto text-xs font-normal text-neutral-400"
+                class="ml-auto text-xs font-normal text-neutral-500"
             >
                 {{ localFiles.length }} file{{ localFiles.length !== 1 ? 's' : '' }}
             </span>
@@ -98,7 +98,7 @@ async function deleteFile(file: FileAttachment) {
         <!-- Empty state when no uploader -->
         <p
             v-else-if="!canUpload"
-            class="text-sm text-neutral-400 italic text-center py-2"
+            class="text-sm text-neutral-500 italic text-center py-2"
         >
             No attachments.
         </p>

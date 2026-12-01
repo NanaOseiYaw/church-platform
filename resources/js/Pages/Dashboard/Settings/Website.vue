@@ -253,13 +253,13 @@ function removeHero(key: string | null) {
 
                     <div class="min-w-0 flex-1">
                         <p class="text-sm font-medium text-neutral-900 truncate">
-                            <span v-if="p.group" class="text-neutral-400">{{ p.group }} › </span>{{ p.label }}
+                            <span v-if="p.group" class="text-neutral-500">{{ p.group }} › </span>{{ p.label }}
                         </p>
-                        <p class="text-xs mt-0.5" :class="p.image ? 'text-neutral-500' : 'text-neutral-400'">
+                        <p class="text-xs mt-0.5" :class="p.image ? 'text-neutral-500' : 'text-neutral-500'">
                             {{ p.image
                                 ? 'Own image'
                                 : (settings.page_hero_image ? 'Using default' : 'Using gradient') }}
-                            <span class="text-neutral-300"> · {{ p.path }}</span>
+                            <span class="text-neutral-500"> · {{ p.path }}</span>
                         </p>
                     </div>
 
@@ -292,7 +292,7 @@ function removeHero(key: string | null) {
                 </div>
 
                 <div class="px-5 py-3">
-                    <p class="text-xs text-neutral-400">JPG, PNG or WebP · max 5 MB</p>
+                    <p class="text-xs text-neutral-500">JPG, PNG or WebP · max 5 MB</p>
                     <p v-if="(heroForm.errors as any).page_hero_image" class="text-xs text-rose-500 mt-1">
                         {{ (heroForm.errors as any).page_hero_image }}
                     </p>
@@ -317,7 +317,7 @@ function removeHero(key: string | null) {
                         :error="form.errors.domain"
                         placeholder="www.yourchurch.com"
                     />
-                    <p class="text-xs text-neutral-400 mt-2">Leave blank to use the platform default URL.</p>
+                    <p class="text-xs text-neutral-500 mt-2">Leave blank to use the platform default URL.</p>
                 </div>
             </div>
 
@@ -382,7 +382,7 @@ function removeHero(key: string | null) {
                     </div>
 
                     <div v-if="form.footer_nav.explore_links.length === 0" class="px-5 py-6 text-center">
-                        <p class="text-sm text-neutral-400">No links — use the button above to add one.</p>
+                        <p class="text-sm text-neutral-500">No links — use the button above to add one.</p>
                     </div>
 
                     <div
@@ -391,13 +391,13 @@ function removeHero(key: string | null) {
                         class="p-5"
                     >
                         <div class="flex items-center justify-between mb-3">
-                            <div class="flex items-center gap-2 text-neutral-400">
+                            <div class="flex items-center gap-2 text-neutral-500">
                                 <span class="text-xs font-medium text-neutral-500">Link {{ i + 1 }}</span>
                             </div>
                             <button
                                 type="button"
                                 @click="removeLink('explore_links', i)"
-                                class="p-1.5 rounded-lg text-neutral-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                                class="p-1.5 rounded-lg text-neutral-500 hover:text-rose-600 hover:bg-rose-50 transition-colors"
                             >
                                 <Trash2 class="w-4 h-4" />
                             </button>
@@ -436,7 +436,7 @@ function removeHero(key: string | null) {
                     </div>
 
                     <div v-if="form.footer_nav.connect_links.length === 0" class="px-5 py-6 text-center">
-                        <p class="text-sm text-neutral-400">No links — use the button above to add one.</p>
+                        <p class="text-sm text-neutral-500">No links — use the button above to add one.</p>
                     </div>
 
                     <div
@@ -445,13 +445,13 @@ function removeHero(key: string | null) {
                         class="p-5"
                     >
                         <div class="flex items-center justify-between mb-3">
-                            <div class="flex items-center gap-2 text-neutral-400">
+                            <div class="flex items-center gap-2 text-neutral-500">
                                 <span class="text-xs font-medium text-neutral-500">Link {{ i + 1 }}</span>
                             </div>
                             <button
                                 type="button"
                                 @click="removeLink('connect_links', i)"
-                                class="p-1.5 rounded-lg text-neutral-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                                class="p-1.5 rounded-lg text-neutral-500 hover:text-rose-600 hover:bg-rose-50 transition-colors"
                             >
                                 <Trash2 class="w-4 h-4" />
                             </button>

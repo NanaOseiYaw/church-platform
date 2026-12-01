@@ -128,7 +128,7 @@ function deleteComment(commentId: number) {
                     <p v-if="task.description" class="text-sm text-neutral-700 whitespace-pre-line leading-relaxed">
                         {{ task.description }}
                     </p>
-                    <p v-else class="text-sm text-neutral-400 italic">No description provided.</p>
+                    <p v-else class="text-sm text-neutral-500 italic">No description provided.</p>
                 </div>
 
                 <!-- Comments -->
@@ -136,7 +136,7 @@ function deleteComment(commentId: number) {
                     <h3 class="text-sm font-semibold text-neutral-900 mb-4 flex items-center gap-2">
                         <MessageSquare class="w-4 h-4 text-neutral-400" />
                         Comments
-                        <span class="ml-auto text-xs text-neutral-400 font-normal">
+                        <span class="ml-auto text-xs text-neutral-500 font-normal">
                             {{ (task.comments ?? []).length }} comment{{ (task.comments ?? []).length !== 1 ? 's' : '' }}
                         </span>
                     </h3>
@@ -155,7 +155,7 @@ function deleteComment(commentId: number) {
                             <div class="flex-1 min-w-0">
                                 <div class="flex items-baseline gap-2">
                                     <span class="text-xs font-medium text-neutral-900">{{ comment.author?.name ?? 'Unknown' }}</span>
-                                    <span class="text-xs text-neutral-400">{{ timeAgo(comment.created_at) }}</span>
+                                    <span class="text-xs text-neutral-500">{{ timeAgo(comment.created_at) }}</span>
                                     <button
                                         type="button"
                                         class="ml-auto text-xs text-rose-400 hover:text-rose-600 opacity-0 group-hover:opacity-100 transition-opacity"
@@ -168,7 +168,7 @@ function deleteComment(commentId: number) {
                             </div>
                         </div>
                     </div>
-                    <p v-else class="text-sm text-neutral-400 italic mb-6">No comments yet. Be the first to comment.</p>
+                    <p v-else class="text-sm text-neutral-500 italic mb-6">No comments yet. Be the first to comment.</p>
 
                     <!-- Add comment -->
                     <form v-if="canComment" @submit.prevent="submitComment" class="flex gap-2">
@@ -200,7 +200,7 @@ function deleteComment(commentId: number) {
 
                 <!-- Status card -->
                 <div class="bg-white border border-neutral-100 rounded-xl p-5">
-                    <h3 class="text-xs font-semibold text-neutral-400 uppercase tracking-wide mb-3">Status</h3>
+                    <h3 class="text-xs font-semibold text-neutral-500 uppercase tracking-wide mb-3">Status</h3>
                     <div class="flex items-center justify-between">
                         <TaskStatusBadge :status="task.status" />
 
@@ -234,13 +234,13 @@ function deleteComment(commentId: number) {
 
                 <!-- Details card -->
                 <div class="bg-white border border-neutral-100 rounded-xl p-5 space-y-4">
-                    <h3 class="text-xs font-semibold text-neutral-400 uppercase tracking-wide">Details</h3>
+                    <h3 class="text-xs font-semibold text-neutral-500 uppercase tracking-wide">Details</h3>
 
                     <dl class="space-y-3 text-sm">
                         <div class="flex items-start gap-2.5">
                             <Flag class="w-4 h-4 text-neutral-400 mt-0.5 shrink-0" />
                             <div>
-                                <dt class="text-xs text-neutral-400">Priority</dt>
+                                <dt class="text-xs text-neutral-500">Priority</dt>
                                 <dd class="mt-0.5">
                                     <TaskStatusBadge :priority="task.priority" />
                                 </dd>
@@ -250,7 +250,7 @@ function deleteComment(commentId: number) {
                         <div v-if="task.due_at" class="flex items-start gap-2.5">
                             <Calendar class="w-4 h-4 text-neutral-400 mt-0.5 shrink-0" />
                             <div>
-                                <dt class="text-xs text-neutral-400">Due date</dt>
+                                <dt class="text-xs text-neutral-500">Due date</dt>
                                 <dd class="mt-0.5 text-neutral-800 font-medium">{{ task.due_at_formatted ?? '—' }}</dd>
                             </div>
                         </div>
@@ -258,7 +258,7 @@ function deleteComment(commentId: number) {
                         <div v-if="task.completed_at" class="flex items-start gap-2.5">
                             <CheckCircle2 class="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
                             <div>
-                                <dt class="text-xs text-neutral-400">Completed</dt>
+                                <dt class="text-xs text-neutral-500">Completed</dt>
                                 <dd class="mt-0.5 text-neutral-800">{{ task.completed_at_formatted ?? '—' }}</dd>
                             </div>
                         </div>
@@ -266,7 +266,7 @@ function deleteComment(commentId: number) {
                         <div v-if="task.assignee" class="flex items-start gap-2.5">
                             <User class="w-4 h-4 text-neutral-400 mt-0.5 shrink-0" />
                             <div>
-                                <dt class="text-xs text-neutral-400">Assigned to</dt>
+                                <dt class="text-xs text-neutral-500">Assigned to</dt>
                                 <dd class="mt-0.5 text-neutral-800 font-medium">{{ task.assignee.name }}</dd>
                             </div>
                         </div>
@@ -274,7 +274,7 @@ function deleteComment(commentId: number) {
                         <div v-if="task.assigner" class="flex items-start gap-2.5">
                             <User class="w-4 h-4 text-neutral-400 mt-0.5 shrink-0" />
                             <div>
-                                <dt class="text-xs text-neutral-400">Assigned by</dt>
+                                <dt class="text-xs text-neutral-500">Assigned by</dt>
                                 <dd class="mt-0.5 text-neutral-800">{{ task.assigner.name }}</dd>
                             </div>
                         </div>
@@ -282,7 +282,7 @@ function deleteComment(commentId: number) {
                         <div v-if="task.department" class="flex items-start gap-2.5">
                             <Building2 class="w-4 h-4 text-neutral-400 mt-0.5 shrink-0" />
                             <div>
-                                <dt class="text-xs text-neutral-400">Department</dt>
+                                <dt class="text-xs text-neutral-500">Department</dt>
                                 <dd class="mt-0.5 text-neutral-800">{{ task.department.name }}</dd>
                             </div>
                         </div>
@@ -290,7 +290,7 @@ function deleteComment(commentId: number) {
                         <div v-if="task.created_at" class="flex items-start gap-2.5">
                             <Clock class="w-4 h-4 text-neutral-400 mt-0.5 shrink-0" />
                             <div>
-                                <dt class="text-xs text-neutral-400">Created</dt>
+                                <dt class="text-xs text-neutral-500">Created</dt>
                                 <dd class="mt-0.5 text-neutral-800">{{ task.created_at_formatted ?? '—' }}</dd>
                             </div>
                         </div>

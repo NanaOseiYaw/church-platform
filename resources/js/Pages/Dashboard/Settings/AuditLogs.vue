@@ -66,7 +66,7 @@ function actionColor(action: string): string {
                 v-model="search"
                 type="search"
                 placeholder="Filter by action or actor…"
-                class="h-8 px-3 text-xs bg-white border border-neutral-200 rounded-lg placeholder:text-neutral-400 focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/10 w-56"
+                class="h-8 px-3 text-xs bg-white border border-neutral-200 rounded-lg placeholder:text-neutral-500 focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/10 w-56"
             />
         </div>
 
@@ -76,7 +76,7 @@ function actionColor(action: string): string {
             <div v-if="!logs.length" class="bg-white border border-neutral-100 rounded-xl p-12 flex flex-col items-center text-center">
                 <ScrollText class="w-8 h-8 text-neutral-200 mb-3" />
                 <p class="text-sm font-medium text-neutral-600">No activity logged yet</p>
-                <p class="text-xs text-neutral-400 mt-1">
+                <p class="text-xs text-neutral-500 mt-1">
                     Admin actions on settings, roles, and members will appear here automatically.
                 </p>
             </div>
@@ -84,7 +84,7 @@ function actionColor(action: string): string {
             <!-- Log table -->
             <div v-else class="bg-white border border-neutral-100 rounded-xl overflow-hidden">
                 <div v-if="!filtered.length" class="px-5 py-8 text-center">
-                    <p class="text-sm text-neutral-400">No results for "{{ search }}"</p>
+                    <p class="text-sm text-neutral-500">No results for "{{ search }}"</p>
                 </div>
                 <div v-else class="divide-y divide-neutral-50">
                     <div
@@ -94,20 +94,20 @@ function actionColor(action: string): string {
                     >
                         <!-- Action badge -->
                         <div class="shrink-0 pt-0.5">
-                            <span :class="['inline-flex px-2 py-0.5 rounded-md border text-[10px] font-medium', actionColor(entry.action)]">
+                            <span :class="['inline-flex px-2 py-0.5 rounded-md border text-xs font-medium', actionColor(entry.action)]">
                                 {{ entry.action.split('.').pop() }}
                             </span>
                         </div>
                         <!-- Details -->
                         <div class="flex-1 min-w-0">
                             <p class="text-xs font-medium text-neutral-800 capitalize">{{ formatAction(entry.action) }}</p>
-                            <p class="text-[11px] text-neutral-400 mt-0.5">
+                            <p class="text-xs text-neutral-500 mt-0.5">
                                 by {{ entry.actor?.name ?? 'System' }}
-                                <span v-if="entry.ip_address" class="text-neutral-300">· {{ entry.ip_address }}</span>
+                                <span v-if="entry.ip_address" class="text-neutral-500">· {{ entry.ip_address }}</span>
                             </p>
                         </div>
                         <!-- Timestamp -->
-                        <p class="text-[11px] text-neutral-400 shrink-0 pt-0.5 whitespace-nowrap">
+                        <p class="text-xs text-neutral-500 shrink-0 pt-0.5 whitespace-nowrap">
                             {{ formatDate(entry.created_at) }}
                         </p>
                     </div>
@@ -115,7 +115,7 @@ function actionColor(action: string): string {
             </div>
 
             <!-- Note about future logging -->
-            <div v-if="logs.length" class="mt-3 text-xs text-neutral-400 text-center">
+            <div v-if="logs.length" class="mt-3 text-xs text-neutral-500 text-center">
                 Showing the most recent {{ logs.length }} entries.
             </div>
         </div>

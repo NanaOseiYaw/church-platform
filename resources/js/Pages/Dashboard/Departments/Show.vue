@@ -193,9 +193,9 @@ function taskPriorityClass(p: string): string {
         urgent: 'text-rose-500',
         high:   'text-amber-500',
         medium: 'text-blue-500',
-        low:    'text-neutral-400',
+        low:    'text-neutral-500',
     }
-    return map[p] ?? 'text-neutral-400'
+    return map[p] ?? 'text-neutral-500'
 }
 
 const color = computed(() => deptColor(props.department.color))
@@ -229,7 +229,7 @@ const color = computed(() => deptColor(props.department.color))
                             <span :class="['inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium', visibilityBadgeClass(department.visibility)]">
                                 {{ visibilityIcon(department.visibility) }} {{ visibilityLabel(department.visibility) }}
                             </span>
-                            <span :class="['inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium', department.is_active ? 'bg-emerald-50 text-emerald-700' : 'bg-neutral-100 text-neutral-400']">
+                            <span :class="['inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium', department.is_active ? 'bg-emerald-50 text-emerald-700' : 'bg-neutral-100 text-neutral-500']">
                                 {{ department.is_active ? 'Active' : 'Inactive' }}
                             </span>
                         </div>
@@ -297,7 +297,7 @@ const color = computed(() => deptColor(props.department.color))
                 <span
                     v-if="tab.count !== undefined && tab.count > 0"
                     :class="[
-                        'text-[10px] font-semibold px-1.5 py-0.5 rounded-full',
+                        'text-xs font-semibold px-1.5 py-0.5 rounded-full',
                         activeTab === tab.id ? 'bg-brand-100 text-brand-700' : 'bg-neutral-100 text-neutral-500',
                     ]"
                 >
@@ -320,12 +320,12 @@ const color = computed(() => deptColor(props.department.color))
                     </button>
                 </div>
                 <div v-if="recentAnnouncements.length === 0" class="px-5 py-8 text-center">
-                    <p class="text-sm text-neutral-400">No announcements yet.</p>
+                    <p class="text-sm text-neutral-500">No announcements yet.</p>
                 </div>
                 <ul v-else class="divide-y divide-neutral-50">
                     <li v-for="a in recentAnnouncements" :key="a.id" class="px-5 py-3">
                         <p class="text-sm text-neutral-800 font-medium truncate">{{ a.title }}</p>
-                        <p class="text-[11px] text-neutral-400 flex items-center gap-1 mt-0.5">
+                        <p class="text-xs text-neutral-500 flex items-center gap-1 mt-0.5">
                             <Clock class="w-3 h-3" /> {{ a.published_at_formatted }}
                         </p>
                     </li>
@@ -343,14 +343,14 @@ const color = computed(() => deptColor(props.department.color))
                     </button>
                 </div>
                 <div v-if="upcomingEvents.length === 0" class="px-5 py-8 text-center">
-                    <p class="text-sm text-neutral-400">No upcoming events.</p>
+                    <p class="text-sm text-neutral-500">No upcoming events.</p>
                 </div>
                 <ul v-else class="divide-y divide-neutral-50">
                     <li v-for="e in upcomingEvents" :key="e.id" class="px-5 py-3">
                         <p class="text-sm text-neutral-800 font-medium truncate">{{ e.title }}</p>
-                        <p class="text-[11px] text-neutral-400 flex items-center gap-1 mt-0.5">
+                        <p class="text-xs text-neutral-500 flex items-center gap-1 mt-0.5">
                             <Clock class="w-3 h-3" /> {{ e.start_at_formatted }}
-                            <span v-if="e.location" class="text-neutral-300">·</span>
+                            <span v-if="e.location" class="text-neutral-500">·</span>
                             <span v-if="e.location">{{ e.location }}</span>
                         </p>
                     </li>
@@ -368,7 +368,7 @@ const color = computed(() => deptColor(props.department.color))
                     </button>
                 </div>
                 <div v-if="recentTasks.length === 0" class="px-5 py-8 text-center">
-                    <p class="text-sm text-neutral-400">No active tasks.</p>
+                    <p class="text-sm text-neutral-500">No active tasks.</p>
                 </div>
                 <ul v-else class="divide-y divide-neutral-50">
                     <li
@@ -378,10 +378,10 @@ const color = computed(() => deptColor(props.department.color))
                     >
                         <AlertCircle :class="['w-3.5 h-3.5 shrink-0', taskPriorityClass(t.priority)]" />
                         <p class="text-sm text-neutral-800 font-medium flex-1 truncate">{{ t.title }}</p>
-                        <span :class="['text-[10px] font-medium px-2 py-0.5 rounded-full', taskStatusClass(t.status)]">
+                        <span :class="['text-xs font-medium px-2 py-0.5 rounded-full', taskStatusClass(t.status)]">
                             {{ t.status.replace('_', ' ') }}
                         </span>
-                        <span v-if="t.due_at_formatted" class="text-[11px] text-neutral-400 flex items-center gap-0.5 shrink-0">
+                        <span v-if="t.due_at_formatted" class="text-xs text-neutral-500 flex items-center gap-0.5 shrink-0">
                             <Clock class="w-3 h-3" /> {{ t.due_at_formatted }}
                         </span>
                     </li>
@@ -394,7 +394,7 @@ const color = computed(() => deptColor(props.department.color))
             <div class="bg-white border border-neutral-100 rounded-xl overflow-hidden">
                 <div class="flex items-center justify-between px-5 py-4 border-b border-neutral-50">
                     <h3 class="text-sm font-semibold text-neutral-900">
-                        Members <span class="text-neutral-400 font-normal">({{ members.length }})</span>
+                        Members <span class="text-neutral-500 font-normal">({{ members.length }})</span>
                     </h3>
                     <AppButton
                         v-if="canManageMembers && availableMembers.length > 0"
@@ -473,7 +473,7 @@ const color = computed(() => deptColor(props.department.color))
                         <AppAvatar :name="member.name" :src="member.avatar" size="sm" />
                         <div class="flex-1 min-w-0">
                             <p class="text-sm font-medium text-neutral-900 truncate">{{ member.name }}</p>
-                            <p class="text-xs text-neutral-400 truncate">{{ member.email }}</p>
+                            <p class="text-xs text-neutral-500 truncate">{{ member.email }}</p>
                         </div>
 
                         <!-- Role badge / selector
@@ -489,7 +489,7 @@ const color = computed(() => deptColor(props.department.color))
                                 v-if="canEdit"
                                 :value="member.pivot.role"
                                 @change="updateRole(member, ($event.target as HTMLSelectElement).value)"
-                                :class="['text-[11px] font-medium px-2 py-1 rounded-full border-0 cursor-pointer focus:ring-2 focus:ring-brand-500/20 outline-none', roleBadgeClass(member.pivot.role)]"
+                                :class="['text-xs font-medium px-2 py-1 rounded-full border-0 cursor-pointer focus:ring-2 focus:ring-brand-500/20 outline-none', roleBadgeClass(member.pivot.role)]"
                             >
                                 <option v-for="r in roleOptions" :key="r.value" :value="r.value">{{ r.label }}</option>
                             </select>
@@ -499,7 +499,7 @@ const color = computed(() => deptColor(props.department.color))
                                 <!-- Own row or another coordinator → badge only (no self/peer edit) -->
                                 <span
                                     v-if="member.id === currentUserId || member.pivot.role === 'coordinator'"
-                                    :class="['text-[11px] font-medium px-2 py-0.5 rounded-full', roleBadgeClass(member.pivot.role)]"
+                                    :class="['text-xs font-medium px-2 py-0.5 rounded-full', roleBadgeClass(member.pivot.role)]"
                                 >
                                     {{ roleLabel(member.pivot.role) }}
                                 </span>
@@ -508,7 +508,7 @@ const color = computed(() => deptColor(props.department.color))
                                     v-else
                                     :value="member.pivot.role"
                                     @change="updateRole(member, ($event.target as HTMLSelectElement).value)"
-                                    :class="['text-[11px] font-medium px-2 py-1 rounded-full border-0 cursor-pointer focus:ring-2 focus:ring-brand-500/20 outline-none', roleBadgeClass(member.pivot.role)]"
+                                    :class="['text-xs font-medium px-2 py-1 rounded-full border-0 cursor-pointer focus:ring-2 focus:ring-brand-500/20 outline-none', roleBadgeClass(member.pivot.role)]"
                                 >
                                     <option
                                         v-for="r in roleOptions.filter(r => r.value !== 'coordinator')"
@@ -522,19 +522,19 @@ const color = computed(() => deptColor(props.department.color))
                         <!-- Path 3: No role-update authority → read-only badge -->
                         <span
                             v-else
-                            :class="['text-[11px] font-medium px-2 py-0.5 rounded-full', roleBadgeClass(member.pivot.role)]"
+                            :class="['text-xs font-medium px-2 py-0.5 rounded-full', roleBadgeClass(member.pivot.role)]"
                         >
                             {{ roleLabel(member.pivot.role) }}
                         </span>
 
-                        <span class="text-[11px] text-neutral-400 shrink-0">
+                        <span class="text-xs text-neutral-500 shrink-0">
                             Since {{ member.pivot.joined_at_formatted ?? '—' }}
                         </span>
 
                         <!-- Remove button: hidden for self, hidden per hierarchy rules -->
                         <button
                             v-if="canManageMembers && canRemoveMember(member)"
-                            class="p-1.5 rounded-lg hover:bg-rose-50 text-neutral-300 hover:text-rose-500 transition-colors shrink-0"
+                            class="p-1.5 rounded-lg hover:bg-rose-50 text-neutral-500 hover:text-rose-500 transition-colors shrink-0"
                             title="Remove member"
                             @click="removeMember(member)"
                         >
@@ -558,7 +558,7 @@ const color = computed(() => deptColor(props.department.color))
                 <ul v-else class="divide-y divide-neutral-50">
                     <li v-for="a in recentAnnouncements" :key="a.id" class="px-5 py-4">
                         <p class="text-sm font-medium text-neutral-900">{{ a.title }}</p>
-                        <p class="text-xs text-neutral-400 flex items-center gap-1 mt-1">
+                        <p class="text-xs text-neutral-500 flex items-center gap-1 mt-1">
                             <Clock class="w-3 h-3" /> {{ a.published_at_formatted }}
                         </p>
                     </li>
@@ -579,7 +579,7 @@ const color = computed(() => deptColor(props.department.color))
                 <ul v-else class="divide-y divide-neutral-50">
                     <li v-for="e in upcomingEvents" :key="e.id" class="px-5 py-4">
                         <p class="text-sm font-medium text-neutral-900">{{ e.title }}</p>
-                        <div class="flex items-center gap-3 mt-1 text-xs text-neutral-400">
+                        <div class="flex items-center gap-3 mt-1 text-xs text-neutral-500">
                             <span class="flex items-center gap-1"><Clock class="w-3 h-3" /> {{ e.start_at_formatted }}</span>
                             <span v-if="e.location">{{ e.location }}</span>
                         </div>
@@ -606,10 +606,10 @@ const color = computed(() => deptColor(props.department.color))
                     >
                         <AlertCircle :class="['w-4 h-4 shrink-0', taskPriorityClass(t.priority)]" />
                         <p class="text-sm font-medium text-neutral-900 flex-1 truncate">{{ t.title }}</p>
-                        <span :class="['text-[10px] font-medium px-2 py-0.5 rounded-full capitalize whitespace-nowrap', taskStatusClass(t.status)]">
+                        <span :class="['text-xs font-medium px-2 py-0.5 rounded-full capitalize whitespace-nowrap', taskStatusClass(t.status)]">
                             {{ t.status.replace('_', ' ') }}
                         </span>
-                        <span v-if="t.due_at_formatted" class="text-xs text-neutral-400 flex items-center gap-1 shrink-0">
+                        <span v-if="t.due_at_formatted" class="text-xs text-neutral-500 flex items-center gap-1 shrink-0">
                             <Clock class="w-3 h-3" /> {{ t.due_at_formatted }}
                         </span>
                     </li>

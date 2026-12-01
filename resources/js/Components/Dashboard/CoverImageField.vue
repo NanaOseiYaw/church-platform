@@ -77,7 +77,7 @@ onBeforeUnmount(() => {
 <template>
     <div>
         <label class="block text-sm font-medium text-neutral-700 mb-1.5">
-            {{ label }} <span class="font-normal text-neutral-400">(optional)</span>
+            {{ label }} <span class="font-normal text-neutral-500">(optional)</span>
         </label>
 
         <div
@@ -89,7 +89,7 @@ onBeforeUnmount(() => {
             <button
                 v-else
                 type="button"
-                class="w-full h-full flex flex-col items-center justify-center gap-2 text-neutral-400 hover:text-neutral-600 hover:bg-neutral-100 transition-colors"
+                class="w-full h-full flex flex-col items-center justify-center gap-2 text-neutral-500 hover:text-neutral-600 hover:bg-neutral-100 transition-colors"
                 @click="pick"
             >
                 <ImagePlus class="w-6 h-6" />
@@ -122,7 +122,7 @@ onBeforeUnmount(() => {
             </template>
         </div>
 
-        <p class="mt-1.5 text-xs text-neutral-400">{{ hint }}</p>
+        <p class="mt-1.5 text-xs text-neutral-500">{{ hint }}</p>
         <p v-if="localError || error" class="mt-1 text-xs text-rose-500">{{ localError ?? error }}</p>
     </div>
 </template>

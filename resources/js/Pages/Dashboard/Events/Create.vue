@@ -138,7 +138,7 @@ function submit() {
 
                     <div>
                         <label class="block text-sm font-medium text-neutral-700 mb-1.5">
-                            Description <span class="font-normal text-neutral-400">(optional)</span>
+                            Description <span class="font-normal text-neutral-500">(optional)</span>
                         </label>
                         <AppTextarea
                             v-model="form.description"
@@ -191,7 +191,7 @@ function submit() {
                     <!-- End -->
                     <div>
                         <label class="block text-sm font-medium text-neutral-700 mb-1.5">
-                            End <span class="font-normal text-neutral-400">(optional)</span>
+                            End <span class="font-normal text-neutral-500">(optional)</span>
                         </label>
                         <input
                             :type="form.all_day ? 'date' : 'datetime-local'"
@@ -298,11 +298,11 @@ function submit() {
                             class="w-4 h-4 rounded border-neutral-300 text-brand-600 focus:ring-brand-500 disabled:opacity-40"
                         />
                         <span class="flex items-center gap-1.5 text-sm"
-                            :class="form.visibility !== 'public' ? 'text-neutral-400' : 'text-neutral-700'"
+                            :class="form.visibility !== 'public' ? 'text-neutral-500' : 'text-neutral-700'"
                         >
                             <Star class="w-3.5 h-3.5 text-amber-400" />
                             Feature on public homepage
-                            <span v-if="form.visibility !== 'public'" class="text-xs text-neutral-400">(requires Public visibility)</span>
+                            <span v-if="form.visibility !== 'public'" class="text-xs text-neutral-500">(requires Public visibility)</span>
                         </span>
                     </label>
                 </div>

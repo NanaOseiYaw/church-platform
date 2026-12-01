@@ -63,7 +63,7 @@ const statusConfig: Record<string, { icon: any; label: string; badge: string }> 
 }
 
 function rateColor(rate: number | null | undefined) {
-    if (rate == null) return 'text-neutral-300'
+    if (rate == null) return 'text-neutral-500'
     if (rate >= 80) return 'text-emerald-600'
     if (rate >= 60) return 'text-amber-600'
     return 'text-rose-600'
@@ -119,7 +119,7 @@ function rateColor(rate: number | null | undefined) {
                             :style="{ height: `${item.rate}%` }"
                         />
                     </div>
-                    <span class="text-[10px] text-neutral-400 truncate w-full text-center">{{ item.label }}</span>
+                    <span class="text-xs text-neutral-500 truncate w-full text-center">{{ item.label }}</span>
                 </div>
             </div>
         </div>
@@ -139,7 +139,7 @@ function rateColor(rate: number | null | undefined) {
             <!-- Empty state -->
             <div
                 v-if="!sessions.data?.length"
-                class="py-16 flex flex-col items-center gap-3 text-neutral-400"
+                class="py-16 flex flex-col items-center gap-3 text-neutral-500"
             >
                 <CalendarCheck2 class="w-10 h-10" />
                 <p class="font-medium text-neutral-600">No sessions found</p>
@@ -187,10 +187,10 @@ function rateColor(rate: number | null | undefined) {
                                         {{ statusConfig[session.status]?.label ?? session.status }}
                                     </span>
                                 </div>
-                                <p v-if="session.department" class="text-xs text-neutral-400 mt-0.5">
+                                <p v-if="session.department" class="text-xs text-neutral-500 mt-0.5">
                                     {{ session.department.name }}
                                 </p>
-                                <p v-else-if="session.event" class="text-xs text-neutral-400 mt-0.5">
+                                <p v-else-if="session.event" class="text-xs text-neutral-500 mt-0.5">
                                     {{ session.event.title }}
                                 </p>
                             </div>
@@ -211,17 +211,17 @@ function rateColor(rate: number | null | undefined) {
                             <!-- Date -->
                             <div class="md:col-span-2 text-sm text-neutral-600">
                                 <p>{{ session.scheduled_date_short }}</p>
-                                <p class="text-xs text-neutral-400">{{ session.scheduled_time }}</p>
+                                <p class="text-xs text-neutral-500">{{ session.scheduled_time }}</p>
                             </div>
 
                             <!-- Attendance numbers -->
                             <div class="md:col-span-2 text-center">
                                 <span v-if="session.attendances_count != null" class="text-sm font-medium text-neutral-700">
                                     {{ session.present_count ?? 0 }}
-                                    <span class="text-neutral-400 font-normal">/</span>
+                                    <span class="text-neutral-500 font-normal">/</span>
                                     {{ session.attendances_count }}
                                 </span>
-                                <span v-else class="text-xs text-neutral-300">—</span>
+                                <span v-else class="text-xs text-neutral-500">—</span>
                             </div>
 
                             <!-- Rate badge -->
@@ -232,7 +232,7 @@ function rateColor(rate: number | null | undefined) {
                                 >
                                     {{ session.attendance_rate }}%
                                 </span>
-                                <span v-else class="text-xs text-neutral-300">—</span>
+                                <span v-else class="text-xs text-neutral-500">—</span>
                             </div>
 
                             <!-- Chevron -->

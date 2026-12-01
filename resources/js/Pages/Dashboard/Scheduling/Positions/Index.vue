@@ -84,7 +84,7 @@ function deletePosition(pos: ServingPosition) {
         <div class="space-y-6">
             <div v-for="dept in departments" :key="dept.id" class="rounded-xl border border-neutral-100 bg-white shadow-sm">
                 <!-- Dept header -->
-                <div class="flex items-center justify-between border-b border-gray-100 px-5 py-3">
+                <div class="flex items-center justify-between border-b border-neutral-100 px-5 py-3">
                     <p class="font-medium text-neutral-900">{{ dept.name }}</p>
                     <button
                         type="button"
@@ -101,30 +101,30 @@ function deletePosition(pos: ServingPosition) {
                     <li
                         v-for="pos in positionsFor(dept.id)"
                         :key="pos.id"
-                        class="flex items-center gap-3 border-b border-gray-50 px-5 py-3 last:border-0"
+                        class="flex items-center gap-3 border-b border-neutral-50 px-5 py-3 last:border-0"
                         :class="{ 'opacity-50': !pos.is_active }"
                     >
                         <div class="flex-1">
                             <p class="text-sm font-medium text-neutral-800">
                                 {{ pos.name }}
-                                <span v-if="!pos.is_active" class="ml-1 text-xs text-neutral-400">(inactive)</span>
+                                <span v-if="!pos.is_active" class="ml-1 text-xs text-neutral-500">(inactive)</span>
                             </p>
                             <p v-if="pos.description" class="text-xs text-neutral-500">{{ pos.description }}</p>
                         </div>
-                        <button @click="openEdit(pos)" class="rounded p-1 text-neutral-400 hover:text-brand-600">
+                        <button @click="openEdit(pos)" class="rounded p-1 text-neutral-500 hover:text-brand-600">
                             <Pencil class="h-3.5 w-3.5" />
                         </button>
-                        <button @click="deletePosition(pos)" class="rounded p-1 text-neutral-400 hover:text-red-500">
+                        <button @click="deletePosition(pos)" class="rounded p-1 text-neutral-500 hover:text-red-500">
                             <Trash2 class="h-3.5 w-3.5" />
                         </button>
                     </li>
-                    <li v-if="positionsFor(dept.id).length === 0" class="px-5 py-4 text-sm text-neutral-400">
+                    <li v-if="positionsFor(dept.id).length === 0" class="px-5 py-4 text-sm text-neutral-500">
                         No positions yet.
                     </li>
                 </ul>
             </div>
 
-            <p v-if="departments.length === 0" class="text-center text-sm text-neutral-400 py-12">
+            <p v-if="departments.length === 0" class="text-center text-sm text-neutral-500 py-12">
                 No departments found. Create a department first.
             </p>
         </div>
@@ -135,7 +135,7 @@ function deletePosition(pos: ServingPosition) {
                 <div class="w-full max-w-md rounded-xl bg-white shadow-2xl">
                     <div class="flex items-center justify-between border-b border-neutral-100 px-5 py-4">
                         <h2 class="font-semibold text-neutral-900">{{ editingId ? 'Edit Position' : 'New Position' }}</h2>
-                        <button @click="showForm = false" class="text-neutral-400 hover:text-neutral-600">
+                        <button @click="showForm = false" class="text-neutral-500 hover:text-neutral-600">
                             <X class="h-5 w-5" />
                         </button>
                     </div>

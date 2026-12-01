@@ -74,7 +74,7 @@ const inputCls = 'w-full px-3.5 py-2.5 text-sm bg-white border border-neutral-20
                     </div>
                     <div class="p-5">
                         <label class="block text-sm font-medium text-neutral-700 mb-1.5">
-                            Max upload size <span class="text-neutral-400 font-normal">(MB)</span>
+                            Max upload size <span class="text-neutral-500 font-normal">(MB)</span>
                         </label>
                         <input
                             v-model.number="form.max_upload_mb"

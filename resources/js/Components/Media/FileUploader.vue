@@ -141,7 +141,7 @@ function removeFromQueue(id: string) {
                         class="text-xs text-rose-500 mt-0.5"
                     >{{ item.errorMessage }}</p>
                     <template v-else>
-                        <p class="text-xs text-neutral-400">{{ humanSize(item.size) }}</p>
+                        <p class="text-xs text-neutral-500">{{ humanSize(item.size) }}</p>
                         <!-- Progress bar -->
                         <div v-if="item.status === 'uploading'" class="mt-1.5 h-1 rounded-full bg-neutral-100 overflow-hidden">
                             <div
@@ -156,7 +156,7 @@ function removeFromQueue(id: string) {
                 <button
                     v-if="item.status === 'done' || item.status === 'error'"
                     type="button"
-                    class="shrink-0 p-1 rounded text-neutral-400 hover:text-neutral-700 hover:bg-neutral-100 transition-colors"
+                    class="shrink-0 p-1 rounded text-neutral-500 hover:text-neutral-700 hover:bg-neutral-100 transition-colors"
                     @click="removeFromQueue(item.id)"
                 >
                     <X class="w-3.5 h-3.5" />

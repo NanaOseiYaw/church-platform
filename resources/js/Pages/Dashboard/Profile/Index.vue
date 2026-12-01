@@ -115,7 +115,7 @@ function formatRole(role: string): string {
                         </div>
                         <div>
                             <p class="text-sm font-medium text-neutral-900">{{ profile.name }}</p>
-                            <p class="text-xs text-neutral-400">{{ profile.email }}</p>
+                            <p class="text-xs text-neutral-500">{{ profile.email }}</p>
                             <button
                                 type="button"
                                 class="text-xs text-brand-600 hover:underline mt-0.5"
@@ -131,7 +131,7 @@ function formatRole(role: string): string {
                                 <span
                                     v-for="role in profile.roles"
                                     :key="role"
-                                    class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium capitalize bg-brand-50 text-brand-700"
+                                    class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium capitalize bg-brand-50 text-brand-700"
                                 >
                                     {{ formatRole(role) }}
                                 </span>

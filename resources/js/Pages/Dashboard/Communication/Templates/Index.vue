@@ -107,7 +107,7 @@ function deleteTemplate(t: BroadcastTemplate) {
                                 square
                                 size="sm"
                                 variant="ghost"
-                                class="!text-neutral-400 hover:!text-rose-600 hover:!bg-rose-50"
+                                class="!text-neutral-500 hover:!text-rose-600 hover:!bg-rose-50"
                                 @click="deleteTemplate(t)"
                             >
                                 <Trash2 class="w-3.5 h-3.5" />
@@ -117,7 +117,7 @@ function deleteTemplate(t: BroadcastTemplate) {
                     <p class="text-xs text-neutral-500 line-clamp-3">{{ t.body }}</p>
                     <div class="flex items-center gap-2 mt-auto pt-1">
                         <AppBadge v-if="t.category" color="neutral" size="sm">{{ t.category }}</AppBadge>
-                        <span class="text-xs text-neutral-400 ml-auto">Used {{ t.usage_count }}×</span>
+                        <span class="text-xs text-neutral-500 ml-auto">Used {{ t.usage_count }}×</span>
                     </div>
                 </div>
             </div>

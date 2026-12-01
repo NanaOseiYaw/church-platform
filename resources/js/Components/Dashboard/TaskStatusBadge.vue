@@ -14,13 +14,13 @@ const statusConfig: Record<TaskStatus, { label: string; classes: string; dot?: s
     in_progress: { label: 'In Progress', classes: 'bg-blue-50 text-blue-700',                         dot: 'bg-blue-500',  pulse: true },
     completed:   { label: 'Completed',   classes: 'bg-emerald-50 text-emerald-700',                   dot: 'bg-emerald-500' },
     overdue:     { label: 'Overdue',     classes: 'bg-rose-50 text-rose-700 ring-1 ring-rose-200',    dot: 'bg-rose-500' },
-    cancelled:   { label: 'Cancelled',   classes: 'bg-neutral-100 text-neutral-400 line-through',     dot: 'bg-neutral-300' },
+    cancelled:   { label: 'Cancelled',   classes: 'bg-neutral-100 text-neutral-500 line-through',     dot: 'bg-neutral-300' },
 }
 
 // ── Priority config ────────────────────────────────────────────────────────────
 
 const priorityConfig: Record<TaskPriority, { label: string; classes: string; icon: unknown }> = {
-    low:    { label: 'Low',    classes: 'text-neutral-400',    icon: ArrowDown },
+    low:    { label: 'Low',    classes: 'text-neutral-500',    icon: ArrowDown },
     medium: { label: 'Medium', classes: 'text-blue-500',       icon: ArrowRight },
     high:   { label: 'High',   classes: 'text-amber-500',      icon: ArrowUp },
     urgent: { label: 'Urgent', classes: 'text-rose-600',       icon: Flame },

@@ -50,7 +50,7 @@ const iconColorMap = {
                         <p class="text-sm font-semibold text-neutral-900">{{ toast.title }}</p>
                         <p v-if="toast.message" class="text-xs text-neutral-500 mt-0.5">{{ toast.message }}</p>
                     </div>
-                    <button class="text-neutral-400 hover:text-neutral-600 transition-colors shrink-0" @click="store.dismiss(toast.id)">
+                    <button class="text-neutral-500 hover:text-neutral-600 transition-colors shrink-0" @click="store.dismiss(toast.id)">
                         <X class="w-3.5 h-3.5" />
                     </button>
                 </div>

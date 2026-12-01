@@ -64,8 +64,8 @@ const auth = useAuthStore()
             </div>
             <div class="rounded-xl border border-neutral-100 bg-white p-4 shadow-sm">
                 <div class="flex items-center gap-3">
-                    <div class="rounded-lg bg-yellow-50 p-2">
-                        <Clock3 class="h-5 w-5 text-yellow-600" />
+                    <div class="rounded-lg bg-amber-50 p-2">
+                        <Clock3 class="h-5 w-5 text-amber-600" />
                     </div>
                     <div>
                         <p class="text-2xl font-bold text-neutral-900">{{ stats.draft }}</p>

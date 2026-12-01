@@ -81,7 +81,7 @@ function openFileDialog() {
             <span class="font-medium text-brand-600">Click to upload</span>
             &nbsp;or drag and drop
         </span>
-        <span class="text-xs text-neutral-400">Max 50 MB per file</span>
+        <span class="text-xs text-neutral-500">Max 50 MB per file</span>
     </button>
 
     <input

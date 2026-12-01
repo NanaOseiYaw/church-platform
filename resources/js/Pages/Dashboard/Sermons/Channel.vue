@@ -115,7 +115,7 @@ function connect() {
                                 <AlertCircle class="w-3 h-3 shrink-0" />
                                 {{ form.errors.channel_input }}
                             </p>
-                            <p class="text-[10px] text-neutral-400 mt-1">
+                            <p class="text-xs text-neutral-500 mt-1">
                                 Accepts: @handle, channel URL, or UC… channel ID
                             </p>
                         </div>
@@ -159,7 +159,7 @@ function connect() {
                             <!-- Custom API key -->
                             <div>
                                 <label class="block text-xs font-semibold text-neutral-600 mb-1.5">
-                                    Custom API key <span class="font-normal text-neutral-400">(optional)</span>
+                                    Custom API key <span class="font-normal text-neutral-500">(optional)</span>
                                 </label>
                                 <input
                                     v-model="form.custom_api_key"
@@ -168,7 +168,7 @@ function connect() {
                                     placeholder="AIza…"
                                     class="w-full h-10 px-3 text-sm border border-neutral-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500"
                                 />
-                                <p class="text-[10px] text-neutral-400 mt-1">
+                                <p class="text-xs text-neutral-500 mt-1">
                                     Use your own Google Cloud API key for higher quota
                                 </p>
                             </div>
@@ -208,7 +208,7 @@ function connect() {
                 >
                     <Youtube class="w-8 h-8 text-neutral-300 mx-auto mb-3" />
                     <p class="text-sm font-medium text-neutral-500">No channels connected yet</p>
-                    <p class="text-xs text-neutral-400 mt-1">
+                    <p class="text-xs text-neutral-500 mt-1">
                         Connect your YouTube channel to start syncing sermons automatically.
                     </p>
                 </div>

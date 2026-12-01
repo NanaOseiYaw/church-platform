@@ -44,7 +44,7 @@ const types = [
     { value: 'other',   label: 'Other' },
 ]
 
-const inputCls = 'w-full px-3 py-2 text-sm bg-white border border-neutral-200 rounded-lg text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/10 transition-colors'
+const inputCls = 'w-full px-3 py-2 text-sm bg-white border border-neutral-200 rounded-lg text-neutral-900 placeholder:text-neutral-500 focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/10 transition-colors'
 const selectCls = 'w-full px-3 py-2 text-sm bg-white border border-neutral-200 rounded-lg text-neutral-900 appearance-none focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/10 transition-colors'
 </script>
 
@@ -67,7 +67,7 @@ const selectCls = 'w-full px-3 py-2 text-sm bg-white border border-neutral-200 r
             >
                 <Clock class="w-8 h-8 text-neutral-200 mb-3" />
                 <p class="text-sm font-medium text-neutral-600">No services added yet</p>
-                <p class="text-xs text-neutral-400 mt-0.5 mb-4">Add your first service time to display it on the website.</p>
+                <p class="text-xs text-neutral-500 mt-0.5 mb-4">Add your first service time to display it on the website.</p>
                 <AppButton type="button" variant="outline" size="sm" @click="addService">
                     <Plus class="w-3.5 h-3.5" /> Add service
                 </AppButton>
@@ -88,7 +88,7 @@ const selectCls = 'w-full px-3 py-2 text-sm bg-white border border-neutral-200 r
                         <button
                             type="button"
                             @click="removeService(index)"
-                            class="p-1 rounded-md hover:bg-rose-50 hover:text-rose-500 text-neutral-400 transition-colors"
+                            class="p-1 rounded-md hover:bg-rose-50 hover:text-rose-500 text-neutral-500 transition-colors"
                         >
                             <Trash2 class="w-3.5 h-3.5" />
                         </button>

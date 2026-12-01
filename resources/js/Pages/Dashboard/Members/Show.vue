@@ -227,7 +227,7 @@ const tabs: { key: 'departments' | 'attendance' | 'tasks' | 'timeline'; label: s
                     <!-- CRM profile fields (read-only) -->
                     <template v-if="member.profile && !editingProfile">
                         <div class="pt-3 border-t border-neutral-50 space-y-2">
-                            <p class="text-[10px] font-semibold uppercase tracking-widest text-neutral-400">Profile</p>
+                            <p class="text-xs font-semibold uppercase tracking-widest text-neutral-500">Profile</p>
 
                             <div v-if="member.profile.date_of_birth" class="flex items-start gap-2 text-sm text-neutral-600">
                                 <User class="w-4 h-4 text-neutral-400 shrink-0 mt-0.5" />
@@ -243,7 +243,7 @@ const tabs: { key: 'departments' | 'attendance' | 'tasks' | 'timeline'; label: s
                             </div>
 
                             <template v-if="member.profile.membership_date || member.profile.baptism_date || member.profile.salvation_date">
-                                <p class="text-[10px] font-semibold uppercase tracking-widest text-neutral-400 pt-2">Church journey</p>
+                                <p class="text-xs font-semibold uppercase tracking-widest text-neutral-500 pt-2">Church journey</p>
                                 <div v-if="member.profile.membership_date" class="text-xs text-neutral-500">
                                     Member since {{ member.profile.membership_date }}
                                 </div>
@@ -256,13 +256,13 @@ const tabs: { key: 'departments' | 'attendance' | 'tasks' | 'timeline'; label: s
                             </template>
 
                             <template v-if="member.profile.emergency_contact_name">
-                                <p class="text-[10px] font-semibold uppercase tracking-widest text-neutral-400 pt-2">Emergency</p>
+                                <p class="text-xs font-semibold uppercase tracking-widest text-neutral-500 pt-2">Emergency</p>
                                 <div class="flex items-start gap-2 text-sm text-neutral-600">
                                     <AlertCircle class="w-4 h-4 text-neutral-400 shrink-0 mt-0.5" />
                                     <div>
                                         <p>{{ member.profile.emergency_contact_name }}</p>
-                                        <p class="text-xs text-neutral-400">{{ member.profile.emergency_contact_relationship }}</p>
-                                        <p class="text-xs text-neutral-400">{{ member.profile.emergency_contact_phone }}</p>
+                                        <p class="text-xs text-neutral-500">{{ member.profile.emergency_contact_relationship }}</p>
+                                        <p class="text-xs text-neutral-500">{{ member.profile.emergency_contact_phone }}</p>
                                     </div>
                                 </div>
                             </template>
@@ -271,7 +271,7 @@ const tabs: { key: 'departments' | 'attendance' | 'tasks' | 'timeline'; label: s
 
                     <!-- Empty profile placeholder -->
                     <div v-else-if="!member.profile && !editingProfile" class="pt-3 border-t border-neutral-50">
-                        <p class="text-xs text-neutral-400 text-center py-2">No profile details yet.</p>
+                        <p class="text-xs text-neutral-500 text-center py-2">No profile details yet.</p>
                     </div>
 
                     <!-- Edit button -->
@@ -298,7 +298,7 @@ const tabs: { key: 'departments' | 'attendance' | 'tasks' | 'timeline'; label: s
 
                 <!-- All roles (when more than one) -->
                 <div v-if="member.roles.length > 1" class="bg-white border border-neutral-100 rounded-xl p-4">
-                    <p class="text-[10px] font-semibold uppercase tracking-widest text-neutral-400 mb-2">All roles</p>
+                    <p class="text-xs font-semibold uppercase tracking-widest text-neutral-500 mb-2">All roles</p>
                     <div class="flex flex-wrap gap-1.5">
                         <span
                             v-for="r in member.roles"
@@ -396,7 +396,7 @@ const tabs: { key: 'departments' | 'attendance' | 'tasks' | 'timeline'; label: s
                             {{ tab.label }}
                             <span
                                 v-if="tab.count !== undefined"
-                                :class="['text-[10px] px-1.5 py-0.5 rounded-full font-medium', activeTab === tab.key ? 'bg-brand-50 text-brand-600' : 'bg-neutral-100 text-neutral-500']"
+                                :class="['text-xs px-1.5 py-0.5 rounded-full font-medium', activeTab === tab.key ? 'bg-brand-50 text-brand-600' : 'bg-neutral-100 text-neutral-500']"
                             >{{ tab.count }}</span>
                         </button>
                     </div>
@@ -421,8 +421,8 @@ const tabs: { key: 'departments' | 'attendance' | 'tasks' | 'timeline'; label: s
                             <div class="flex-1 min-w-0">
                                 <p class="text-sm font-medium text-neutral-900 truncate">{{ dept.name }}</p>
                                 <div class="flex items-center gap-2 mt-0.5">
-                                    <span class="text-xs text-neutral-400 capitalize">{{ dept.pivot?.role ?? 'member' }}</span>
-                                    <span v-if="dept.coordinator?.id === member.id" class="inline-flex items-center gap-0.5 text-[10px] text-amber-600">
+                                    <span class="text-xs text-neutral-500 capitalize">{{ dept.pivot?.role ?? 'member' }}</span>
+                                    <span v-if="dept.coordinator?.id === member.id" class="inline-flex items-center gap-0.5 text-xs text-amber-600">
                                         <Crown class="w-3 h-3" /> Coordinator
                                     </span>
                                 </div>
@@ -450,9 +450,9 @@ const tabs: { key: 'departments' | 'attendance' | 'tasks' | 'timeline'; label: s
                         >
                             <div class="min-w-0">
                                 <p class="text-sm font-medium text-neutral-800 truncate">{{ att.session?.title ?? 'Session' }}</p>
-                                <p class="text-xs text-neutral-400 mt-0.5">{{ att.session?.scheduled_date_short ?? att.created_at_formatted }}</p>
+                                <p class="text-xs text-neutral-500 mt-0.5">{{ att.session?.scheduled_date_short ?? att.created_at_formatted }}</p>
                             </div>
-                            <span :class="['ml-3 shrink-0 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium capitalize', statusColor[att.status] ?? 'bg-neutral-100 text-neutral-500']">
+                            <span :class="['ml-3 shrink-0 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium capitalize', statusColor[att.status] ?? 'bg-neutral-100 text-neutral-500']">
                                 {{ att.status }}
                             </span>
                         </div>
@@ -470,18 +470,18 @@ const tabs: { key: 'departments' | 'attendance' | 'tasks' | 'timeline'; label: s
                             class="flex items-center gap-3 px-5 py-3"
                         >
                             <div class="flex-1 min-w-0">
-                                <p :class="['text-sm font-medium truncate', task.status === 'completed' ? 'line-through text-neutral-400' : 'text-neutral-800']">
+                                <p :class="['text-sm font-medium truncate', task.status === 'completed' ? 'line-through text-neutral-500' : 'text-neutral-800']">
                                     {{ task.title }}
                                 </p>
-                                <p v-if="task.due_at_short" class="text-xs mt-0.5" :class="task.is_overdue ? 'text-rose-500' : 'text-neutral-400'">
+                                <p v-if="task.due_at_short" class="text-xs mt-0.5" :class="task.is_overdue ? 'text-rose-500' : 'text-neutral-500'">
                                     {{ task.is_overdue ? 'Overdue · ' : 'Due ' }}{{ task.due_at_short }}
                                 </p>
                             </div>
                             <div class="shrink-0 flex items-center gap-2">
-                                <span :class="['inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium capitalize', priorityColor[task.priority] ?? 'bg-neutral-100 text-neutral-500']">
+                                <span :class="['inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium capitalize', priorityColor[task.priority] ?? 'bg-neutral-100 text-neutral-500']">
                                     {{ task.priority }}
                                 </span>
-                                <span class="text-xs text-neutral-400 capitalize">{{ task.status.replace(/_/g, ' ') }}</span>
+                                <span class="text-xs text-neutral-500 capitalize">{{ task.status.replace(/_/g, ' ') }}</span>
                             </div>
                         </div>
                     </div>

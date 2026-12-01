@@ -15,7 +15,7 @@ const config: Record<NonNullable<typeof props.status>, { label: string; classes:
     absent:  { label: 'Absent',  classes: 'bg-rose-50   text-rose-700   ring-rose-200',       dot: 'bg-rose-400'   },
 }
 
-const noRecord = { label: 'Unmarked', classes: 'bg-neutral-50 text-neutral-400 ring-neutral-200', dot: 'bg-neutral-300' }
+const noRecord = { label: 'Unmarked', classes: 'bg-neutral-50 text-neutral-500 ring-neutral-200', dot: 'bg-neutral-300' }
 
 const current = props.status ? (config[props.status] ?? noRecord) : noRecord
 </script>

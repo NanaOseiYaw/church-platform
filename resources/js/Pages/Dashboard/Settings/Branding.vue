@@ -172,7 +172,7 @@ const presetColors = [
                                 <Upload class="w-3.5 h-3.5 mr-1.5" />
                                 {{ logoForm.processing ? 'Uploading…' : 'Upload logo' }}
                             </AppButton>
-                            <p class="text-xs text-neutral-400 mt-1.5">PNG, SVG, JPG or WebP · max 2 MB</p>
+                            <p class="text-xs text-neutral-500 mt-1.5">PNG, SVG, JPG or WebP · max 2 MB</p>
                             <p v-if="logoForm.errors.logo" class="text-xs text-rose-500 mt-1">
                                 {{ logoForm.errors.logo }}
                             </p>
@@ -218,7 +218,7 @@ const presetColors = [
                                 <Upload class="w-3.5 h-3.5 mr-1.5" />
                                 {{ faviconForm.processing ? 'Uploading…' : 'Upload favicon' }}
                             </AppButton>
-                            <p class="text-xs text-neutral-400 mt-1.5">PNG or ICO · square · max 512 KB</p>
+                            <p class="text-xs text-neutral-500 mt-1.5">PNG or ICO · square · max 512 KB</p>
                             <p v-if="faviconForm.errors.favicon" class="text-xs text-rose-500 mt-1">
                                 {{ faviconForm.errors.favicon }}
                             </p>
@@ -281,8 +281,8 @@ const presetColors = [
                     <!-- Secondary colour -->
                     <div class="space-y-3 pt-2 border-t border-neutral-100">
                         <div>
-                            <label class="block text-sm font-medium text-neutral-700">Secondary colour <span class="font-normal text-neutral-400">(optional)</span></label>
-                            <p class="text-xs text-neutral-400 mt-0.5">Used for accents and highlights alongside the primary colour.</p>
+                            <label class="block text-sm font-medium text-neutral-700">Secondary colour <span class="font-normal text-neutral-500">(optional)</span></label>
+                            <p class="text-xs text-neutral-500 mt-0.5">Used for accents and highlights alongside the primary colour.</p>
                         </div>
                         <div class="flex items-center gap-3">
                             <input
@@ -301,7 +301,7 @@ const presetColors = [
                             <button
                                 v-if="form.secondary_color"
                                 type="button"
-                                class="text-xs text-neutral-400 hover:text-rose-500 transition-colors ml-1"
+                                class="text-xs text-neutral-500 hover:text-rose-500 transition-colors ml-1"
                                 @click="form.secondary_color = ''"
                             >
                                 Clear

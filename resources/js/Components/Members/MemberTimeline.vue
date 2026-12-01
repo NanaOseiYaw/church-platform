@@ -30,7 +30,7 @@ function dot(type: TimelineType): string {
 <template>
     <div v-if="entries.length === 0" class="py-12 text-center">
         <CheckCircle2 class="w-7 h-7 text-neutral-200 mx-auto mb-2" />
-        <p class="text-sm text-neutral-400">No activity recorded yet.</p>
+        <p class="text-sm text-neutral-500">No activity recorded yet.</p>
     </div>
 
     <ol v-else class="relative pl-5 space-y-0">
@@ -51,8 +51,8 @@ function dot(type: TimelineType): string {
             <!-- Content -->
             <div class="ml-2">
                 <p class="text-sm text-neutral-800 leading-snug">{{ entry.label }}</p>
-                <p v-if="entry.meta" class="text-xs text-neutral-400 mt-0.5">{{ entry.meta }}</p>
-                <p class="text-xs text-neutral-300 mt-0.5">{{ entry.formatted }}</p>
+                <p v-if="entry.meta" class="text-xs text-neutral-500 mt-0.5">{{ entry.meta }}</p>
+                <p class="text-xs text-neutral-500 mt-0.5">{{ entry.formatted }}</p>
             </div>
         </li>
     </ol>

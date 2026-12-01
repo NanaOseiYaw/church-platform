@@ -38,7 +38,7 @@ function getVisibility(v: string) {
     <!-- Status badge -->
     <span
         v-if="status"
-        :class="['inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold', getStatus(status).classes]"
+        :class="['inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold', getStatus(status).classes]"
     >
         <span :class="['w-1.5 h-1.5 rounded-full', getStatus(status).dot]" />
         {{ getStatus(status).label }}
@@ -47,7 +47,7 @@ function getVisibility(v: string) {
     <!-- Visibility badge -->
     <span
         v-else-if="visibility"
-        :class="['inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold', getVisibility(visibility).classes]"
+        :class="['inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold', getVisibility(visibility).classes]"
     >
         <Globe v-if="visibility === 'public'"          class="w-2.5 h-2.5" />
         <Users v-else-if="visibility === 'members_only'" class="w-2.5 h-2.5" />

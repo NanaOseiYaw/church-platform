@@ -86,17 +86,17 @@ const iconClass = (type: string): string => typeColors[type] ?? 'bg-neutral-100 
                 <span class="text-sm font-medium text-neutral-900 truncate">{{ result.title }}</span>
                 <span
                     v-if="result.badge"
-                    :class="['text-[10px] font-semibold px-1.5 py-0.5 rounded-md shrink-0', badgeClass(result.badge_color)]"
+                    :class="['text-xs font-semibold px-1.5 py-0.5 rounded-md shrink-0', badgeClass(result.badge_color)]"
                 >{{ result.badge }}</span>
             </div>
-            <p v-if="result.subtitle" class="text-xs text-neutral-400 truncate mt-0.5">
+            <p v-if="result.subtitle" class="text-xs text-neutral-500 truncate mt-0.5">
                 {{ result.subtitle }}
             </p>
         </div>
 
         <!-- Meta + arrow -->
         <div class="flex items-center gap-2 shrink-0">
-            <span v-if="result.meta" class="text-[11px] text-neutral-400 tabular-nums">
+            <span v-if="result.meta" class="text-xs text-neutral-500 tabular-nums">
                 {{ result.meta }}
             </span>
             <ArrowUpRight

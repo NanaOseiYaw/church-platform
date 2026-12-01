@@ -92,7 +92,7 @@ function submit() {
 
                     <div>
                         <label class="block text-sm font-medium text-neutral-700 mb-1.5">
-                            Description <span class="font-normal text-neutral-400">(optional)</span>
+                            Description <span class="font-normal text-neutral-500">(optional)</span>
                         </label>
                         <AppTextarea
                             v-model="form.description"
@@ -149,7 +149,7 @@ function submit() {
 
                     <div>
                         <label class="block text-sm font-medium text-neutral-700 mb-1.5">
-                            Due date <span class="font-normal text-neutral-400">(optional)</span>
+                            Due date <span class="font-normal text-neutral-500">(optional)</span>
                         </label>
                         <input
                             type="datetime-local"

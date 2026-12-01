@@ -114,7 +114,7 @@ const triggers  = rows.filter(r => r.group === 'Triggers')
                     <div class="flex items-center gap-2.5">
                         <span
                             v-if="row.comingSoon"
-                            class="text-[10px] font-semibold uppercase tracking-wide text-amber-600 bg-amber-50 border border-amber-200 rounded-full px-2 py-0.5"
+                            class="text-xs font-semibold uppercase tracking-wide text-amber-600 bg-amber-50 border border-amber-200 rounded-full px-2 py-0.5"
                         >Soon</span>
                         <button
                             type="button"
@@ -144,7 +144,7 @@ const triggers  = rows.filter(r => r.group === 'Triggers')
                     <div class="flex items-center gap-2.5">
                         <span
                             v-if="row.comingSoon"
-                            class="text-[10px] font-semibold uppercase tracking-wide text-amber-600 bg-amber-50 border border-amber-200 rounded-full px-2 py-0.5"
+                            class="text-xs font-semibold uppercase tracking-wide text-amber-600 bg-amber-50 border border-amber-200 rounded-full px-2 py-0.5"
                         >Soon</span>
                         <button
                             type="button"

@@ -83,7 +83,7 @@ const providers = [
                         <p class="text-sm font-medium text-neutral-900">Auto-live detection</p>
                         <p class="text-xs text-neutral-500 mt-0.5">
                             Automatically show the live stream player when the channel goes live.
-                            <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-amber-50 text-amber-600 text-[10px] font-medium ml-1 border border-amber-200">
+                            <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-amber-50 text-amber-600 text-xs font-medium ml-1 border border-amber-200">
                                 Coming soon
                             </span>
                         </p>

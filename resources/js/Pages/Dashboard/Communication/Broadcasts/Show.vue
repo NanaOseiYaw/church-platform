@@ -57,7 +57,7 @@ function deleteBroadcast() {
 
             <!-- Back + header -->
             <div class="flex items-center gap-4">
-                <Link href="/dashboard/communication/broadcasts" class="p-2 text-neutral-400 hover:text-neutral-700 rounded-lg hover:bg-neutral-100 transition">
+                <Link href="/dashboard/communication/broadcasts" class="p-2 text-neutral-500 hover:text-neutral-700 rounded-lg hover:bg-neutral-100 transition">
                     <ArrowLeft class="w-5 h-5" />
                 </Link>
                 <div class="flex-1">
@@ -78,7 +78,7 @@ function deleteBroadcast() {
                     square
                     size="sm"
                     variant="ghost"
-                    class="!text-neutral-400 hover:!text-rose-600 hover:!bg-rose-50"
+                    class="!text-neutral-500 hover:!text-rose-600 hover:!bg-rose-50"
                     @click="deleteBroadcast"
                 >
                     <Trash2 class="w-5 h-5" />
@@ -141,7 +141,7 @@ function deleteBroadcast() {
                     </thead>
                     <tbody class="divide-y divide-neutral-50">
                         <tr v-if="recipients.data.length === 0">
-                            <td colspan="4" class="text-center text-neutral-400 py-8">No recipients</td>
+                            <td colspan="4" class="text-center text-neutral-500 py-8">No recipients</td>
                         </tr>
                         <tr v-for="r in recipients.data" :key="r.id" class="hover:bg-neutral-50">
                             <td class="px-4 py-3">

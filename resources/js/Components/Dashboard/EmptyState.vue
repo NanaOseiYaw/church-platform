@@ -13,7 +13,7 @@ defineProps<{
             <component :is="icon" class="w-6 h-6 text-neutral-400" />
         </div>
         <p class="text-sm font-semibold text-neutral-700 mb-1">{{ title }}</p>
-        <p v-if="description" class="text-sm text-neutral-400 max-w-xs">{{ description }}</p>
+        <p v-if="description" class="text-sm text-neutral-500 max-w-xs">{{ description }}</p>
         <div v-if="$slots.action" class="mt-5">
             <slot name="action" />
         </div>

@@ -114,13 +114,13 @@ const languages = [
                     <div class="sm:col-span-2">
                         <label class="block text-sm font-medium text-neutral-700 mb-1.5">
                             Description
-                            <span class="text-neutral-400 font-normal ml-1">optional</span>
+                            <span class="text-neutral-500 font-normal ml-1">optional</span>
                         </label>
                         <textarea
                             v-model="form.description"
                             rows="3"
                             placeholder="A brief description of your church for the public website..."
-                            class="w-full px-3.5 py-2.5 text-sm bg-white border border-neutral-200 rounded-lg text-neutral-900 placeholder:text-neutral-400 transition-colors duration-150 focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/10 resize-none"
+                            class="w-full px-3.5 py-2.5 text-sm bg-white border border-neutral-200 rounded-lg text-neutral-900 placeholder:text-neutral-500 transition-colors duration-150 focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/10 resize-none"
                             :class="{ 'border-rose-400': form.errors.description }"
                         />
                         <p v-if="form.errors.description" class="mt-1 text-xs text-rose-500">{{ form.errors.description }}</p>
@@ -141,7 +141,7 @@ const languages = [
                             v-model="form.mission"
                             rows="3"
                             placeholder="What is the mission of your church..."
-                            class="w-full px-3.5 py-2.5 text-sm bg-white border border-neutral-200 rounded-lg text-neutral-900 placeholder:text-neutral-400 transition-colors duration-150 focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/10 resize-none"
+                            class="w-full px-3.5 py-2.5 text-sm bg-white border border-neutral-200 rounded-lg text-neutral-900 placeholder:text-neutral-500 transition-colors duration-150 focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/10 resize-none"
                             :class="{ 'border-rose-400': form.errors.mission }"
                         />
                         <p v-if="form.errors.mission" class="mt-1 text-xs text-rose-500">{{ form.errors.mission }}</p>
@@ -152,7 +152,7 @@ const languages = [
                             v-model="form.vision"
                             rows="3"
                             placeholder="What is the vision your church is working toward..."
-                            class="w-full px-3.5 py-2.5 text-sm bg-white border border-neutral-200 rounded-lg text-neutral-900 placeholder:text-neutral-400 transition-colors duration-150 focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/10 resize-none"
+                            class="w-full px-3.5 py-2.5 text-sm bg-white border border-neutral-200 rounded-lg text-neutral-900 placeholder:text-neutral-500 transition-colors duration-150 focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/10 resize-none"
                             :class="{ 'border-rose-400': form.errors.vision }"
                         />
                         <p v-if="form.errors.vision" class="mt-1 text-xs text-rose-500">{{ form.errors.vision }}</p>

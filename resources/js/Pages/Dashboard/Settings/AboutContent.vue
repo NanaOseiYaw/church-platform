@@ -141,8 +141,8 @@ function submit() {
 
                 <!-- Empty state -->
                 <div v-if="form.team.length === 0" class="px-5 py-8 text-center">
-                    <p class="text-sm text-neutral-400">No team members added yet. Click "Add member" to get started.</p>
-                    <p class="text-xs text-neutral-400 mt-1">The leadership section will be hidden on the public site until at least one member is added.</p>
+                    <p class="text-sm text-neutral-500">No team members added yet. Click "Add member" to get started.</p>
+                    <p class="text-xs text-neutral-500 mt-1">The leadership section will be hidden on the public site until at least one member is added.</p>
                 </div>
 
                 <!-- Member rows -->
@@ -152,14 +152,14 @@ function submit() {
                     class="p-5 space-y-4"
                 >
                     <div class="flex items-center justify-between mb-1">
-                        <div class="flex items-center gap-2 text-neutral-400">
+                        <div class="flex items-center gap-2 text-neutral-500">
                             <GripVertical class="w-4 h-4" />
                             <span class="text-xs font-medium text-neutral-500">Member {{ i + 1 }}</span>
                         </div>
                         <button
                             type="button"
                             @click="removeMember(i)"
-                            class="p-1.5 rounded-lg text-neutral-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                            class="p-1.5 rounded-lg text-neutral-500 hover:text-rose-600 hover:bg-rose-50 transition-colors"
                             :aria-label="`Remove ${member.name || 'member'}`"
                         >
                             <Trash2 class="w-4 h-4" />
@@ -214,7 +214,7 @@ function submit() {
 
                 <!-- Empty state -->
                 <div v-if="form.values.length === 0" class="px-5 py-8 text-center">
-                    <p class="text-sm text-neutral-400">No values added. Default values (Faith, Community, Service, Growth) will be used.</p>
+                    <p class="text-sm text-neutral-500">No values added. Default values (Faith, Community, Service, Growth) will be used.</p>
                 </div>
 
                 <!-- Value rows -->
@@ -224,14 +224,14 @@ function submit() {
                     class="p-5 space-y-3"
                 >
                     <div class="flex items-center justify-between mb-1">
-                        <div class="flex items-center gap-2 text-neutral-400">
+                        <div class="flex items-center gap-2 text-neutral-500">
                             <GripVertical class="w-4 h-4" />
                             <span class="text-xs font-medium text-neutral-500">Value {{ i + 1 }}</span>
                         </div>
                         <button
                             type="button"
                             @click="removeValue(i)"
-                            class="p-1.5 rounded-lg text-neutral-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                            class="p-1.5 rounded-lg text-neutral-500 hover:text-rose-600 hover:bg-rose-50 transition-colors"
                             :aria-label="`Remove ${value.title || 'value'}`"
                         >
                             <Trash2 class="w-4 h-4" />

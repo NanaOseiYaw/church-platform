@@ -41,7 +41,7 @@ defineProps<{
 
                     <!-- Empty -->
                     <tr v-else>
-                        <td colspan="99" class="py-14 text-center text-sm text-neutral-400">
+                        <td colspan="99" class="py-14 text-center text-sm text-neutral-500">
                             <slot name="empty">No records found.</slot>
                         </td>
                     </tr>

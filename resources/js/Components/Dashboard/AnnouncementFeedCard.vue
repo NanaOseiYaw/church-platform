@@ -36,7 +36,7 @@ const statusBadge = computed(() => {
         draft:     { label: 'Draft',     classes: 'bg-neutral-100 text-neutral-500' },
         scheduled: { label: 'Scheduled', classes: 'bg-brand-50 text-brand-600' },
         published: { label: '',          classes: '' },
-        expired:   { label: 'Expired',   classes: 'bg-neutral-100 text-neutral-400' },
+        expired:   { label: 'Expired',   classes: 'bg-neutral-100 text-neutral-500' },
     }
     return map[props.announcement.status] ?? map.draft
 })
@@ -81,7 +81,7 @@ function togglePublish() {
                 <!-- Draft / Scheduled badge -->
                 <span
                     v-if="statusBadge.label"
-                    :class="['inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold', statusBadge.classes]"
+                    :class="['inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold', statusBadge.classes]"
                 >
                     {{ statusBadge.label }}
                 </span>
@@ -89,7 +89,7 @@ function togglePublish() {
                 <!-- Pinned -->
                 <span
                     v-if="announcement.is_pinned"
-                    class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-600"
+                    class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-600"
                 >
                     <Pin class="w-2.5 h-2.5" /> Pinned
                 </span>
@@ -97,7 +97,7 @@ function togglePublish() {
                 <!-- Department badge -->
                 <span
                     v-if="announcement.department"
-                    class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-neutral-100 text-neutral-600"
+                    class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-neutral-100 text-neutral-600"
                     :style="{ background: deptColor(announcement.department.color) + '18', color: deptColor(announcement.department.color) }"
                 >
                     <span>{{ announcement.department.icon ?? '🏛' }}</span>
@@ -107,25 +107,25 @@ function togglePublish() {
                 <!-- Visibility badge (when no department badge shown) -->
                 <span
                     v-else-if="announcement.visibility === 'public' || announcement.is_church_wide"
-                    class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-brand-50 text-brand-600"
+                    class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-brand-50 text-brand-600"
                 >
                     <Globe class="w-2.5 h-2.5" /> Public
                 </span>
                 <span
                     v-else-if="announcement.visibility === 'members_only'"
-                    class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-neutral-100 text-neutral-600"
+                    class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-neutral-100 text-neutral-600"
                 >
                     Members
                 </span>
                 <span
                     v-else-if="announcement.visibility === 'private'"
-                    class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-neutral-100 text-neutral-500"
+                    class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-neutral-100 text-neutral-500"
                 >
                     Private
                 </span>
 
                 <!-- Date -->
-                <span class="ml-auto text-[11px] text-neutral-400 shrink-0">
+                <span class="ml-auto text-xs text-neutral-500 shrink-0">
                     {{ announcement.date_label }}
                 </span>
 
@@ -136,7 +136,7 @@ function togglePublish() {
                     @click.stop
                 >
                     <button
-                        class="p-1 rounded-lg hover:bg-neutral-100 text-neutral-300 group-hover:text-neutral-400 transition-colors"
+                        class="p-1 rounded-lg hover:bg-neutral-100 text-neutral-500 group-hover:text-neutral-400 transition-colors"
                         @click="menuOpen = !menuOpen"
                     >
                         <MoreHorizontal class="w-4 h-4" />
@@ -208,11 +208,11 @@ function togglePublish() {
                 <!-- Author -->
                 <div v-if="announcement.creator" class="flex items-center gap-1.5 min-w-0">
                     <AppAvatar :name="announcement.creator.name" :src="announcement.creator.avatar" size="xs" />
-                    <span class="text-[11px] text-neutral-500 truncate">{{ announcement.creator.name }}</span>
+                    <span class="text-xs text-neutral-500 truncate">{{ announcement.creator.name }}</span>
                 </div>
 
                 <!-- Read count -->
-                <div v-if="(announcement.reads_count ?? 0) > 0" class="flex items-center gap-1 text-[11px] text-neutral-400 ml-auto shrink-0">
+                <div v-if="(announcement.reads_count ?? 0) > 0" class="flex items-center gap-1 text-xs text-neutral-500 ml-auto shrink-0">
                     <Eye class="w-3 h-3" />
                     {{ announcement.reads_count }}
                 </div>
@@ -220,7 +220,7 @@ function togglePublish() {
                 <!-- Read more -->
                 <Link
                     :href="`/dashboard/announcements/${announcement.id}`"
-                    class="text-[11px] font-medium text-brand-600 hover:text-brand-800 transition-colors shrink-0"
+                    class="text-xs font-medium text-brand-600 hover:text-brand-800 transition-colors shrink-0"
                     :class="{ 'ml-auto': !(announcement.reads_count ?? 0) }"
                 >
                     Read more →

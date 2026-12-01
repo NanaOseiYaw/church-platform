@@ -267,7 +267,7 @@ function closeSidebar() { sidebarOpen.value = false }
             <div class="h-14 flex items-center gap-2.5 px-4 border-b border-neutral-100 shrink-0">
                 <Link href="/" class="flex items-center gap-2.5 min-w-0">
                     <div class="w-7 h-7 rounded-lg gradient-brand flex items-center justify-center shrink-0">
-                        <span class="text-white text-[11px] font-bold">{{ tenant.churchInitials }}</span>
+                        <span class="text-white text-xs font-bold">{{ tenant.churchInitials }}</span>
                     </div>
                     <span class="text-sm font-semibold text-neutral-900 truncate">{{ tenant.churchName }}</span>
                 </Link>
@@ -286,7 +286,7 @@ function closeSidebar() { sidebarOpen.value = false }
             <!-- Nav groups -->
             <nav class="flex-1 overflow-y-auto py-3 px-2 space-y-4">
                 <div v-for="group in navGroups" :key="group.label">
-                    <p class="text-[10px] font-semibold uppercase tracking-widest text-neutral-400 px-2.5 mb-1.5">
+                    <p class="text-xs font-semibold uppercase tracking-widest text-neutral-500 px-2.5 mb-1.5">
                         {{ group.label }}
                     </p>
                     <div class="space-y-0.5">
@@ -399,10 +399,10 @@ function closeSidebar() { sidebarOpen.value = false }
                 <div class="flex-1 min-w-0">
                     <nav v-if="breadcrumbs?.length" class="flex items-center gap-1 text-sm">
                         <template v-for="(crumb, i) in breadcrumbs" :key="i">
-                            <Link v-if="crumb.href" :href="crumb.href" class="text-neutral-400 hover:text-neutral-700 transition-colors truncate max-w-[120px]">
+                            <Link v-if="crumb.href" :href="crumb.href" class="text-neutral-500 hover:text-neutral-700 transition-colors truncate max-w-[120px]">
                                 {{ crumb.label }}
                             </Link>
-                            <span v-else :class="['truncate', i === breadcrumbs.length - 1 ? 'text-neutral-700 font-medium' : 'text-neutral-400']">
+                            <span v-else :class="['truncate', i === breadcrumbs.length - 1 ? 'text-neutral-700 font-medium' : 'text-neutral-500']">
                                 {{ crumb.label }}
                             </span>
                             <ChevronRight v-if="i < breadcrumbs.length - 1" class="w-3.5 h-3.5 text-neutral-300 shrink-0" />
@@ -416,13 +416,13 @@ function closeSidebar() { sidebarOpen.value = false }
                     <!-- Global search trigger -->
                     <button
                         type="button"
-                        class="hidden sm:flex items-center gap-2 h-8 pl-3 pr-2 rounded-lg border border-neutral-200 bg-neutral-50 hover:bg-white hover:border-neutral-300 transition-all text-neutral-400 hover:text-neutral-600 text-xs"
+                        class="hidden sm:flex items-center gap-2 h-8 pl-3 pr-2 rounded-lg border border-neutral-200 bg-neutral-50 hover:bg-white hover:border-neutral-300 transition-all text-neutral-500 hover:text-neutral-600 text-xs"
                         @click="search.open()"
                         aria-label="Search (Ctrl+K)"
                     >
                         <Search class="w-3.5 h-3.5 shrink-0" />
                         <span class="hidden md:block">Search…</span>
-                        <kbd class="hidden md:inline-flex items-center gap-0.5 ml-1 px-1.5 py-0.5 bg-white border border-neutral-200 rounded text-[10px] font-medium text-neutral-400">
+                        <kbd class="hidden md:inline-flex items-center gap-0.5 ml-1 px-1.5 py-0.5 bg-white border border-neutral-200 rounded text-xs font-medium text-neutral-500">
                             <Command class="w-2.5 h-2.5" />K
                         </kbd>
                     </button>
@@ -513,10 +513,10 @@ function closeSidebar() { sidebarOpen.value = false }
         <Link
             href="/dashboard"
             class="flex flex-col items-center justify-center gap-0.5 flex-1 py-2 min-w-0"
-            :class="page.url.split('?')[0] === '/dashboard' ? 'text-brand-600' : 'text-neutral-400'"
+            :class="page.url.split('?')[0] === '/dashboard' ? 'text-brand-600' : 'text-neutral-500'"
         >
             <LayoutDashboard class="w-5 h-5 shrink-0" />
-            <span class="text-[11px] font-medium leading-none">Home</span>
+            <span class="text-xs font-medium leading-none">Home</span>
         </Link>
 
         <!-- Events -->
@@ -524,10 +524,10 @@ function closeSidebar() { sidebarOpen.value = false }
             v-if="auth.can('events.view')"
             href="/dashboard/events"
             class="flex flex-col items-center justify-center gap-0.5 flex-1 py-2 min-w-0"
-            :class="page.url.startsWith('/dashboard/events') ? 'text-brand-600' : 'text-neutral-400'"
+            :class="page.url.startsWith('/dashboard/events') ? 'text-brand-600' : 'text-neutral-500'"
         >
             <CalendarDays class="w-5 h-5 shrink-0" />
-            <span class="text-[11px] font-medium leading-none">Events</span>
+            <span class="text-xs font-medium leading-none">Events</span>
         </Link>
 
         <!-- Tasks -->
@@ -535,7 +535,7 @@ function closeSidebar() { sidebarOpen.value = false }
             v-if="auth.can('tasks.view_own')"
             href="/dashboard/tasks"
             class="flex flex-col items-center justify-center gap-0.5 flex-1 py-2 min-w-0"
-            :class="page.url.startsWith('/dashboard/tasks') ? 'text-brand-600' : 'text-neutral-400'"
+            :class="page.url.startsWith('/dashboard/tasks') ? 'text-brand-600' : 'text-neutral-500'"
         >
             <div class="relative">
                 <CheckSquare class="w-5 h-5 shrink-0" />
@@ -546,7 +546,7 @@ function closeSidebar() { sidebarOpen.value = false }
                     {{ auth.overdueTasksCount > 9 ? '9+' : auth.overdueTasksCount }}
                 </span>
             </div>
-            <span class="text-[11px] font-medium leading-none">Tasks</span>
+            <span class="text-xs font-medium leading-none">Tasks</span>
         </Link>
 
         <!-- Members -->
@@ -554,16 +554,16 @@ function closeSidebar() { sidebarOpen.value = false }
             v-if="auth.can('members.view')"
             href="/dashboard/members"
             class="flex flex-col items-center justify-center gap-0.5 flex-1 py-2 min-w-0"
-            :class="page.url.startsWith('/dashboard/members') ? 'text-brand-600' : 'text-neutral-400'"
+            :class="page.url.startsWith('/dashboard/members') ? 'text-brand-600' : 'text-neutral-500'"
         >
             <Users class="w-5 h-5 shrink-0" />
-            <span class="text-[11px] font-medium leading-none">Members</span>
+            <span class="text-xs font-medium leading-none">Members</span>
         </Link>
 
         <!-- More (opens full sidebar) -->
         <button
             type="button"
-            class="flex flex-col items-center justify-center gap-0.5 flex-1 py-2 min-w-0 text-neutral-400"
+            class="flex flex-col items-center justify-center gap-0.5 flex-1 py-2 min-w-0 text-neutral-500"
             @click="sidebarOpen = true"
         >
             <div class="relative">
@@ -577,7 +577,7 @@ function closeSidebar() { sidebarOpen.value = false }
                     {{ auth.unreadAnnouncements > 9 ? '9+' : auth.unreadAnnouncements }}
                 </span>
             </div>
-            <span class="text-[11px] font-medium leading-none">More</span>
+            <span class="text-xs font-medium leading-none">More</span>
         </button>
     </nav>
 
