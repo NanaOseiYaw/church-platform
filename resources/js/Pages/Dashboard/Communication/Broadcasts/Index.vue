@@ -73,7 +73,7 @@ function deleteBroadcast(b: Broadcast) {
             </div>
 
             <!-- Table -->
-            <div class="bg-white border border-neutral-200 rounded-xl overflow-hidden">
+            <div class="bg-white border border-neutral-200 rounded-xl overflow-x-auto">
                 <table v-if="broadcasts.data.length > 0" class="w-full text-sm">
                     <thead class="bg-neutral-50 border-b border-neutral-200">
                         <tr>

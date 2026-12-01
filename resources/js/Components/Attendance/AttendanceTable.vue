@@ -137,7 +137,7 @@ const unmarkedCount = computed(() => props.modelValue.filter(r => r.status === n
         </div>
 
         <!-- Table -->
-        <div class="bg-white border border-neutral-100 rounded-xl overflow-hidden">
+        <div class="bg-white border border-neutral-100 rounded-xl overflow-x-auto">
 
             <!-- Empty search state -->
             <div v-if="filteredRows.length === 0" class="py-12 flex flex-col items-center gap-2 text-neutral-400">

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { Link } from '@inertiajs/vue3'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { Link, router } from '@inertiajs/vue3'
 import DashboardLayout from '@/Layouts/DashboardLayout.vue'
 import {
     Building2, Palette, Share2,
@@ -12,6 +12,45 @@ import {
 
 // Each settings page passes its own key so the sidebar knows which item is active.
 const props = defineProps<{ section: string }>()
+
+// ── Unsaved changes ──────────────────────────────────────────────────────────
+// Any edit inside a settings form marks the page dirty. Leaving it (another
+// page, or closing the tab) then asks first; saving (any non-GET visit that
+// succeeds) clears it. Settings forms are long, so this protects a volunteer
+// who scrolled away from the Save button.
+const dirty = ref(false)
+function markDirty(e: Event) {
+    if ((e.target as HTMLElement | null)?.closest('form')) dirty.value = true
+}
+
+const LEAVE_PROMPT = 'You have unsaved changes on this page. Leave without saving?'
+let stopBefore: (() => void) | null = null
+let stopSuccess: (() => void) | null = null
+
+function onBeforeUnload(e: BeforeUnloadEvent) {
+    if (!dirty.value) return
+    e.preventDefault()
+    e.returnValue = ''
+}
+
+onMounted(() => {
+    stopBefore = router.on('before', (event) => {
+        const visit = event.detail.visit
+        // Saving is a POST/PUT/DELETE; only leaving (a GET) needs the prompt.
+        if (dirty.value && visit.method === 'get' && !window.confirm(LEAVE_PROMPT)) {
+            event.preventDefault()
+        }
+    })
+    stopSuccess = router.on('success', (event) => {
+        if ((event.detail.page as any)?.url) dirty.value = false
+    })
+    window.addEventListener('beforeunload', onBeforeUnload)
+})
+onUnmounted(() => {
+    stopBefore?.()
+    stopSuccess?.()
+    window.removeEventListener('beforeunload', onBeforeUnload)
+})
 
 interface NavItem {
     key: string
@@ -121,8 +160,33 @@ const breadcrumbs = computed(() => [
         </div>
 
         <!-- ── Page content ─────────────────────────────────────────────────────── -->
-        <div>
+        <div class="settings-content" @input="markDirty" @change="markDirty">
             <slot />
         </div>
     </DashboardLayout>
 </template>
+
+<style>
+/*
+ * Every settings page ends its form with a row holding the Save button. Pin
+ * that row to the bottom of the screen while the form scrolls, so Save is
+ * always in reach (the Homepage form is ~2,900px long).
+ */
+.settings-content form > :last-child:has([type="submit"]) {
+    position: sticky;
+    /* The scrolling area already ends above the phone tab bar. */
+    bottom: 0.75rem;
+    z-index: 10;
+    margin-top: 1.5rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-neutral-200);
+    border-radius: 0.75rem;
+    background: rgb(255 255 255 / 0.96);
+    box-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.18);
+}
+@media (min-width: 1024px) {
+    .settings-content form > :last-child:has([type="submit"]) {
+        bottom: 1rem;
+    }
+}
+</style>

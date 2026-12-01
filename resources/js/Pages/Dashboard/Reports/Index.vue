@@ -663,7 +663,7 @@ const typeLabels: Record<string, string> = {
                 <CalendarDays class="w-3.5 h-3.5" /> Event RSVPs
             </h2>
 
-            <div v-if="analytics.events.top_events.length" class="bg-white border border-neutral-100 rounded-xl overflow-hidden">
+            <div v-if="analytics.events.top_events.length" class="bg-white border border-neutral-100 rounded-xl overflow-x-auto">
                 <table class="w-full text-sm">
                     <thead>
                         <tr class="border-b border-neutral-100 text-xs text-neutral-400 uppercase tracking-wider">
@@ -827,7 +827,7 @@ const typeLabels: Record<string, string> = {
             </div>
 
             <!-- Recent broadcasts table -->
-            <div v-if="analytics.communication.recent_broadcasts.length" class="bg-white border border-neutral-100 rounded-xl overflow-hidden">
+            <div v-if="analytics.communication.recent_broadcasts.length" class="bg-white border border-neutral-100 rounded-xl overflow-x-auto">
                 <table class="w-full text-sm">
                     <thead>
                         <tr class="border-b border-neutral-100 text-xs text-neutral-400 uppercase tracking-wider">

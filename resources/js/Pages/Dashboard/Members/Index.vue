@@ -262,7 +262,7 @@ function getRoleColor(member: Member): string {
         />
 
         <!-- Table -->
-        <div v-else class="bg-white border border-neutral-100 rounded-xl overflow-hidden">
+        <div v-else class="bg-white border border-neutral-100 rounded-xl overflow-x-auto">
             <table class="w-full text-sm">
                 <thead>
                     <tr class="border-b border-neutral-50">

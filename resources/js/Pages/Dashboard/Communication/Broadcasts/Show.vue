@@ -129,7 +129,8 @@ function deleteBroadcast() {
                         </AppButton>
                     </div>
                 </div>
-                <table class="w-full text-sm">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
                     <thead class="bg-neutral-50 border-b border-neutral-100">
                         <tr>
                             <th class="text-left px-4 py-2.5 font-medium text-neutral-500">Member</th>
@@ -157,6 +158,7 @@ function deleteBroadcast() {
                         </tr>
                     </tbody>
                 </table>
+                </div>
             </div>
 
             <!-- Pagination -->

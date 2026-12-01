@@ -295,7 +295,7 @@ function closeSidebar() { sidebarOpen.value = false }
                             :key="item.href"
                             :href="item.href"
                             :class="[
-                                'flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-sm font-medium transition-all duration-100 group',
+                                'flex min-h-11 lg:min-h-0 items-center gap-2.5 px-2.5 py-2 rounded-lg text-sm font-medium transition-colors duration-100 group',
                                 isActive(item)
                                     ? 'bg-brand-50 text-brand-700'
                                     : 'text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900',
@@ -516,7 +516,7 @@ function closeSidebar() { sidebarOpen.value = false }
             :class="page.url.split('?')[0] === '/dashboard' ? 'text-brand-600' : 'text-neutral-400'"
         >
             <LayoutDashboard class="w-5 h-5 shrink-0" />
-            <span class="text-[10px] font-medium leading-none">Home</span>
+            <span class="text-[11px] font-medium leading-none">Home</span>
         </Link>
 
         <!-- Events -->
@@ -527,7 +527,7 @@ function closeSidebar() { sidebarOpen.value = false }
             :class="page.url.startsWith('/dashboard/events') ? 'text-brand-600' : 'text-neutral-400'"
         >
             <CalendarDays class="w-5 h-5 shrink-0" />
-            <span class="text-[10px] font-medium leading-none">Events</span>
+            <span class="text-[11px] font-medium leading-none">Events</span>
         </Link>
 
         <!-- Tasks -->
@@ -546,7 +546,7 @@ function closeSidebar() { sidebarOpen.value = false }
                     {{ auth.overdueTasksCount > 9 ? '9+' : auth.overdueTasksCount }}
                 </span>
             </div>
-            <span class="text-[10px] font-medium leading-none">Tasks</span>
+            <span class="text-[11px] font-medium leading-none">Tasks</span>
         </Link>
 
         <!-- Members -->
@@ -557,7 +557,7 @@ function closeSidebar() { sidebarOpen.value = false }
             :class="page.url.startsWith('/dashboard/members') ? 'text-brand-600' : 'text-neutral-400'"
         >
             <Users class="w-5 h-5 shrink-0" />
-            <span class="text-[10px] font-medium leading-none">Members</span>
+            <span class="text-[11px] font-medium leading-none">Members</span>
         </Link>
 
         <!-- More (opens full sidebar) -->
@@ -577,7 +577,7 @@ function closeSidebar() { sidebarOpen.value = false }
                     {{ auth.unreadAnnouncements > 9 ? '9+' : auth.unreadAnnouncements }}
                 </span>
             </div>
-            <span class="text-[10px] font-medium leading-none">More</span>
+            <span class="text-[11px] font-medium leading-none">More</span>
         </button>
     </nav>
 
