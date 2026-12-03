@@ -71,21 +71,21 @@ const inputCls = 'w-full px-3 py-2 text-sm bg-white border border-neutral-200 ro
             <p class="text-xs font-semibold uppercase tracking-widest text-neutral-500 mb-3">Personal</p>
             <div class="space-y-3">
                 <div>
-                    <label class="block text-xs font-medium text-neutral-600 mb-1">Date of birth</label>
-                    <input type="date" v-model="form.date_of_birth" :class="inputCls" />
-                    <p v-if="form.errors.date_of_birth" class="mt-0.5 text-xs text-rose-500">{{ form.errors.date_of_birth }}</p>
+                    <label for="f-date-of-birth" class="block text-xs font-medium text-neutral-600 mb-1">Date of birth</label>
+                    <input id="f-date-of-birth" type="date" v-model="form.date_of_birth" :class="inputCls" />
+                    <p v-if="form.errors.date_of_birth" class="mt-0.5 text-xs text-rose-700">{{ form.errors.date_of_birth }}</p>
                 </div>
                 <AppSelect label="Gender" v-model="form.gender" :options="genderOptions" :error="form.errors.gender" />
                 <AppSelect label="Marital status" v-model="form.marital_status" :options="maritalOptions" :error="form.errors.marital_status" />
                 <div>
-                    <label class="block text-xs font-medium text-neutral-600 mb-1">Address</label>
-                    <textarea
+                    <label for="f-address" class="block text-xs font-medium text-neutral-600 mb-1">Address</label>
+                    <textarea id="f-address"
                         v-model="form.address"
                         rows="2"
                         placeholder="123 Church Street, City…"
                         :class="[inputCls, 'resize-none']"
                     />
-                    <p v-if="form.errors.address" class="mt-0.5 text-xs text-rose-500">{{ form.errors.address }}</p>
+                    <p v-if="form.errors.address" class="mt-0.5 text-xs text-rose-700">{{ form.errors.address }}</p>
                 </div>
             </div>
         </div>
@@ -105,19 +105,19 @@ const inputCls = 'w-full px-3 py-2 text-sm bg-white border border-neutral-200 ro
             <p class="text-xs font-semibold uppercase tracking-widest text-neutral-500 mb-3">Church journey</p>
             <div class="space-y-3">
                 <div>
-                    <label class="block text-xs font-medium text-neutral-600 mb-1">Membership date</label>
-                    <input type="date" v-model="form.membership_date" :class="inputCls" />
-                    <p v-if="form.errors.membership_date" class="mt-0.5 text-xs text-rose-500">{{ form.errors.membership_date }}</p>
+                    <label for="f-membership-date" class="block text-xs font-medium text-neutral-600 mb-1">Membership date</label>
+                    <input id="f-membership-date" type="date" v-model="form.membership_date" :class="inputCls" />
+                    <p v-if="form.errors.membership_date" class="mt-0.5 text-xs text-rose-700">{{ form.errors.membership_date }}</p>
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-neutral-600 mb-1">Baptism date</label>
-                    <input type="date" v-model="form.baptism_date" :class="inputCls" />
-                    <p v-if="form.errors.baptism_date" class="mt-0.5 text-xs text-rose-500">{{ form.errors.baptism_date }}</p>
+                    <label for="f-baptism-date" class="block text-xs font-medium text-neutral-600 mb-1">Baptism date</label>
+                    <input id="f-baptism-date" type="date" v-model="form.baptism_date" :class="inputCls" />
+                    <p v-if="form.errors.baptism_date" class="mt-0.5 text-xs text-rose-700">{{ form.errors.baptism_date }}</p>
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-neutral-600 mb-1">Salvation date</label>
-                    <input type="date" v-model="form.salvation_date" :class="inputCls" />
-                    <p v-if="form.errors.salvation_date" class="mt-0.5 text-xs text-rose-500">{{ form.errors.salvation_date }}</p>
+                    <label for="f-salvation-date" class="block text-xs font-medium text-neutral-600 mb-1">Salvation date</label>
+                    <input id="f-salvation-date" type="date" v-model="form.salvation_date" :class="inputCls" />
+                    <p v-if="form.errors.salvation_date" class="mt-0.5 text-xs text-rose-700">{{ form.errors.salvation_date }}</p>
                 </div>
             </div>
         </div>

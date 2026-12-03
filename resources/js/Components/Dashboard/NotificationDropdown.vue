@@ -217,7 +217,7 @@ onUnmounted(() => window.removeEventListener('realtime:notification', onRealtime
                             <CheckCheck class="w-3.5 h-3.5" />
                             Mark all read
                         </button>
-                        <button
+                        <button aria-label="Close notifications"
                             type="button"
                             class="p-1 text-neutral-500 hover:text-neutral-600 rounded-md hover:bg-neutral-100 transition-colors"
                             @click="open = false"

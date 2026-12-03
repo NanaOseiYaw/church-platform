@@ -85,7 +85,7 @@ const selectCls = 'w-full px-3 py-2 text-sm bg-white border border-neutral-200 r
                         <p class="text-xs font-semibold text-neutral-600 uppercase tracking-wide">
                             Service {{ index + 1 }}
                         </p>
-                        <button
+                        <button :aria-label="`Remove service ${index + 1}`"
                             type="button"
                             @click="removeService(index)"
                             class="p-1 rounded-md hover:bg-rose-50 hover:text-rose-500 text-neutral-500 transition-colors"
@@ -98,34 +98,34 @@ const selectCls = 'w-full px-3 py-2 text-sm bg-white border border-neutral-200 r
                     <div class="p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div class="sm:col-span-2">
                             <label class="block text-xs font-medium text-neutral-600 mb-1">Service name *</label>
-                            <input v-model="service.name" :class="inputCls" placeholder="Sunday Morning Service" required />
-                            <p v-if="(form.errors as any)[`service_times.${index}.name`]" class="mt-0.5 text-xs text-rose-500">
+                            <input aria-label="Service name" v-model="service.name" :class="inputCls" placeholder="Sunday Morning Service" required />
+                            <p v-if="(form.errors as any)[`service_times.${index}.name`]" class="mt-0.5 text-xs text-rose-700">
                                 {{ (form.errors as any)[`service_times.${index}.name`] }}
                             </p>
                         </div>
                         <div>
                             <label class="block text-xs font-medium text-neutral-600 mb-1">Day *</label>
-                            <select v-model="service.day" :class="selectCls">
+                            <select aria-label="Day" v-model="service.day" :class="selectCls">
                                 <option v-for="d in days" :key="d" :value="d">{{ d }}</option>
                             </select>
                         </div>
                         <div>
                             <label class="block text-xs font-medium text-neutral-600 mb-1">Time *</label>
-                            <input v-model="service.time" type="time" :class="inputCls" />
+                            <input aria-label="Time" v-model="service.time" type="time" :class="inputCls" />
                         </div>
                         <div>
                             <label class="block text-xs font-medium text-neutral-600 mb-1">Type</label>
-                            <select v-model="service.type" :class="selectCls">
+                            <select aria-label="Type" v-model="service.type" :class="selectCls">
                                 <option v-for="t in types" :key="t.value" :value="t.value">{{ t.label }}</option>
                             </select>
                         </div>
                         <div>
                             <label class="block text-xs font-medium text-neutral-600 mb-1">Location / Room</label>
-                            <input v-model="service.location" :class="inputCls" placeholder="Main Auditorium" />
+                            <input aria-label="Location / Room" v-model="service.location" :class="inputCls" placeholder="Main Auditorium" />
                         </div>
                         <div class="sm:col-span-2">
                             <label class="block text-xs font-medium text-neutral-600 mb-1">Notes</label>
-                            <input v-model="service.description" :class="inputCls" placeholder="Optional notes shown on the website" />
+                            <input aria-label="Notes" v-model="service.description" :class="inputCls" placeholder="Optional notes shown on the website" />
                         </div>
                     </div>
                 </div>

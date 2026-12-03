@@ -123,6 +123,6 @@ onBeforeUnmount(() => {
         </div>
 
         <p class="mt-1.5 text-xs text-neutral-500">{{ hint }}</p>
-        <p v-if="localError || error" class="mt-1 text-xs text-rose-500">{{ localError ?? error }}</p>
+        <p v-if="localError || error" class="mt-1 text-xs text-rose-700">{{ localError ?? error }}</p>
     </div>
 </template>

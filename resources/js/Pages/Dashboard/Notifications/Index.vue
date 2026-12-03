@@ -155,7 +155,7 @@ function typeLabel(type: string): string {
 
             <!-- ── Tabs ──────────────────────────────────────────────────────── -->
             <div class="flex items-center gap-1 bg-neutral-100 rounded-xl p-1 w-fit">
-                <button
+                <button :aria-pressed="filter === tab.key"
                     v-for="tab in [{ key: 'all', label: 'All' }, { key: 'unread', label: 'Unread' }]"
                     :key="tab.key"
                     type="button"

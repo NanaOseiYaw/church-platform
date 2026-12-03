@@ -162,7 +162,7 @@ const FILTER_TABS = [
                     <!-- Admin notes -->
                     <div>
                         <label class="block text-xs font-semibold text-neutral-500 uppercase tracking-wide mb-1.5">Admin Notes (private)</label>
-                        <textarea
+                        <textarea aria-label="Admin Notes (private)"
                             v-model="notesInput[item.id]"
                             :placeholder="item.admin_notes ?? 'Add notes for your records…'"
                             rows="2"

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, useId } from 'vue'
 
 const props = withDefaults(defineProps<{
     modelValue:   string
@@ -20,13 +20,17 @@ const emit = defineEmits<{ 'update:modelValue': [value: string] }>()
 
 const charCount   = computed(() => props.modelValue?.length ?? 0)
 const isOverLimit = computed(() => props.maxlength !== undefined && charCount.value > props.maxlength)
+
+// Every label needs a field to point at, also when the caller passes no id.
+const autoId  = useId()
+const fieldId = computed(() => props.id ?? autoId)
 </script>
 
 <template>
     <div class="flex flex-col gap-1.5">
         <!-- Label row: label on left, character counter on right -->
         <div class="flex items-center justify-between gap-2">
-            <label v-if="label" :for="id" class="text-sm font-medium text-neutral-700">
+            <label v-if="label" :for="fieldId" class="text-sm font-medium text-neutral-700">
                 {{ label }}<span v-if="required" class="text-rose-500 ml-0.5">*</span>
             </label>
             <span
@@ -41,7 +45,9 @@ const isOverLimit = computed(() => props.maxlength !== undefined && charCount.va
         </div>
 
         <textarea
-            :id="id"
+            :id="fieldId"
+            :aria-invalid="error ? true : undefined"
+            :aria-describedby="error || hint ? `${fieldId}-note` : undefined"
             :value="modelValue"
             :placeholder="placeholder"
             :rows="rows"
@@ -56,7 +62,7 @@ const isOverLimit = computed(() => props.maxlength !== undefined && charCount.va
             @input="emit('update:modelValue', ($event.target as HTMLTextAreaElement).value)"
         />
 
-        <p v-if="error" class="text-xs text-rose-500">{{ error }}</p>
-        <p v-else-if="hint" class="text-xs text-neutral-400">{{ hint }}</p>
+        <p v-if="error" :id="`${fieldId}-note`" class="text-xs text-rose-700">{{ error }}</p>
+        <p v-else-if="hint" :id="`${fieldId}-note`" class="text-xs text-neutral-500">{{ hint }}</p>
     </div>
 </template>

@@ -137,6 +137,7 @@ function onHeroFileChange(e: Event, key: string | null) {
 }
 
 function removeHero(key: string | null) {
+    if (!confirm('Remove this image? It disappears from the website right away.')) return
     router.delete('/dashboard/settings/website/page-hero-image', {
         data: key ? { page: key } : {},
         preserveScroll: true,
@@ -272,7 +273,7 @@ function removeHero(key: string | null) {
                     />
 
                     <div class="flex items-center gap-1.5 shrink-0">
-                        <AppButton
+                        <AppButton :aria-label="`Upload image for ${p.label}`"
                             variant="outline" size="sm" type="button"
                             :loading="uploadingKey === p.key"
                             @click="triggerHeroUpload(p.key)"
@@ -293,7 +294,7 @@ function removeHero(key: string | null) {
 
                 <div class="px-5 py-3">
                     <p class="text-xs text-neutral-500">JPG, PNG or WebP · max 5 MB</p>
-                    <p v-if="(heroForm.errors as any).page_hero_image" class="text-xs text-rose-500 mt-1">
+                    <p v-if="(heroForm.errors as any).page_hero_image" class="text-xs text-rose-700 mt-1">
                         {{ (heroForm.errors as any).page_hero_image }}
                     </p>
                 </div>
@@ -343,7 +344,7 @@ function removeHero(key: string | null) {
                         <p class="text-sm font-medium text-neutral-900">Privacy mode</p>
                         <p class="text-xs text-neutral-500 mt-0.5">Hide the public website from search engines and unauthenticated visitors.</p>
                     </div>
-                    <button
+                    <button aria-label="Privacy mode"
                         type="button"
                         role="switch"
                         :aria-checked="form.privacy_mode"
@@ -394,7 +395,7 @@ function removeHero(key: string | null) {
                             <div class="flex items-center gap-2 text-neutral-500">
                                 <span class="text-xs font-medium text-neutral-500">Link {{ i + 1 }}</span>
                             </div>
-                            <button
+                            <button :aria-label="`Remove Explore link ${i + 1}`"
                                 type="button"
                                 @click="removeLink('explore_links', i)"
                                 class="p-1.5 rounded-lg text-neutral-500 hover:text-rose-600 hover:bg-rose-50 transition-colors"
@@ -448,7 +449,7 @@ function removeHero(key: string | null) {
                             <div class="flex items-center gap-2 text-neutral-500">
                                 <span class="text-xs font-medium text-neutral-500">Link {{ i + 1 }}</span>
                             </div>
-                            <button
+                            <button :aria-label="`Remove Connect link ${i + 1}`"
                                 type="button"
                                 @click="removeLink('connect_links', i)"
                                 class="p-1.5 rounded-lg text-neutral-500 hover:text-rose-600 hover:bg-rose-50 transition-colors"

@@ -219,7 +219,7 @@ function submit() {
                         />
                     </div>
 
-                    <p v-if="form.errors.visibility" class="text-xs text-rose-500">{{ form.errors.visibility }}</p>
+                    <p v-if="form.errors.visibility" class="text-xs text-rose-700">{{ form.errors.visibility }}</p>
                 </div>
 
                 <!-- ── Section 3: Settings ──────────────────────────────────── -->
@@ -246,7 +246,7 @@ function submit() {
                                 {{ p.label }}
                             </button>
                         </div>
-                        <p v-if="form.errors.priority" class="mt-1 text-xs text-rose-500">{{ form.errors.priority }}</p>
+                        <p v-if="form.errors.priority" class="mt-1 text-xs text-rose-700">{{ form.errors.priority }}</p>
                     </div>
 
                     <!-- Category -->
@@ -292,30 +292,30 @@ function submit() {
                         </div>
 
                         <div v-if="publishMode === 'schedule'" class="mt-3">
-                            <label class="block text-sm font-medium text-neutral-700 mb-1.5">Scheduled date & time</label>
-                            <input
+                            <label for="f-scheduledat" class="block text-sm font-medium text-neutral-700 mb-1.5">Scheduled date & time</label>
+                            <input id="f-scheduledat"
                                 type="datetime-local"
                                 v-model="scheduledAt"
                                 class="w-full px-3.5 py-2.5 text-sm bg-white border border-neutral-200 rounded-lg text-neutral-900 transition-colors focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/10"
                             />
                         </div>
 
-                        <p v-if="form.errors.published_at" class="mt-1.5 text-xs text-rose-500">{{ form.errors.published_at }}</p>
+                        <p v-if="form.errors.published_at" class="mt-1.5 text-xs text-rose-700">{{ form.errors.published_at }}</p>
                     </div>
 
                     <!-- Expires at -->
                     <div>
-                        <label class="block text-sm font-medium text-neutral-700 mb-1.5">
+                        <label for="f-expires-at" class="block text-sm font-medium text-neutral-700 mb-1.5">
                             Expiry date
                             <span class="font-normal text-neutral-500">(optional)</span>
                         </label>
-                        <input
+                        <input id="f-expires-at"
                             type="datetime-local"
                             v-model="form.expires_at"
                             class="w-full px-3.5 py-2.5 text-sm bg-white border border-neutral-200 rounded-lg text-neutral-900 transition-colors focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/10"
                         />
                         <p class="mt-1 text-xs text-neutral-500">After this time, the announcement will be marked as expired.</p>
-                        <p v-if="form.errors.expires_at" class="mt-1 text-xs text-rose-500">{{ form.errors.expires_at }}</p>
+                        <p v-if="form.errors.expires_at" class="mt-1 text-xs text-rose-700">{{ form.errors.expires_at }}</p>
                     </div>
 
                     <!-- Pin -->

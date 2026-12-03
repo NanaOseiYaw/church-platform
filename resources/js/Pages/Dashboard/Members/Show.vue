@@ -317,7 +317,7 @@ const tabs: { key: 'departments' | 'attendance' | 'tasks' | 'timeline'; label: s
                         <p class="text-xs font-semibold text-neutral-700">Change Role</p>
                     </div>
                     <form @submit.prevent="saveRole" class="flex items-center gap-2">
-                        <select
+                        <select aria-label="Role"
                             v-model="roleForm.role"
                             class="flex-1 px-3 py-2 text-sm bg-white border border-neutral-200 rounded-lg focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/10"
                         >
@@ -334,7 +334,7 @@ const tabs: { key: 'departments' | 'attendance' | 'tasks' | 'timeline'; label: s
                         </button>
                     </form>
                     <p v-if="roleForm.wasSuccessful" class="text-xs text-emerald-600 mt-1.5 font-medium">Role updated.</p>
-                    <p v-if="roleForm.errors.role" class="text-xs text-rose-600 mt-1.5">{{ roleForm.errors.role }}</p>
+                    <p v-if="roleForm.errors.role" class="text-xs text-rose-700 mt-1.5">{{ roleForm.errors.role }}</p>
                 </div>
 
                 <!-- Admin: deactivate / reactivate -->
@@ -381,7 +381,7 @@ const tabs: { key: 'departments' | 'attendance' | 'tasks' | 'timeline'; label: s
 
                     <!-- Tab bar -->
                     <div class="flex border-b border-neutral-100 overflow-x-auto">
-                        <button
+                        <button :aria-pressed="activeTab === tab.key"
                             v-for="tab in tabs"
                             :key="tab.key"
                             type="button"

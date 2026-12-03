@@ -177,7 +177,7 @@ function vBadge(s: DashboardSermon) {
         <div class="flex flex-wrap items-center gap-3 mb-6">
             <div class="relative flex-1 min-w-48 max-w-72">
                 <Search class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400 pointer-events-none" />
-                <input
+                <input aria-label="Search sermons"
                     v-model="search"
                     type="search"
                     placeholder="Search sermons…"
@@ -185,7 +185,7 @@ function vBadge(s: DashboardSermon) {
                 />
             </div>
 
-            <select
+            <select aria-label="Filter by series"
                 v-if="series.length"
                 v-model="seriesFilter"
                 class="h-9 pl-3 pr-8 text-sm border border-neutral-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand-500"
@@ -194,7 +194,7 @@ function vBadge(s: DashboardSermon) {
                 <option v-for="s in series" :key="s" :value="s">{{ s }}</option>
             </select>
 
-            <select
+            <select aria-label="Filter by visibility"
                 v-if="canEdit"
                 v-model="visibility"
                 class="h-9 pl-3 pr-8 text-sm border border-neutral-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand-500"

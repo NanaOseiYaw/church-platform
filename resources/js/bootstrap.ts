@@ -30,18 +30,31 @@ axios.defaults.xsrfHeaderName = 'X-XSRF-TOKEN'
 //   • The user opened the page in multiple tabs and one tab regenerated the
 //     session token
 //
-// The safest recovery is a full page reload, which fetches a fresh session
-// cookie + fresh XSRF-TOKEN cookie from the server.
+// Reloading would fix the token but throw away everything typed into the form.
+// Instead: load the current page in the background (which renews the token
+// cookie) and send the request once more. Laravel rejects a 419 before doing
+// anything, so this can never save something twice.
+//
+// If that background load ends on the login page, the person really is signed
+// out. Then nothing is retried: the page stays as it is and the dashboard says
+// so (see useRequestErrors).
 axios.interceptors.response.use(
     (response) => response,
-    (error) => {
-        if (error.response?.status === 419) {
-            // Give the browser one chance to load a fresh page.
-            // The reload will start a new session (or resume the existing one)
-            // and the next axios call will pick up the correct fresh token.
-            window.location.reload()
+    async (error) => {
+        const config = error.config
+        if (error.response?.status !== 419 || !config || config.retriedWithFreshToken) {
+            return Promise.reject(error)
         }
-        return Promise.reject(error)
+
+        try {
+            const here = await fetch(window.location.href, { credentials: 'same-origin' })
+            const signedOut = here.redirected && new URL(here.url).pathname === '/login'
+            if (!here.ok || signedOut) return Promise.reject(error)
+        } catch {
+            return Promise.reject(error)
+        }
+
+        return axios({ ...config, retriedWithFreshToken: true })
     },
 )
 

@@ -173,7 +173,7 @@ const presetColors = [
                                 {{ logoForm.processing ? 'Uploading…' : 'Upload logo' }}
                             </AppButton>
                             <p class="text-xs text-neutral-500 mt-1.5">PNG, SVG, JPG or WebP · max 2 MB</p>
-                            <p v-if="logoForm.errors.logo" class="text-xs text-rose-500 mt-1">
+                            <p v-if="logoForm.errors.logo" class="text-xs text-rose-700 mt-1">
                                 {{ logoForm.errors.logo }}
                             </p>
                         </div>
@@ -219,7 +219,7 @@ const presetColors = [
                                 {{ faviconForm.processing ? 'Uploading…' : 'Upload favicon' }}
                             </AppButton>
                             <p class="text-xs text-neutral-500 mt-1.5">PNG or ICO · square · max 512 KB</p>
-                            <p v-if="faviconForm.errors.favicon" class="text-xs text-rose-500 mt-1">
+                            <p v-if="faviconForm.errors.favicon" class="text-xs text-rose-700 mt-1">
                                 {{ faviconForm.errors.favicon }}
                             </p>
                         </div>
@@ -238,9 +238,9 @@ const presetColors = [
                 <div class="p-5 space-y-6">
                     <!-- Primary colour -->
                     <div class="space-y-3">
-                        <label class="block text-sm font-medium text-neutral-700">Primary colour</label>
+                        <label for="f-primary-color" class="block text-sm font-medium text-neutral-700">Primary colour</label>
                         <div class="flex items-center gap-3">
-                            <input
+                            <input id="f-primary-color"
                                 type="color"
                                 v-model="form.primary_color"
                                 class="w-10 h-9 rounded-lg border border-neutral-200 cursor-pointer p-0.5 bg-white"
@@ -253,7 +253,7 @@ const presetColors = [
                                 :style="{ backgroundColor: colorPreview }"
                             />
                         </div>
-                        <p v-if="form.errors.primary_color" class="text-xs text-rose-500">
+                        <p v-if="form.errors.primary_color" class="text-xs text-rose-700">
                             {{ form.errors.primary_color }}
                         </p>
                         <!-- Preset swatches -->
@@ -285,7 +285,7 @@ const presetColors = [
                             <p class="text-xs text-neutral-500 mt-0.5">Used for accents and highlights alongside the primary colour.</p>
                         </div>
                         <div class="flex items-center gap-3">
-                            <input
+                            <input aria-label="Secondary colour"
                                 type="color"
                                 v-model="form.secondary_color"
                                 class="w-10 h-9 rounded-lg border border-neutral-200 cursor-pointer p-0.5 bg-white"
@@ -307,7 +307,7 @@ const presetColors = [
                                 Clear
                             </button>
                         </div>
-                        <p v-if="form.errors.secondary_color" class="text-xs text-rose-500">
+                        <p v-if="form.errors.secondary_color" class="text-xs text-rose-700">
                             {{ form.errors.secondary_color }}
                         </p>
                     </div>

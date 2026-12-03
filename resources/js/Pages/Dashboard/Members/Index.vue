@@ -217,7 +217,7 @@ function getRoleColor(member: Member): string {
             <!-- Search -->
             <div class="relative flex-1 max-w-xs">
                 <Search class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400 pointer-events-none" />
-                <input
+                <input aria-label="Search by name or email"
                     v-model="search"
                     type="text"
                     placeholder="Search by name or email…"
@@ -226,7 +226,7 @@ function getRoleColor(member: Member): string {
             </div>
 
             <!-- Role filter -->
-            <select
+            <select aria-label="Filter by role"
                 v-model="role"
                 class="px-3 py-2 text-sm border border-neutral-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-400 bg-white transition"
             >
@@ -234,7 +234,7 @@ function getRoleColor(member: Member): string {
             </select>
 
             <!-- Department filter -->
-            <select
+            <select aria-label="Filter by department"
                 v-model="deptId"
                 class="px-3 py-2 text-sm border border-neutral-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-400 bg-white transition"
             >
@@ -243,7 +243,7 @@ function getRoleColor(member: Member): string {
             </select>
 
             <!-- Status filter -->
-            <select
+            <select aria-label="Filter by status"
                 v-model="status"
                 class="px-3 py-2 text-sm border border-neutral-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-400 bg-white transition"
             >
@@ -306,7 +306,7 @@ function getRoleColor(member: Member): string {
                             {{ member.departments_count }}
                         </td>
                         <td class="px-3 py-3">
-                            <Link
+                            <Link :aria-label="`View ${member.name}`"
                                 :href="`/dashboard/members/${member.id}`"
                                 class="p-1.5 rounded-lg hover:bg-neutral-100 text-neutral-500 hover:text-neutral-600 transition-colors flex"
                             >

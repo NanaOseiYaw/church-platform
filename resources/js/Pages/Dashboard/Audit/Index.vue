@@ -161,7 +161,7 @@ const hasActiveFilters = computed(() =>
         <div class="mb-6 rounded-xl border border-neutral-100 bg-white p-4 shadow-sm">
             <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
                 <!-- Module -->
-                <select
+                <select aria-label="Filter by module"
                     v-model="module"
                     class="rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"
                 >
@@ -170,7 +170,7 @@ const hasActiveFilters = computed(() =>
                 </select>
 
                 <!-- Actor -->
-                <select
+                <select aria-label="Filter by person"
                     v-if="isAdmin"
                     v-model="userId"
                     class="rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"
@@ -180,7 +180,7 @@ const hasActiveFilters = computed(() =>
                 </select>
 
                 <!-- Department -->
-                <select
+                <select aria-label="Filter by department"
                     v-if="isAdmin"
                     v-model="deptId"
                     class="rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"
@@ -190,7 +190,7 @@ const hasActiveFilters = computed(() =>
                 </select>
 
                 <!-- Date from -->
-                <input
+                <input aria-label="From date"
                     v-model="dateFrom"
                     type="date"
                     placeholder="From date"
@@ -198,7 +198,7 @@ const hasActiveFilters = computed(() =>
                 />
 
                 <!-- Date to -->
-                <input
+                <input aria-label="To date"
                     v-model="dateTo"
                     type="date"
                     placeholder="To date"
@@ -274,10 +274,10 @@ const hasActiveFilters = computed(() =>
                                 <p class="text-xs text-neutral-500">{{ timeAgo(entry.created_at) }}</p>
                                 <p class="text-xs text-neutral-500">{{ formatDate(entry.created_at) }}</p>
                             </div>
-                            <button
+                            <button :aria-label="expanded.has(entry.id) ? 'Hide details' : 'Show details'" :aria-expanded="expanded.has(entry.id)"
                                 v-if="hasDetails(entry)"
                                 type="button"
-                                class="rounded p-0.5 text-neutral-500 hover:text-neutral-500"
+                                class="rounded p-0.5 text-neutral-500 hover:text-neutral-700"
                             >
                                 <ChevronDown v-if="!expanded.has(entry.id)" class="h-3.5 w-3.5" />
                                 <ChevronUp   v-else class="h-3.5 w-3.5" />

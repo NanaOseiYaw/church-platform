@@ -116,8 +116,8 @@ function submit() {
 
                     <!-- Speaker with datalist autocomplete -->
                     <div class="flex flex-col gap-1.5">
-                        <label class="text-sm font-medium text-neutral-700">Speaker</label>
-                        <input
+                        <label for="f-speaker" class="text-sm font-medium text-neutral-700">Speaker</label>
+                        <input id="f-speaker"
                             v-model="form.speaker"
                             type="text"
                             list="speaker-suggestions"
@@ -128,7 +128,7 @@ function submit() {
                         <datalist id="speaker-suggestions">
                             <option v-for="s in speakers" :key="s" :value="s" />
                         </datalist>
-                        <p v-if="form.errors.speaker" class="text-xs text-rose-500">{{ form.errors.speaker }}</p>
+                        <p v-if="form.errors.speaker" class="text-xs text-rose-700">{{ form.errors.speaker }}</p>
                     </div>
 
                     <AppTextarea
@@ -159,7 +159,7 @@ function submit() {
                                 Manage series
                             </a>
                         </div>
-                        <select
+                        <select aria-label="Series"
                             v-model="form.series_id"
                             class="w-full px-3.5 py-2.5 text-sm bg-white border border-neutral-200 rounded-lg text-neutral-900 focus:outline-none focus:border-brand-400 focus:ring-3 focus:ring-brand-500/10"
                         >
@@ -168,18 +168,18 @@ function submit() {
                                 {{ s.title }}
                             </option>
                         </select>
-                        <p v-if="form.errors.series_id" class="text-xs text-rose-500">{{ form.errors.series_id }}</p>
+                        <p v-if="form.errors.series_id" class="text-xs text-rose-700">{{ form.errors.series_id }}</p>
                     </div>
 
                     <!-- Preached At -->
                     <div class="flex flex-col gap-1.5">
-                        <label class="text-sm font-medium text-neutral-700">Date preached</label>
-                        <input
+                        <label for="f-preached-at" class="text-sm font-medium text-neutral-700">Date preached</label>
+                        <input id="f-preached-at"
                             v-model="form.preached_at"
                             type="date"
                             class="w-full px-3.5 py-2.5 text-sm bg-white border border-neutral-200 rounded-lg text-neutral-900 focus:outline-none focus:border-brand-400 focus:ring-3 focus:ring-brand-500/10"
                         />
-                        <p v-if="form.errors.preached_at" class="text-xs text-rose-500">{{ form.errors.preached_at }}</p>
+                        <p v-if="form.errors.preached_at" class="text-xs text-rose-700">{{ form.errors.preached_at }}</p>
                     </div>
                 </div>
 
@@ -269,7 +269,7 @@ function submit() {
                             <span v-if="form.visibility !== 'public'" class="text-xs text-neutral-500">(requires Public)</span>
                         </span>
                     </label>
-                    <p v-if="form.errors.visibility" class="text-xs text-rose-500">{{ form.errors.visibility }}</p>
+                    <p v-if="form.errors.visibility" class="text-xs text-rose-700">{{ form.errors.visibility }}</p>
                 </div>
 
                 <!-- ── Actions ──────────────────────────────────────────────── -->

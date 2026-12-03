@@ -107,8 +107,8 @@ function deleteImage(image: GalleryImage) {
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                    <label class="block text-sm font-medium text-neutral-700 mb-1">Title <span class="text-neutral-500 font-normal">(optional)</span></label>
-                    <input
+                    <label for="f-title" class="block text-sm font-medium text-neutral-700 mb-1">Title <span class="text-neutral-500 font-normal">(optional)</span></label>
+                    <input id="f-title"
                         v-model="form.title"
                         type="text"
                         placeholder="e.g. Youth Sunday 2025"
@@ -116,8 +116,8 @@ function deleteImage(image: GalleryImage) {
                     />
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-neutral-700 mb-1">Caption <span class="text-neutral-500 font-normal">(optional)</span></label>
-                    <input
+                    <label for="f-caption" class="block text-sm font-medium text-neutral-700 mb-1">Caption <span class="text-neutral-500 font-normal">(optional)</span></label>
+                    <input id="f-caption"
                         v-model="form.caption"
                         type="text"
                         placeholder="A short description…"
@@ -194,7 +194,7 @@ function deleteImage(image: GalleryImage) {
                                 <EyeOff v-else class="w-3 h-3" />
                                 {{ image.is_published ? 'Unpublish' : 'Publish' }}
                             </button>
-                            <button
+                            <button aria-label="Delete image"
                                 type="button"
                                 @click.stop="deleteImage(image)"
                                 class="p-1.5 bg-red-500/80 hover:bg-red-500 text-white rounded-lg transition-colors"

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { computed, useId } from 'vue'
+
 // AppSelect supports two usage patterns:
 //
 // 1. Prop-based (preferred for dynamic lists):
@@ -11,7 +13,7 @@
 //    </AppSelect>
 //
 // Both patterns may be combined — slot content renders first, then prop options.
-defineProps<{
+const props = defineProps<{
     modelValue:  string | number | null
     options?:    { value: string | number; label: string }[]
     label?:      string
@@ -23,16 +25,22 @@ defineProps<{
 }>()
 
 const emit = defineEmits<{ 'update:modelValue': [value: string | number] }>()
+
+// Every label needs a field to point at, also when the caller passes no id.
+const autoId  = useId()
+const fieldId = computed(() => props.id ?? autoId)
 </script>
 
 <template>
     <div class="flex flex-col gap-1.5">
-        <label v-if="label" :for="id" class="text-sm font-medium text-neutral-700">
+        <label v-if="label" :for="fieldId" class="text-sm font-medium text-neutral-700">
             {{ label }}<span v-if="required" class="text-rose-500 ml-0.5">*</span>
         </label>
         <div class="relative">
             <select
-                :id="id"
+                :id="fieldId"
+                :aria-invalid="error ? true : undefined"
+                :aria-describedby="error ? `${fieldId}-note` : undefined"
                 :value="modelValue ?? ''"
                 :required="required"
                 :disabled="disabled"
@@ -61,6 +69,6 @@ const emit = defineEmits<{ 'update:modelValue': [value: string | number] }>()
                 </svg>
             </div>
         </div>
-        <p v-if="error" class="text-xs text-rose-500">{{ error }}</p>
+        <p v-if="error" :id="`${fieldId}-note`" class="text-xs text-rose-700">{{ error }}</p>
     </div>
 </template>

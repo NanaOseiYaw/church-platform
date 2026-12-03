@@ -111,10 +111,10 @@ function deleteAudience(a: BroadcastAudience) {
                         <AppBadge color="neutral" size="sm">{{ audienceTypeLabel(a.audience_type) }}</AppBadge>
                         <span class="text-xs text-neutral-500">{{ a.member_count }} members</span>
                         <div v-if="canManage" class="flex gap-1">
-                            <AppButton square size="sm" variant="ghost" @click="openEdit(a)">
+                            <AppButton :aria-label="`Edit ${a.name}`" square size="sm" variant="ghost" @click="openEdit(a)">
                                 <Pencil class="w-3.5 h-3.5" />
                             </AppButton>
-                            <AppButton
+                            <AppButton :aria-label="`Delete ${a.name}`"
                                 square
                                 size="sm"
                                 variant="ghost"

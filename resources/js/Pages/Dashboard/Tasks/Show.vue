@@ -172,7 +172,7 @@ function deleteComment(commentId: number) {
 
                     <!-- Add comment -->
                     <form v-if="canComment" @submit.prevent="submitComment" class="flex gap-2">
-                        <textarea
+                        <textarea aria-label="Comment"
                             v-model="commentForm.body"
                             rows="2"
                             placeholder="Add a comment…"
@@ -183,7 +183,7 @@ function deleteComment(commentId: number) {
                             Post
                         </AppButton>
                     </form>
-                    <p v-if="commentForm.errors.body" class="mt-1 text-xs text-rose-500">{{ commentForm.errors.body }}</p>
+                    <p v-if="commentForm.errors.body" class="mt-1 text-xs text-rose-700">{{ commentForm.errors.body }}</p>
                 </div>
 
                 <!-- Attachments -->

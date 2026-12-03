@@ -247,16 +247,16 @@ function deleteSeries(series: SermonSeries) {
                 />
                 <div class="grid grid-cols-2 gap-3">
                     <div class="flex flex-col gap-1.5">
-                        <label class="text-sm font-medium text-neutral-700">Starts</label>
-                        <input
+                        <label for="f-started-at" class="text-sm font-medium text-neutral-700">Starts</label>
+                        <input id="f-started-at"
                             v-model="createForm.started_at"
                             type="date"
                             class="w-full px-3.5 py-2.5 text-sm bg-white border border-neutral-200 rounded-lg focus:outline-none focus:border-brand-400 focus:ring-3 focus:ring-brand-500/10"
                         />
                     </div>
                     <div class="flex flex-col gap-1.5">
-                        <label class="text-sm font-medium text-neutral-700">Ends</label>
-                        <input
+                        <label for="f-ended-at" class="text-sm font-medium text-neutral-700">Ends</label>
+                        <input id="f-ended-at"
                             v-model="createForm.ended_at"
                             type="date"
                             class="w-full px-3.5 py-2.5 text-sm bg-white border border-neutral-200 rounded-lg focus:outline-none focus:border-brand-400 focus:ring-3 focus:ring-brand-500/10"
@@ -309,16 +309,16 @@ function deleteSeries(series: SermonSeries) {
                 />
                 <div class="grid grid-cols-2 gap-3">
                     <div class="flex flex-col gap-1.5">
-                        <label class="text-sm font-medium text-neutral-700">Starts</label>
-                        <input
+                        <label for="f-started-at-2" class="text-sm font-medium text-neutral-700">Starts</label>
+                        <input id="f-started-at-2"
                             v-model="editForm.started_at"
                             type="date"
                             class="w-full px-3.5 py-2.5 text-sm bg-white border border-neutral-200 rounded-lg focus:outline-none focus:border-brand-400 focus:ring-3 focus:ring-brand-500/10"
                         />
                     </div>
                     <div class="flex flex-col gap-1.5">
-                        <label class="text-sm font-medium text-neutral-700">Ends</label>
-                        <input
+                        <label for="f-ended-at-2" class="text-sm font-medium text-neutral-700">Ends</label>
+                        <input id="f-ended-at-2"
                             v-model="editForm.ended_at"
                             type="date"
                             class="w-full px-3.5 py-2.5 text-sm bg-white border border-neutral-200 rounded-lg focus:outline-none focus:border-brand-400 focus:ring-3 focus:ring-brand-500/10"

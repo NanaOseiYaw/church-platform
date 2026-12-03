@@ -48,7 +48,7 @@ onUnmounted(() => {
             >
                 <Download class="w-5 h-5" />
             </a>
-            <button
+            <button aria-label="Close"
                 type="button"
                 class="p-2 rounded-lg bg-white/10 text-white hover:bg-white/20 transition-colors"
                 @click="emit('close')"

@@ -171,29 +171,29 @@ function deletePlan() {
                 <div class="w-full max-w-lg rounded-xl bg-white shadow-2xl">
                     <div class="flex items-center justify-between border-b border-neutral-100 px-5 py-4">
                         <h2 class="font-semibold text-neutral-900">Edit Plan</h2>
-                        <button @click="showEditModal = false" class="text-neutral-500 hover:text-neutral-600">
+                        <button aria-label="Close" @click="showEditModal = false" class="text-neutral-500 hover:text-neutral-600">
                             <X class="h-5 w-5" />
                         </button>
                     </div>
                     <form @submit.prevent="submitEdit" class="space-y-4 px-5 py-4">
                         <div>
-                            <label class="mb-1 block text-sm font-medium text-neutral-700">Title</label>
-                            <input v-model="editForm.title" type="text" required
+                            <label for="f-title" class="mb-1 block text-sm font-medium text-neutral-700">Title</label>
+                            <input id="f-title" v-model="editForm.title" type="text" required
                                 class="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none" />
                         </div>
                         <div>
-                            <label class="mb-1 block text-sm font-medium text-neutral-700">Date & Time</label>
-                            <input v-model="editForm.scheduled_at" type="datetime-local" required
+                            <label for="f-scheduled-at" class="mb-1 block text-sm font-medium text-neutral-700">Date & Time</label>
+                            <input id="f-scheduled-at" v-model="editForm.scheduled_at" type="datetime-local" required
                                 class="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none" />
                         </div>
                         <div>
-                            <label class="mb-1 block text-sm font-medium text-neutral-700">Location</label>
-                            <input v-model="editForm.location" type="text"
+                            <label for="f-location" class="mb-1 block text-sm font-medium text-neutral-700">Location</label>
+                            <input id="f-location" v-model="editForm.location" type="text"
                                 class="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none" />
                         </div>
                         <div>
-                            <label class="mb-1 block text-sm font-medium text-neutral-700">Notes</label>
-                            <textarea v-model="editForm.notes" rows="2"
+                            <label for="f-notes" class="mb-1 block text-sm font-medium text-neutral-700">Notes</label>
+                            <textarea id="f-notes" v-model="editForm.notes" rows="2"
                                 class="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none" />
                         </div>
                         <div class="flex justify-end gap-3 pt-1">
@@ -211,7 +211,7 @@ function deletePlan() {
                 <div class="w-full max-w-md rounded-xl bg-white shadow-2xl">
                     <div class="flex items-center justify-between border-b border-neutral-100 px-5 py-4">
                         <h2 class="font-semibold text-neutral-900">Add Position from Library</h2>
-                        <button @click="showAddPosition = false" class="text-neutral-500 hover:text-neutral-600">
+                        <button aria-label="Close" @click="showAddPosition = false" class="text-neutral-500 hover:text-neutral-600">
                             <X class="h-5 w-5" />
                         </button>
                     </div>
@@ -232,8 +232,8 @@ function deletePlan() {
 
                         <!-- Normal state: position select -->
                         <template v-else>
-                            <label class="mb-1 block text-sm font-medium text-neutral-700">Select Position</label>
-                            <select
+                            <label for="f-selectedpositionid" class="mb-1 block text-sm font-medium text-neutral-700">Select Position</label>
+                            <select id="f-selectedpositionid"
                                 v-model="selectedPositionId"
                                 class="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"
                             >

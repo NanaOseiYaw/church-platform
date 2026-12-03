@@ -102,7 +102,7 @@ function submit() {
                             required
                             :error="form.errors.password"
                         />
-                        <button
+                        <button :aria-label="showPassword ? 'Hide password' : 'Show password'"
                             type="button"
                             class="absolute right-3 top-8 text-neutral-400 hover:text-neutral-600"
                             @click="showPassword = !showPassword"

@@ -57,7 +57,7 @@ watch(currentTab, (tab) => {
 
         <!-- Tabs -->
         <div class="mb-6 flex gap-1 border-b border-neutral-100">
-            <button
+            <button :aria-pressed="currentTab === tab.key"
                 v-for="tab in tabs"
                 :key="tab.key"
                 type="button"

@@ -61,7 +61,7 @@ function deleteBroadcast(b: Broadcast) {
 
             <!-- Status filter tabs -->
             <div class="flex gap-2 flex-wrap mb-5">
-                <AppButton
+                <AppButton :aria-pressed="(filters.status ?? '') === s"
                     v-for="s in statuses"
                     :key="s"
                     size="xs"
@@ -99,7 +99,7 @@ function deleteBroadcast(b: Broadcast) {
                             <td class="px-4 py-3 text-neutral-600">{{ b.recipient_count }}</td>
                             <td class="px-4 py-3 text-neutral-500">{{ fmtDate(b.sent_at ?? b.created_at) }}</td>
                             <td class="px-4 py-3 text-right">
-                                <AppButton
+                                <AppButton :aria-label="`Delete ${b.title}`"
                                     v-if="canDelete"
                                     square
                                     size="sm"
@@ -113,6 +113,18 @@ function deleteBroadcast(b: Broadcast) {
                         </tr>
                     </tbody>
                 </table>
+
+                <!-- A filter with no matches is not "nothing sent yet" -->
+                <EmptyState
+                    v-else-if="filters.status"
+                    :icon="Send"
+                    :title="`No ${filters.status} messages`"
+                    description="Choose All to see every message."
+                >
+                    <template #action>
+                        <AppButton size="sm" variant="outline" @click="filterStatus('')">Show all messages</AppButton>
+                    </template>
+                </EmptyState>
 
                 <EmptyState
                     v-else

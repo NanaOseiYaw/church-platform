@@ -208,32 +208,32 @@ function submit() {
 
                     <!-- Start -->
                     <div>
-                        <label class="block text-sm font-medium text-neutral-700 mb-1.5">
+                        <label for="f-start-at" class="block text-sm font-medium text-neutral-700 mb-1.5">
                             Start <span class="text-rose-500 ml-0.5">*</span>
                         </label>
-                        <input
+                        <input id="f-start-at"
                             :type="form.all_day ? 'date' : 'datetime-local'"
                             v-model="form.start_at"
                             required
                             class="w-full px-3.5 py-2.5 text-sm bg-white border border-neutral-200 rounded-lg text-neutral-900 transition-colors focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/10"
                             :class="{ 'border-rose-400': form.errors.start_at }"
                         />
-                        <p v-if="form.errors.start_at" class="mt-1 text-xs text-rose-500">{{ form.errors.start_at }}</p>
+                        <p v-if="form.errors.start_at" class="mt-1 text-xs text-rose-700">{{ form.errors.start_at }}</p>
                     </div>
 
                     <!-- End -->
                     <div>
-                        <label class="block text-sm font-medium text-neutral-700 mb-1.5">
+                        <label for="f-end-at" class="block text-sm font-medium text-neutral-700 mb-1.5">
                             End <span class="font-normal text-neutral-500">(optional)</span>
                         </label>
-                        <input
+                        <input id="f-end-at"
                             :type="form.all_day ? 'date' : 'datetime-local'"
                             v-model="form.end_at"
                             :min="form.start_at"
                             class="w-full px-3.5 py-2.5 text-sm bg-white border border-neutral-200 rounded-lg text-neutral-900 transition-colors focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/10"
                             :class="{ 'border-rose-400': form.errors.end_at }"
                         />
-                        <p v-if="form.errors.end_at" class="mt-1 text-xs text-rose-500">{{ form.errors.end_at }}</p>
+                        <p v-if="form.errors.end_at" class="mt-1 text-xs text-rose-700">{{ form.errors.end_at }}</p>
                     </div>
                 </div>
 
@@ -310,15 +310,15 @@ function submit() {
                         </div>
 
                         <div v-if="publishMode === 'schedule'" class="mt-3">
-                            <label class="block text-sm font-medium text-neutral-700 mb-1.5">Scheduled date & time</label>
-                            <input
+                            <label for="f-scheduledat" class="block text-sm font-medium text-neutral-700 mb-1.5">Scheduled date & time</label>
+                            <input id="f-scheduledat"
                                 type="datetime-local"
                                 v-model="scheduledAt"
                                 class="w-full px-3.5 py-2.5 text-sm bg-white border border-neutral-200 rounded-lg text-neutral-900 transition-colors focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/10"
                             />
                         </div>
 
-                        <p v-if="form.errors.published_at" class="mt-1.5 text-xs text-rose-500">{{ form.errors.published_at }}</p>
+                        <p v-if="form.errors.published_at" class="mt-1.5 text-xs text-rose-700">{{ form.errors.published_at }}</p>
                     </div>
 
                     <!-- Feature on public homepage (only when visibility = 'public') -->

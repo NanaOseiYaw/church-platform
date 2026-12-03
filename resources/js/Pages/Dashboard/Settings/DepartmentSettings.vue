@@ -54,7 +54,7 @@ const visibilityOptions = [
                         <p class="text-sm font-medium text-neutral-900">Coordinators can create</p>
                         <p class="text-xs text-neutral-500 mt-0.5">Allow coordinators to create new department listings.</p>
                     </div>
-                    <button
+                    <button aria-label="Coordinators can create"
                         type="button"
                         role="switch"
                         :aria-checked="form.coordinators_can_create"
@@ -70,7 +70,7 @@ const visibilityOptions = [
                         <p class="text-sm font-medium text-neutral-900">Members can create</p>
                         <p class="text-xs text-neutral-500 mt-0.5">Allow regular members to create departments (subject to admin approval).</p>
                     </div>
-                    <button
+                    <button aria-label="Members can create"
                         type="button"
                         role="switch"
                         :aria-checked="form.members_can_create"

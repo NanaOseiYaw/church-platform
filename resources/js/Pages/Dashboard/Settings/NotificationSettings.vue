@@ -116,7 +116,7 @@ const triggers  = rows.filter(r => r.group === 'Triggers')
                             v-if="row.comingSoon"
                             class="text-xs font-semibold uppercase tracking-wide text-amber-600 bg-amber-50 border border-amber-200 rounded-full px-2 py-0.5"
                         >Soon</span>
-                        <button
+                        <button :aria-label="row.label"
                             type="button"
                             role="switch"
                             :disabled="row.comingSoon"
@@ -146,7 +146,7 @@ const triggers  = rows.filter(r => r.group === 'Triggers')
                             v-if="row.comingSoon"
                             class="text-xs font-semibold uppercase tracking-wide text-amber-600 bg-amber-50 border border-amber-200 rounded-full px-2 py-0.5"
                         >Soon</span>
-                        <button
+                        <button :aria-label="row.label"
                             type="button"
                             role="switch"
                             :disabled="row.comingSoon"

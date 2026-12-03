@@ -72,7 +72,7 @@ const props = defineProps<{
                     <option value="">Select country…</option>
                     <option v-for="c in countries" :key="c.value" :value="c.value">{{ c.label }}</option>
                 </select>
-                <p v-if="errors.country" class="text-xs text-rose-500 mt-1.5">{{ errors.country }}</p>
+                <p v-if="errors.country" class="text-xs text-rose-700 mt-1.5">{{ errors.country }}</p>
             </div>
         </div>
 

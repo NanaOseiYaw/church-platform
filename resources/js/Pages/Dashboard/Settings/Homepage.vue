@@ -170,6 +170,7 @@ function onHeroVideoFileChange(e: Event) {
 }
 
 function removeHeroVideo() {
+    if (!confirm('Remove the video from the homepage? It disappears from the website right away.')) return
     router.delete('/dashboard/settings/homepage/hero-video', {
         preserveScroll: true,
         onSuccess: () => { heroVideoUrl.value = null },
@@ -224,7 +225,7 @@ function removeHeroVideo() {
                         {{ heroImagePreviewUrl ? 'Replace image' : 'Upload image' }}
                     </AppButton>
                     <p class="text-xs text-neutral-500 mt-1.5">JPG, PNG or WebP · max 5 MB</p>
-                    <p v-if="heroImageForm.errors.hero_image" class="text-xs text-rose-500 mt-1">
+                    <p v-if="heroImageForm.errors.hero_image" class="text-xs text-rose-700 mt-1">
                         {{ (heroImageForm.errors as any).hero_image }}
                     </p>
                 </div>
@@ -286,7 +287,7 @@ function removeHeroVideo() {
                     <p class="text-xs text-neutral-500 mt-1.5">
                         MP4 or WebM · max 10 MB · 10–20 seconds without sound works best
                     </p>
-                    <p v-if="heroVideoError || heroVideoForm.errors.hero_video" class="text-xs text-rose-500 mt-1">
+                    <p v-if="heroVideoError || heroVideoForm.errors.hero_video" class="text-xs text-rose-700 mt-1">
                         {{ heroVideoError ?? (heroVideoForm.errors as any).hero_video }}
                     </p>
                 </div>
@@ -305,7 +306,7 @@ function removeHeroVideo() {
                     </div>
                 </div>
                 <div class="p-5">
-                    <textarea
+                    <textarea aria-label="Hero description"
                         v-model="form.hero_description"
                         rows="3"
                         maxlength="300"
@@ -314,7 +315,7 @@ function removeHeroVideo() {
                         :class="{ 'border-rose-400': (form.errors as any).hero_description }"
                     />
                     <div class="flex items-center justify-between mt-1">
-                        <p v-if="(form.errors as any).hero_description" class="text-xs text-rose-500">
+                        <p v-if="(form.errors as any).hero_description" class="text-xs text-rose-700">
                             {{ (form.errors as any).hero_description }}
                         </p>
                         <span v-else />
@@ -502,7 +503,7 @@ function removeHeroVideo() {
                             <GripVertical class="w-4 h-4" />
                             <span class="text-xs font-medium text-neutral-500">Stat {{ i + 1 }}</span>
                         </div>
-                        <button
+                        <button :aria-label="`Remove stat ${i + 1}`"
                             type="button"
                             @click="removeStat(i)"
                             class="p-1.5 rounded-lg text-neutral-500 hover:text-rose-600 hover:bg-rose-50 transition-colors"
@@ -561,7 +562,7 @@ function removeHeroVideo() {
                             <GripVertical class="w-4 h-4" />
                             <span class="text-xs font-medium text-neutral-500">Quote {{ i + 1 }}</span>
                         </div>
-                        <button
+                        <button :aria-label="`Remove quote ${i + 1}`"
                             type="button"
                             @click="removeTestimonial(i)"
                             class="p-1.5 rounded-lg text-neutral-500 hover:text-rose-600 hover:bg-rose-50 transition-colors"

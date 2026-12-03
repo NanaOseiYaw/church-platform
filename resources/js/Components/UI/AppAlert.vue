@@ -24,7 +24,7 @@ const styles = {
             <p v-if="title" class="font-semibold mb-0.5">{{ title }}</p>
             <div class="leading-relaxed"><slot /></div>
         </div>
-        <button v-if="dismissible" class="shrink-0 opacity-60 hover:opacity-100 transition-opacity" @click="emit('dismiss')">
+        <button aria-label="Dismiss" v-if="dismissible" class="shrink-0 opacity-60 hover:opacity-100 transition-opacity" @click="emit('dismiss')">
             <X class="w-4 h-4" />
         </button>
     </div>

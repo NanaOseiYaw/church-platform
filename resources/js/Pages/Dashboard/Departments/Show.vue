@@ -281,7 +281,7 @@ const color = computed(() => deptColor(props.department.color))
 
         <!-- ── Tab bar ──────────────────────────────────────────────────────── -->
         <div class="flex items-center gap-1 mb-6 border-b border-neutral-100 overflow-x-auto">
-            <button
+            <button :aria-pressed="activeTab === tab.id"
                 v-for="tab in tabs"
                 :key="tab.id"
                 @click="activeTab = tab.id"
@@ -417,19 +417,19 @@ const color = computed(() => deptColor(props.department.color))
                     <div v-if="showAddPanel" class="px-5 py-4 bg-neutral-50 border-b border-neutral-100">
                         <form @submit.prevent="submitAddMember" class="flex items-end gap-3 flex-wrap">
                             <div class="flex-1 min-w-[200px]">
-                                <label class="block text-xs font-medium text-neutral-600 mb-1">Member</label>
-                                <select
+                                <label for="f-user-id" class="block text-xs font-medium text-neutral-600 mb-1">Member</label>
+                                <select id="f-user-id"
                                     v-model="addForm.user_id"
                                     class="w-full px-3 py-2 text-sm border border-neutral-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-400 transition"
                                 >
                                     <option :value="null">Select a member…</option>
                                     <option v-for="m in availableMembers" :key="m.id" :value="m.id">{{ m.name }}</option>
                                 </select>
-                                <p v-if="addForm.errors.user_id" class="mt-1 text-xs text-rose-500">{{ addForm.errors.user_id }}</p>
+                                <p v-if="addForm.errors.user_id" class="mt-1 text-xs text-rose-700">{{ addForm.errors.user_id }}</p>
                             </div>
                             <div class="w-44">
-                                <label class="block text-xs font-medium text-neutral-600 mb-1">Role</label>
-                                <select
+                                <label for="f-role" class="block text-xs font-medium text-neutral-600 mb-1">Role</label>
+                                <select id="f-role"
                                     v-model="addForm.role"
                                     class="w-full px-3 py-2 text-sm border border-neutral-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-400 transition"
                                 >
@@ -445,7 +445,7 @@ const color = computed(() => deptColor(props.department.color))
                                 >
                                     Add
                                 </AppButton>
-                                <button
+                                <button aria-label="Close"
                                     type="button"
                                     @click="showAddPanel = false; addForm.reset()"
                                     class="px-3 py-2 text-sm text-neutral-500 hover:text-neutral-700 transition-colors"
@@ -485,7 +485,7 @@ const color = computed(() => deptColor(props.department.color))
                              3. Everyone else (assistant_coordinator, member): read-only badge. -->
                         <template v-if="canUpdateRoles">
                             <!-- Path 1: Admin — full selector, all options, all rows -->
-                            <select
+                            <select :aria-label="`Role of ${member.name}`"
                                 v-if="canEdit"
                                 :value="member.pivot.role"
                                 @change="updateRole(member, ($event.target as HTMLSelectElement).value)"
@@ -504,7 +504,7 @@ const color = computed(() => deptColor(props.department.color))
                                     {{ roleLabel(member.pivot.role) }}
                                 </span>
                                 <!-- Other rows → selector without coordinator option (no escalation) -->
-                                <select
+                                <select :aria-label="`Role of ${member.name}`"
                                     v-else
                                     :value="member.pivot.role"
                                     @change="updateRole(member, ($event.target as HTMLSelectElement).value)"

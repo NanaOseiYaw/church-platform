@@ -82,7 +82,7 @@ function navigate() {
         <div class="flex items-center gap-3 mb-5 flex-wrap">
             <!-- Tab pills -->
             <div class="flex items-center gap-1 bg-neutral-100 rounded-lg p-1 flex-wrap">
-                <button
+                <button :aria-pressed="activeFilter === tab.id"
                     v-for="tab in tabs"
                     :key="tab.id"
                     @click="setFilter(tab.id)"
@@ -100,7 +100,7 @@ function navigate() {
             <!-- Search -->
             <div class="relative ml-auto">
                 <Search class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400 pointer-events-none" />
-                <input
+                <input aria-label="Search events"
                     v-model="searchQuery"
                     @input="onSearch"
                     type="search"

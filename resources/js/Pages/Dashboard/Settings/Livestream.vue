@@ -88,7 +88,7 @@ const providers = [
                             </span>
                         </p>
                     </div>
-                    <button
+                    <button aria-label="Auto-live detection"
                         type="button"
                         role="switch"
                         :aria-checked="form.auto_live"

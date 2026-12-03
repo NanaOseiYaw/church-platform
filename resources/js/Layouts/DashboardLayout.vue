@@ -11,6 +11,7 @@ import { useFlash } from '@/composables/useFlash'
 import { useNotificationStore } from '@/stores/useNotificationStore'
 import { useBrandColor } from '@/composables/useBrandColor'
 import AppAvatar from '@/Components/UI/AppAvatar.vue'
+import { useRequestErrors } from '@/composables/useRequestErrors'
 import ToastContainer from '@/Components/Dashboard/ToastContainer.vue'
 import NotificationDropdown from '@/Components/Dashboard/NotificationDropdown.vue'
 import GlobalSearchModal from '@/Components/Search/GlobalSearchModal.vue'
@@ -40,9 +41,14 @@ const page = usePage()
 // bg-brand-*, text-brand-*, ring-brand-* class reflects the live DB value.
 useBrandColor()
 
-// Flash → toast bridge
-watch(() => flash.value.success, v => { if (v) toast.success(v) }, { immediate: true })
-watch(() => flash.value.error,   v => { if (v) toast.error(v) },   { immediate: true })
+// Flash → toast bridge. Watches the whole flash object, which is new with every
+// response: watching the text missed the second "Saved" in a row.
+watch(flash, (f) => {
+    if (f?.success) toast.success(f.success)
+    if (f?.error)   toast.error(f.error)
+}, { immediate: true })
+
+useRequestErrors()
 
 // ── Real-time: mount notification listener once for the whole dashboard ───────
 useRealtimeNotifications()

@@ -35,8 +35,8 @@ function submit() {
 
                 <!-- Title -->
                 <div>
-                    <label class="mb-1 block text-sm font-medium text-neutral-700">Title <span class="text-red-500">*</span></label>
-                    <input
+                    <label for="f-title" class="mb-1 block text-sm font-medium text-neutral-700">Title <span class="text-red-500">*</span></label>
+                    <input id="f-title"
                         v-model="form.title"
                         type="text"
                         placeholder="Sunday Morning Service"
@@ -44,26 +44,26 @@ function submit() {
                         :class="{ 'border-red-400': form.errors.title }"
                         required
                     />
-                    <p v-if="form.errors.title" class="mt-1 text-xs text-red-500">{{ form.errors.title }}</p>
+                    <p v-if="form.errors.title" class="mt-1 text-xs text-red-700">{{ form.errors.title }}</p>
                 </div>
 
                 <!-- Date & Time -->
                 <div>
-                    <label class="mb-1 block text-sm font-medium text-neutral-700">Date & Time <span class="text-red-500">*</span></label>
-                    <input
+                    <label for="f-scheduled-at" class="mb-1 block text-sm font-medium text-neutral-700">Date & Time <span class="text-red-500">*</span></label>
+                    <input id="f-scheduled-at"
                         v-model="form.scheduled_at"
                         type="datetime-local"
                         class="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
                         :class="{ 'border-red-400': form.errors.scheduled_at }"
                         required
                     />
-                    <p v-if="form.errors.scheduled_at" class="mt-1 text-xs text-red-500">{{ form.errors.scheduled_at }}</p>
+                    <p v-if="form.errors.scheduled_at" class="mt-1 text-xs text-red-700">{{ form.errors.scheduled_at }}</p>
                 </div>
 
                 <!-- Location -->
                 <div>
-                    <label class="mb-1 block text-sm font-medium text-neutral-700">Location</label>
-                    <input
+                    <label for="f-location" class="mb-1 block text-sm font-medium text-neutral-700">Location</label>
+                    <input id="f-location"
                         v-model="form.location"
                         type="text"
                         placeholder="Main Sanctuary"
@@ -73,8 +73,8 @@ function submit() {
 
                 <!-- Description -->
                 <div>
-                    <label class="mb-1 block text-sm font-medium text-neutral-700">Description</label>
-                    <textarea
+                    <label for="f-description" class="mb-1 block text-sm font-medium text-neutral-700">Description</label>
+                    <textarea id="f-description"
                         v-model="form.description"
                         rows="3"
                         placeholder="Brief description of this service…"
@@ -84,8 +84,8 @@ function submit() {
 
                 <!-- Notes -->
                 <div>
-                    <label class="mb-1 block text-sm font-medium text-neutral-700">Internal Notes</label>
-                    <textarea
+                    <label for="f-notes" class="mb-1 block text-sm font-medium text-neutral-700">Internal Notes</label>
+                    <textarea id="f-notes"
                         v-model="form.notes"
                         rows="2"
                         placeholder="Notes visible to coordinators only…"

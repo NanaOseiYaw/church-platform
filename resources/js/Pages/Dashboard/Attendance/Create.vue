@@ -116,26 +116,26 @@ function submit() {
                         </AppSelect>
 
                         <div>
-                            <label class="block text-sm font-medium text-neutral-700 mb-1.5">
+                            <label for="f-scheduled-at" class="block text-sm font-medium text-neutral-700 mb-1.5">
                                 Scheduled at <span class="text-rose-500">*</span>
                             </label>
-                            <input
+                            <input id="f-scheduled-at"
                                 v-model="form.scheduled_at"
                                 type="datetime-local"
                                 required
                                 class="w-full text-sm border border-neutral-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent"
                                 :class="form.errors.scheduled_at ? 'border-rose-400' : ''"
                             />
-                            <p v-if="form.errors.scheduled_at" class="text-xs text-rose-500 mt-1">{{ form.errors.scheduled_at }}</p>
+                            <p v-if="form.errors.scheduled_at" class="text-xs text-rose-700 mt-1">{{ form.errors.scheduled_at }}</p>
                         </div>
                     </div>
 
                     <!-- End time (optional) -->
                     <div>
-                        <label class="block text-sm font-medium text-neutral-700 mb-1.5">
+                        <label for="f-ended-at" class="block text-sm font-medium text-neutral-700 mb-1.5">
                             Ends at <span class="text-neutral-500 font-normal text-xs">(optional)</span>
                         </label>
-                        <input
+                        <input id="f-ended-at"
                             v-model="form.ended_at"
                             type="datetime-local"
                             class="w-full text-sm border border-neutral-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent"

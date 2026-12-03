@@ -73,17 +73,17 @@ const inputCls = 'w-full px-3.5 py-2.5 text-sm bg-white border border-neutral-20
                         <p class="text-xs text-neutral-500 mt-0.5">Maximum file size allowed per upload.</p>
                     </div>
                     <div class="p-5">
-                        <label class="block text-sm font-medium text-neutral-700 mb-1.5">
+                        <label for="f-max-upload-mb" class="block text-sm font-medium text-neutral-700 mb-1.5">
                             Max upload size <span class="text-neutral-500 font-normal">(MB)</span>
                         </label>
-                        <input
+                        <input id="f-max-upload-mb"
                             v-model.number="form.max_upload_mb"
                             type="number"
                             min="1"
                             max="500"
                             :class="[inputCls, { 'border-rose-400': form.errors.max_upload_mb }]"
                         />
-                        <p v-if="form.errors.max_upload_mb" class="mt-1 text-xs text-rose-500">{{ form.errors.max_upload_mb }}</p>
+                        <p v-if="form.errors.max_upload_mb" class="mt-1 text-xs text-rose-700">{{ form.errors.max_upload_mb }}</p>
                     </div>
                 </div>
 
@@ -99,7 +99,7 @@ const inputCls = 'w-full px-3.5 py-2.5 text-sm bg-white border border-neutral-20
                                 Automatically optimise uploaded images to reduce file size.
                             </p>
                         </div>
-                        <button
+                        <button aria-label="Auto-compress images"
                             type="button"
                             role="switch"
                             :aria-checked="form.auto_compress"

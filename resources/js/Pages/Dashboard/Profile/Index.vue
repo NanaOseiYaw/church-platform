@@ -124,7 +124,7 @@ function formatRole(role: string): string {
                             >
                                 {{ avatarForm.processing ? 'Uploading…' : 'Change photo' }}
                             </button>
-                            <p v-if="avatarForm.errors.avatar" class="text-xs text-rose-500 mt-0.5">
+                            <p v-if="avatarForm.errors.avatar" class="text-xs text-rose-700 mt-0.5">
                                 {{ avatarForm.errors.avatar }}
                             </p>
                             <div class="flex gap-1.5 mt-1 flex-wrap">

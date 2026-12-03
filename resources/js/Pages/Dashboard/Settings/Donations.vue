@@ -223,7 +223,7 @@ function submitStripe() {
                     </div>
                     <p
                         v-if="(form.errors as any)['suggested_amounts']"
-                        class="text-xs text-rose-600 mt-2"
+                        class="text-xs text-rose-700 mt-2"
                     >
                         {{ (form.errors as any)['suggested_amounts'] }}
                     </p>

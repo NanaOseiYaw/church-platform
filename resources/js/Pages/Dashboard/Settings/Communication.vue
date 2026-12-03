@@ -76,7 +76,7 @@ function submit() {
                         <p class="text-sm font-medium text-neutral-900">Enable moderation</p>
                         <p class="text-xs text-neutral-500 mt-0.5">New announcements require admin review before publishing.</p>
                     </div>
-                    <button
+                    <button aria-label="Enable moderation"
                         type="button"
                         role="switch"
                         :aria-checked="form.announcements_moderation"
@@ -92,7 +92,7 @@ function submit() {
                         <p class="text-sm font-medium text-neutral-900">Approval workflow</p>
                         <p class="text-xs text-neutral-500 mt-0.5">Coordinators must submit announcements for admin approval.</p>
                     </div>
-                    <button
+                    <button aria-label="Approval workflow"
                         type="button"
                         role="switch"
                         :aria-checked="form.approval_workflow"

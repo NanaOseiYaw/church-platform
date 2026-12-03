@@ -30,7 +30,8 @@ class BroadcastController extends Controller
             ->when($request->status, fn ($q, $s) => $q->where('status', $s))
             ->orderByDesc('created_at')
             ->paginate(15)
-            ->withQueryString();
+            ->withQueryString()
+            ->through(fn (Broadcast $b) => $b->append('status_label'));
 
         return Inertia::render('Dashboard/Communication/Broadcasts/Index', [
             'broadcasts' => $broadcasts,

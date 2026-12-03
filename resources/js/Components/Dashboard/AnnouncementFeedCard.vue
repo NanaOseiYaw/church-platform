@@ -135,8 +135,8 @@ function togglePublish() {
                     class="relative shrink-0"
                     @click.stop
                 >
-                    <button
-                        class="p-1 rounded-lg hover:bg-neutral-100 text-neutral-500 group-hover:text-neutral-400 transition-colors"
+                    <button :aria-label="`Options for ${announcement.title}`" :aria-expanded="menuOpen"
+                        type="button" class="inline-flex h-11 w-11 -my-3 -mr-3 items-center justify-center sm:h-8 sm:w-8 sm:-my-1.5 sm:-mr-1.5 rounded-lg hover:bg-neutral-100 text-neutral-500 hover:text-neutral-700 transition-colors"
                         @click="menuOpen = !menuOpen"
                     >
                         <MoreHorizontal class="w-4 h-4" />

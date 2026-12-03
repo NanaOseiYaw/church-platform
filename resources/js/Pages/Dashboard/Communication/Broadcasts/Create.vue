@@ -140,7 +140,7 @@ const submitLabel = computed(() => {
 
             <!-- Top bar -->
             <div class="flex items-center gap-3">
-                <a href="/dashboard/communication/broadcasts" class="p-2 text-neutral-500 hover:text-neutral-700 rounded-lg hover:bg-neutral-100 transition">
+                <a aria-label="Back to messages" href="/dashboard/communication/broadcasts" class="p-2 text-neutral-500 hover:text-neutral-700 rounded-lg hover:bg-neutral-100 transition">
                     <ArrowLeft class="w-5 h-5" />
                 </a>
                 <h1 class="text-xl font-bold text-neutral-900 flex-1">New Broadcast</h1>
@@ -162,14 +162,14 @@ const submitLabel = computed(() => {
 
                     <!-- Title -->
                     <div>
-                        <label class="block text-xs font-medium text-neutral-600 mb-1">Broadcast Title</label>
-                        <input
+                        <label for="f-title" class="block text-xs font-medium text-neutral-600 mb-1">Broadcast Title</label>
+                        <input id="f-title"
                             v-model="form.title"
                             type="text"
                             placeholder="e.g. Sunday Service Reminder"
                             class="w-full border border-neutral-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
                         />
-                        <p v-if="form.errors.title" class="text-xs text-red-500 mt-1">{{ form.errors.title }}</p>
+                        <p v-if="form.errors.title" class="text-xs text-red-700 mt-1">{{ form.errors.title }}</p>
                     </div>
 
                     <!-- Audience type cards -->
@@ -196,8 +196,8 @@ const submitLabel = computed(() => {
 
                     <!-- Sub-picker: department -->
                     <div v-if="form.audience_type === 'department'">
-                        <label class="block text-xs font-medium text-neutral-600 mb-1">Select Department</label>
-                        <select
+                        <label for="f-select-department" class="block text-xs font-medium text-neutral-600 mb-1">Select Department</label>
+                        <select id="f-select-department"
                             @change="form.audience_config = { department_id: parseInt(($event.target as HTMLSelectElement).value) }"
                             class="w-full border border-neutral-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
                         >
@@ -208,8 +208,8 @@ const submitLabel = computed(() => {
 
                     <!-- Sub-picker: role -->
                     <div v-if="form.audience_type === 'role'">
-                        <label class="block text-xs font-medium text-neutral-600 mb-1">Select Role</label>
-                        <select
+                        <label for="f-select-role" class="block text-xs font-medium text-neutral-600 mb-1">Select Role</label>
+                        <select id="f-select-role"
                             @change="form.audience_config = { role: ($event.target as HTMLSelectElement).value }"
                             class="w-full border border-neutral-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
                         >
@@ -223,8 +223,8 @@ const submitLabel = computed(() => {
 
                     <!-- Sub-picker: saved audience -->
                     <div v-if="form.audience_type === 'saved_audience'">
-                        <label class="block text-xs font-medium text-neutral-600 mb-1">Select Saved Audience</label>
-                        <select
+                        <label for="f-select-saved-audience" class="block text-xs font-medium text-neutral-600 mb-1">Select Saved Audience</label>
+                        <select id="f-select-saved-audience"
                             @change="form.audience_config = { audience_id: parseInt(($event.target as HTMLSelectElement).value) }"
                             class="w-full border border-neutral-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
                         >
@@ -253,8 +253,8 @@ const submitLabel = computed(() => {
 
                     <!-- Template picker -->
                     <div v-if="templates.length > 0">
-                        <label class="block text-xs font-medium text-neutral-600 mb-1">Use Template (optional)</label>
-                        <select
+                        <label for="f-use-template-optional" class="block text-xs font-medium text-neutral-600 mb-1">Use Template (optional)</label>
+                        <select id="f-use-template-optional"
                             @change="(e) => { const id = parseInt((e.target as HTMLSelectElement).value); const t = templates.find(x => x.id === id); if (t) applyTemplate(t); }"
                             class="w-full border border-neutral-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
                         >
@@ -265,14 +265,14 @@ const submitLabel = computed(() => {
 
                     <!-- Subject -->
                     <div>
-                        <label class="block text-xs font-medium text-neutral-600 mb-1">Subject</label>
-                        <input
+                        <label for="f-subject" class="block text-xs font-medium text-neutral-600 mb-1">Subject</label>
+                        <input id="f-subject"
                             v-model="form.subject"
                             type="text"
                             placeholder="Notification subject line"
                             class="w-full border border-neutral-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
                         />
-                        <p v-if="form.errors.subject" class="text-xs text-red-500 mt-1">{{ form.errors.subject }}</p>
+                        <p v-if="form.errors.subject" class="text-xs text-red-700 mt-1">{{ form.errors.subject }}</p>
                     </div>
 
                     <!-- Body + variable chips -->
@@ -291,22 +291,22 @@ const submitLabel = computed(() => {
                                 </button>
                             </div>
                         </div>
-                        <textarea
+                        <textarea aria-label="Message"
                             ref="bodyRef"
                             v-model="form.body"
                             rows="8"
                             placeholder="Write your message here. Use the variable chips above to personalise."
                             class="w-full border border-neutral-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400 resize-none"
                         />
-                        <p v-if="form.errors.body" class="text-xs text-red-500 mt-1">{{ form.errors.body }}</p>
+                        <p v-if="form.errors.body" class="text-xs text-red-700 mt-1">{{ form.errors.body }}</p>
                     </div>
 
                     <!-- Schedule field (optional) -->
                     <div>
-                        <label class="block text-xs font-medium text-neutral-600 mb-1">
+                        <label for="f-scheduled-at" class="block text-xs font-medium text-neutral-600 mb-1">
                             <Calendar class="w-3.5 h-3.5 inline mr-1" />Schedule For (optional)
                         </label>
-                        <input
+                        <input id="f-scheduled-at"
                             v-model="form.scheduled_at"
                             type="datetime-local"
                             class="w-full border border-neutral-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400"
@@ -338,7 +338,7 @@ const submitLabel = computed(() => {
                         </AppButton>
                     </div>
 
-                    <p v-if="form.errors.action" class="text-xs text-red-500">{{ form.errors.action }}</p>
+                    <p v-if="form.errors.action" class="text-xs text-red-700">{{ form.errors.action }}</p>
                 </div>
             </div>
         </div>

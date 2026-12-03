@@ -178,7 +178,7 @@ const showGroups = computed(() => store.hasResults && !store.loading)
                         <div class="flex items-center gap-2.5 px-4 py-3.5 border-b border-neutral-100">
                             <Search class="w-4 h-4 text-neutral-400 shrink-0" />
 
-                            <input
+                            <input aria-label="Search members, events, tasks"
                                 ref="inputRef"
                                 :value="store.query"
                                 type="text"
@@ -196,7 +196,7 @@ const showGroups = computed(() => store.hasResults && !store.loading)
                             />
 
                             <!-- Clear button -->
-                            <button
+                            <button aria-label="Clear search"
                                 v-else-if="store.query"
                                 type="button"
                                 class="w-5 h-5 rounded flex items-center justify-center hover:bg-neutral-100 transition-colors shrink-0"

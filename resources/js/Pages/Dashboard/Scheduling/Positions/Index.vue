@@ -111,10 +111,10 @@ function deletePosition(pos: ServingPosition) {
                             </p>
                             <p v-if="pos.description" class="text-xs text-neutral-500">{{ pos.description }}</p>
                         </div>
-                        <button @click="openEdit(pos)" class="rounded p-1 text-neutral-500 hover:text-brand-600">
+                        <button :aria-label="`Edit ${pos.name}`" @click="openEdit(pos)" class="rounded p-1 text-neutral-500 hover:text-brand-600">
                             <Pencil class="h-3.5 w-3.5" />
                         </button>
-                        <button @click="deletePosition(pos)" class="rounded p-1 text-neutral-500 hover:text-red-500">
+                        <button :aria-label="`Delete ${pos.name}`" @click="deletePosition(pos)" class="rounded p-1 text-neutral-500 hover:text-red-500">
                             <Trash2 class="h-3.5 w-3.5" />
                         </button>
                     </li>
@@ -135,14 +135,14 @@ function deletePosition(pos: ServingPosition) {
                 <div class="w-full max-w-md rounded-xl bg-white shadow-2xl">
                     <div class="flex items-center justify-between border-b border-neutral-100 px-5 py-4">
                         <h2 class="font-semibold text-neutral-900">{{ editingId ? 'Edit Position' : 'New Position' }}</h2>
-                        <button @click="showForm = false" class="text-neutral-500 hover:text-neutral-600">
+                        <button aria-label="Close" @click="showForm = false" class="text-neutral-500 hover:text-neutral-600">
                             <X class="h-5 w-5" />
                         </button>
                     </div>
                     <form @submit.prevent="submitForm" class="space-y-4 px-5 py-4">
                         <div>
-                            <label class="mb-1 block text-sm font-medium text-neutral-700">Department</label>
-                            <select
+                            <label for="f-department-id" class="mb-1 block text-sm font-medium text-neutral-700">Department</label>
+                            <select id="f-department-id"
                                 v-model="form.department_id"
                                 required
                                 class="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"
@@ -151,11 +151,11 @@ function deletePosition(pos: ServingPosition) {
                                 <option :value="null" disabled>Select department…</option>
                                 <option v-for="d in departments" :key="d.id" :value="d.id">{{ d.name }}</option>
                             </select>
-                            <p v-if="form.errors.department_id" class="mt-1 text-xs text-red-500">{{ form.errors.department_id }}</p>
+                            <p v-if="form.errors.department_id" class="mt-1 text-xs text-red-700">{{ form.errors.department_id }}</p>
                         </div>
                         <div>
-                            <label class="mb-1 block text-sm font-medium text-neutral-700">Position Name</label>
-                            <input
+                            <label for="f-name" class="mb-1 block text-sm font-medium text-neutral-700">Position Name</label>
+                            <input id="f-name"
                                 v-model="form.name"
                                 type="text"
                                 placeholder="Camera Operator"
@@ -163,11 +163,11 @@ function deletePosition(pos: ServingPosition) {
                                 class="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"
                                 :class="{ 'border-red-400': form.errors.name }"
                             />
-                            <p v-if="form.errors.name" class="mt-1 text-xs text-red-500">{{ form.errors.name }}</p>
+                            <p v-if="form.errors.name" class="mt-1 text-xs text-red-700">{{ form.errors.name }}</p>
                         </div>
                         <div>
-                            <label class="mb-1 block text-sm font-medium text-neutral-700">Description</label>
-                            <textarea
+                            <label for="f-description" class="mb-1 block text-sm font-medium text-neutral-700">Description</label>
+                            <textarea id="f-description"
                                 v-model="form.description"
                                 rows="2"
                                 class="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"

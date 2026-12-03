@@ -95,12 +95,12 @@ function connect() {
                     <form @submit.prevent="connect" class="space-y-4">
                         <!-- Channel input -->
                         <div>
-                            <label class="block text-xs font-semibold text-neutral-600 mb-1.5">
+                            <label for="f-channel-input" class="block text-xs font-semibold text-neutral-600 mb-1.5">
                                 Channel URL or ID
                             </label>
                             <div class="relative">
                                 <Link2 class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400 pointer-events-none" />
-                                <input
+                                <input id="f-channel-input"
                                     v-model="form.channel_input"
                                     type="text"
                                     placeholder="https://youtube.com/@YourChurch"
@@ -110,7 +110,7 @@ function connect() {
                             </div>
                             <p
                                 v-if="form.errors.channel_input"
-                                class="mt-1 text-xs text-rose-600 flex items-center gap-1"
+                                class="mt-1 text-xs text-rose-700 flex items-center gap-1"
                             >
                                 <AlertCircle class="w-3 h-3 shrink-0" />
                                 {{ form.errors.channel_input }}
@@ -122,8 +122,8 @@ function connect() {
 
                         <!-- Provider select (YouTube only for now) -->
                         <div>
-                            <label class="block text-xs font-semibold text-neutral-600 mb-1.5">Provider</label>
-                            <select
+                            <label for="f-provider" class="block text-xs font-semibold text-neutral-600 mb-1.5">Provider</label>
+                            <select id="f-provider"
                                 v-model="form.provider"
                                 class="w-full h-10 pl-3 pr-8 text-sm border border-neutral-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand-500"
                             >
@@ -144,10 +144,10 @@ function connect() {
                         <template v-if="showAdvanced">
                             <!-- Sync frequency -->
                             <div>
-                                <label class="block text-xs font-semibold text-neutral-600 mb-1.5">
+                                <label for="f-sync-frequency-hours" class="block text-xs font-semibold text-neutral-600 mb-1.5">
                                     Sync every (hours)
                                 </label>
-                                <input
+                                <input id="f-sync-frequency-hours"
                                     v-model.number="form.sync_frequency_hours"
                                     type="number"
                                     min="1"
@@ -158,10 +158,10 @@ function connect() {
 
                             <!-- Custom API key -->
                             <div>
-                                <label class="block text-xs font-semibold text-neutral-600 mb-1.5">
+                                <label for="f-custom-api-key" class="block text-xs font-semibold text-neutral-600 mb-1.5">
                                     Custom API key <span class="font-normal text-neutral-500">(optional)</span>
                                 </label>
-                                <input
+                                <input id="f-custom-api-key"
                                     v-model="form.custom_api_key"
                                     type="password"
                                     autocomplete="off"

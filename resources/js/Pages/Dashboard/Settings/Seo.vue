@@ -89,8 +89,8 @@ const robotsOptions = [
                         </p>
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-neutral-700 mb-1.5">Meta description</label>
-                        <textarea
+                        <label for="f-meta-description" class="block text-sm font-medium text-neutral-700 mb-1.5">Meta description</label>
+                        <textarea id="f-meta-description"
                             v-model="form.meta_description"
                             rows="3"
                             maxlength="200"
@@ -99,7 +99,7 @@ const robotsOptions = [
                             :class="{ 'border-rose-400': form.errors.meta_description }"
                         />
                         <div class="flex items-center justify-between mt-1">
-                            <p v-if="form.errors.meta_description" class="text-xs text-rose-500">{{ form.errors.meta_description }}</p>
+                            <p v-if="form.errors.meta_description" class="text-xs text-rose-700">{{ form.errors.meta_description }}</p>
                             <span v-else />
                             <p class="text-xs text-neutral-500">{{ form.meta_description.length }}/200</p>
                         </div>
@@ -150,7 +150,7 @@ const robotsOptions = [
                             >
                                 {{ ogForm.processing ? 'Uploading…' : (ogPreviewUrl ? 'Replace image' : 'Upload image') }}
                             </AppButton>
-                            <p v-if="ogForm.errors.og_image" class="text-xs text-rose-500">{{ ogForm.errors.og_image }}</p>
+                            <p v-if="ogForm.errors.og_image" class="text-xs text-rose-700">{{ ogForm.errors.og_image }}</p>
                             <p class="text-xs text-neutral-500 leading-relaxed">PNG, JPG or WebP · max 5 MB</p>
                         </div>
                     </div>

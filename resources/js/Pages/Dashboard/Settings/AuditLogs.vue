@@ -62,7 +62,7 @@ function actionColor(action: string): string {
                 </p>
             </div>
             <!-- Search -->
-            <input
+            <input aria-label="Filter by action or actor"
                 v-model="search"
                 type="search"
                 placeholder="Filter by action or actor…"

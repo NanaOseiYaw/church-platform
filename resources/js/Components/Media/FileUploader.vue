@@ -138,7 +138,7 @@ function removeFromQueue(id: string) {
                     <p class="text-xs font-medium text-neutral-800 truncate">{{ item.name }}</p>
                     <p
                         v-if="item.status === 'error'"
-                        class="text-xs text-rose-500 mt-0.5"
+                        class="text-xs text-rose-700 mt-0.5"
                     >{{ item.errorMessage }}</p>
                     <template v-else>
                         <p class="text-xs text-neutral-500">{{ humanSize(item.size) }}</p>
@@ -153,7 +153,7 @@ function removeFromQueue(id: string) {
                 </div>
 
                 <!-- Dismiss -->
-                <button
+                <button aria-label="Remove from list"
                     v-if="item.status === 'done' || item.status === 'error'"
                     type="button"
                     class="shrink-0 p-1 rounded text-neutral-500 hover:text-neutral-700 hover:bg-neutral-100 transition-colors"

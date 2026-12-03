@@ -233,7 +233,7 @@ const typeLabels: Record<string, string> = {
             <span class="text-xs font-semibold text-neutral-500 uppercase tracking-wider">Filter analytics:</span>
 
             <!-- Date range -->
-            <select
+            <select aria-label="Date range"
                 v-model="dateRange"
                 class="h-8 pl-3 pr-8 text-sm border border-neutral-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand-500"
             >
@@ -243,7 +243,7 @@ const typeLabels: Record<string, string> = {
             </select>
 
             <!-- Department -->
-            <select
+            <select aria-label="Department"
                 v-model="deptId"
                 class="h-8 pl-3 pr-8 text-sm border border-neutral-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand-500"
             >

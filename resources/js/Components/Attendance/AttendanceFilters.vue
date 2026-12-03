@@ -46,8 +46,8 @@ const hasFilters = Object.values(props.filters).some(Boolean)
         <div class="flex flex-wrap items-end gap-3">
             <!-- Type -->
             <div class="flex-1 min-w-32">
-                <label class="block text-xs font-medium text-neutral-500 mb-1">Type</label>
-                <select
+                <label for="f-type" class="block text-xs font-medium text-neutral-500 mb-1">Type</label>
+                <select id="f-type"
                     v-model="local.type"
                     class="w-full text-sm border border-neutral-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-brand-500"
                     @change="apply"
@@ -64,8 +64,8 @@ const hasFilters = Object.values(props.filters).some(Boolean)
 
             <!-- Status -->
             <div class="flex-1 min-w-32">
-                <label class="block text-xs font-medium text-neutral-500 mb-1">Status</label>
-                <select
+                <label for="f-status" class="block text-xs font-medium text-neutral-500 mb-1">Status</label>
+                <select id="f-status"
                     v-model="local.status"
                     class="w-full text-sm border border-neutral-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-brand-500"
                     @change="apply"
@@ -80,8 +80,8 @@ const hasFilters = Object.values(props.filters).some(Boolean)
 
             <!-- Department -->
             <div class="flex-1 min-w-40">
-                <label class="block text-xs font-medium text-neutral-500 mb-1">Department</label>
-                <select
+                <label for="f-department-id" class="block text-xs font-medium text-neutral-500 mb-1">Department</label>
+                <select id="f-department-id"
                     v-model="local.department_id"
                     class="w-full text-sm border border-neutral-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-brand-500"
                     @change="apply"
@@ -97,8 +97,8 @@ const hasFilters = Object.values(props.filters).some(Boolean)
 
             <!-- Date from -->
             <div class="flex-1 min-w-36">
-                <label class="block text-xs font-medium text-neutral-500 mb-1">From</label>
-                <input
+                <label for="f-from" class="block text-xs font-medium text-neutral-500 mb-1">From</label>
+                <input id="f-from"
                     v-model="local.from"
                     type="date"
                     class="w-full text-sm border border-neutral-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-brand-500"
@@ -108,8 +108,8 @@ const hasFilters = Object.values(props.filters).some(Boolean)
 
             <!-- Date to -->
             <div class="flex-1 min-w-36">
-                <label class="block text-xs font-medium text-neutral-500 mb-1">To</label>
-                <input
+                <label for="f-to" class="block text-xs font-medium text-neutral-500 mb-1">To</label>
+                <input id="f-to"
                     v-model="local.to"
                     type="date"
                     class="w-full text-sm border border-neutral-200 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-brand-500"

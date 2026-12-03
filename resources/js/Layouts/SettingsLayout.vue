@@ -144,6 +144,7 @@ const breadcrumbs = computed(() => [
                         v-for="item in group.items"
                         :key="item.key"
                         :href="item.href"
+                        :aria-current="item.key === section ? 'page' : undefined"
                         :class="[
                             'flex items-center gap-1.5 px-3 py-2.5 text-sm font-medium whitespace-nowrap border-b-2 -mb-px transition-all duration-150 shrink-0',
                             item.key === section

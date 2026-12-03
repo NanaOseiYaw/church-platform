@@ -115,7 +115,7 @@ async function deleteFile(file: FileAttachment) {
 
             <!-- Type filter pills -->
             <div class="flex items-center gap-1.5 flex-wrap">
-                <button
+                <button :aria-pressed="activeType === tab.key"
                     v-for="tab in tabs"
                     :key="tab.key"
                     type="button"
@@ -148,7 +148,7 @@ async function deleteFile(file: FileAttachment) {
             <!-- Search -->
             <div class="relative w-full sm:w-56">
                 <Search class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400 pointer-events-none" />
-                <input
+                <input aria-label="Search files"
                     v-model="search"
                     type="search"
                     placeholder="Search files…"

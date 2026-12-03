@@ -95,7 +95,7 @@ const strength = computed(() => passwordStrength(props.form.admin_password))
                     :class="errors.admin_password ? 'border-rose-400 bg-rose-50' : 'border-neutral-200 bg-white'"
                     @input="form.admin_password = ($event.target as HTMLInputElement).value"
                 />
-                <button
+                <button :aria-label="showPassword ? 'Hide password' : 'Show password'"
                     type="button"
                     class="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 text-neutral-500 hover:text-neutral-600 transition-colors"
                     @click="showPassword = !showPassword"
@@ -106,7 +106,7 @@ const strength = computed(() => passwordStrength(props.form.admin_password))
             </div>
 
             <!-- Error -->
-            <p v-if="errors.admin_password" class="text-xs text-rose-500 mt-1.5">{{ errors.admin_password }}</p>
+            <p v-if="errors.admin_password" class="text-xs text-rose-700 mt-1.5">{{ errors.admin_password }}</p>
 
             <!-- Strength meter -->
             <div v-if="form.admin_password.length > 0" class="mt-2 space-y-1">
@@ -146,7 +146,7 @@ const strength = computed(() => passwordStrength(props.form.admin_password))
                     :class="errors.admin_password_confirmation ? 'border-rose-400 bg-rose-50' : 'border-neutral-200 bg-white'"
                     @input="form.admin_password_confirmation = ($event.target as HTMLInputElement).value"
                 />
-                <button
+                <button :aria-label="showPasswordConfirm ? 'Hide password' : 'Show password'"
                     type="button"
                     class="absolute right-2.5 top-1/2 -translate-y-1/2 p-0.5 text-neutral-500 hover:text-neutral-600 transition-colors"
                     @click="showPasswordConfirm = !showPasswordConfirm"
@@ -157,7 +157,7 @@ const strength = computed(() => passwordStrength(props.form.admin_password))
             </div>
 
             <!-- Error -->
-            <p v-if="errors.admin_password_confirmation" class="text-xs text-rose-500 mt-1.5">
+            <p v-if="errors.admin_password_confirmation" class="text-xs text-rose-700 mt-1.5">
                 {{ errors.admin_password_confirmation }}
             </p>
 

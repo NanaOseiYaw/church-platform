@@ -97,13 +97,13 @@ function submit() {
                     />
 
                     <div>
-                        <label class="block text-xs font-medium text-neutral-700 mb-1.5">Description</label>
-                        <textarea
+                        <label for="f-description" class="block text-xs font-medium text-neutral-700 mb-1.5">Description</label>
+                        <textarea id="f-description"
                             v-model="form.description"
                             rows="3"
                             class="w-full px-3 py-2 text-sm border border-neutral-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-400 placeholder:text-neutral-500 resize-none transition"
                         />
-                        <p v-if="form.errors.description" class="mt-1 text-xs text-rose-500">{{ form.errors.description }}</p>
+                        <p v-if="form.errors.description" class="mt-1 text-xs text-rose-700">{{ form.errors.description }}</p>
                     </div>
 
                     <CoverImageField
@@ -128,9 +128,9 @@ function submit() {
                             />
                         </div>
                         <div class="w-32">
-                            <label class="block text-xs font-medium text-neutral-700 mb-1.5">Brand color</label>
+                            <label for="f-color" class="block text-xs font-medium text-neutral-700 mb-1.5">Brand color</label>
                             <div class="flex items-center gap-2">
-                                <input
+                                <input id="f-color"
                                     type="color"
                                     v-model="form.color"
                                     class="w-10 h-9 rounded-lg border border-neutral-200 cursor-pointer p-0.5"
@@ -185,7 +185,7 @@ function submit() {
                                 </div>
                             </label>
                         </div>
-                        <p v-if="form.errors.visibility" class="mt-1 text-xs text-rose-500">{{ form.errors.visibility }}</p>
+                        <p v-if="form.errors.visibility" class="mt-1 text-xs text-rose-700">{{ form.errors.visibility }}</p>
                     </div>
 
                     <label class="flex items-center gap-2.5 cursor-pointer">

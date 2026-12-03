@@ -54,7 +54,8 @@ class CommunicationController extends Controller
             ->with('creator:id,name,avatar')
             ->orderByDesc('sent_at')
             ->limit(10)
-            ->get(['id', 'title', 'status', 'audience_type', 'recipient_count', 'delivered_count', 'failed_count', 'sent_at', 'created_by']);
+            ->get(['id', 'title', 'status', 'audience_type', 'recipient_count', 'delivered_count', 'failed_count', 'sent_at', 'created_by'])
+            ->append('status_label');
 
         return Inertia::render('Dashboard/Communication/Dashboard', [
             'stats' => [

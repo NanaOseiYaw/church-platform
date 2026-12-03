@@ -53,6 +53,7 @@ onUnmounted(() => document.removeEventListener('keydown', onKey))
                         v-if="open"
                         :class="['relative w-full bg-white rounded-2xl shadow-2xl flex flex-col max-h-[90vh]', widths[size]]"
                         role="dialog"
+                        aria-modal="true"
                         :aria-label="title"
                     >
                         <!-- Header -->

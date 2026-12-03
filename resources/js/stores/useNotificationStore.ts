@@ -7,17 +7,23 @@ export interface AppNotification {
     title: string
     message?: string
     duration?: number  // ms, 0 = persistent
+    link?: { label: string; href: string }  // opens in a new tab
 }
 
 export const useNotificationStore = defineStore('notifications', () => {
     const toasts = ref<AppNotification[]>([])
 
     function push(n: Omit<AppNotification, 'id'>) {
-        const id = crypto.randomUUID()
-        toasts.value.push({ id, duration: 4000, ...n })
+        // Same problem again (e.g. Save pressed three times offline): one toast, not a stack.
+        toasts.value = toasts.value.filter(t => !(t.type === n.type && t.title === n.title && t.message === n.message))
 
-        if (n.duration !== 0) {
-            setTimeout(() => dismiss(id), n.duration ?? 4000)
+        const id = crypto.randomUUID()
+        // Errors stay longer: they have to be read, not just noticed.
+        const duration = n.duration ?? (n.type === 'error' ? 10000 : 4000)
+        toasts.value.push({ ...n, id, duration })
+
+        if (duration !== 0) {
+            setTimeout(() => dismiss(id), duration)
         }
     }
 

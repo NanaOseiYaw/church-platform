@@ -57,7 +57,7 @@ function deleteBroadcast() {
 
             <!-- Back + header -->
             <div class="flex items-center gap-4">
-                <Link href="/dashboard/communication/broadcasts" class="p-2 text-neutral-500 hover:text-neutral-700 rounded-lg hover:bg-neutral-100 transition">
+                <Link aria-label="Back to messages" href="/dashboard/communication/broadcasts" class="p-2 text-neutral-500 hover:text-neutral-700 rounded-lg hover:bg-neutral-100 transition">
                     <ArrowLeft class="w-5 h-5" />
                 </Link>
                 <div class="flex-1">
@@ -73,7 +73,7 @@ function deleteBroadcast() {
                 >
                     <Pencil class="w-4 h-4" /> Edit
                 </AppButton>
-                <AppButton
+                <AppButton aria-label="Delete this message"
                     v-if="canDelete"
                     square
                     size="sm"
@@ -118,7 +118,7 @@ function deleteBroadcast() {
                 <div class="px-4 py-3 border-b border-neutral-100 flex items-center justify-between">
                     <h2 class="text-sm font-semibold text-neutral-700">Recipients</h2>
                     <div class="flex gap-2">
-                        <AppButton
+                        <AppButton :aria-pressed="(filters.status ?? '') === s"
                             v-for="s in ['', 'sent', 'failed', 'pending']"
                             :key="s"
                             size="xs"

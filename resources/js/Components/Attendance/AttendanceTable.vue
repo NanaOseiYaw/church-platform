@@ -85,7 +85,7 @@ const unmarkedCount = computed(() => props.modelValue.filter(r => r.status === n
             <!-- Search -->
             <div class="relative flex-1 min-w-48">
                 <Search class="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-neutral-400 pointer-events-none" />
-                <input
+                <input aria-label="Search members"
                     v-model="search"
                     type="text"
                     placeholder="Search members…"

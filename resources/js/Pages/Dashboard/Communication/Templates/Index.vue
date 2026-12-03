@@ -100,10 +100,10 @@ function deleteTemplate(t: BroadcastTemplate) {
                             <p class="text-xs text-neutral-500 truncate">{{ t.subject }}</p>
                         </div>
                         <div v-if="canManage" class="flex gap-1 shrink-0">
-                            <AppButton square size="sm" variant="ghost" @click="openEdit(t)">
+                            <AppButton :aria-label="`Edit ${t.name}`" square size="sm" variant="ghost" @click="openEdit(t)">
                                 <Pencil class="w-3.5 h-3.5" />
                             </AppButton>
-                            <AppButton
+                            <AppButton :aria-label="`Delete ${t.name}`"
                                 square
                                 size="sm"
                                 variant="ghost"

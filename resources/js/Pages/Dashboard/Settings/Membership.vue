@@ -79,7 +79,7 @@ const toggles: ToggleRow[] = [
                         <p class="text-sm font-medium text-neutral-900">{{ toggle.label }}</p>
                         <p class="text-xs text-neutral-500 mt-0.5">{{ toggle.description }}</p>
                     </div>
-                    <button
+                    <button :aria-label="toggle.label"
                         type="button"
                         role="switch"
                         :aria-checked="(form[toggle.key] as boolean)"

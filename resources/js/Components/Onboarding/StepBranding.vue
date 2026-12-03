@@ -161,12 +161,12 @@ function pickPreset(color: string) {
                 @change="onFileChange"
             />
 
-            <p v-if="errors.logo" class="text-xs text-rose-500 mt-1.5">{{ errors.logo }}</p>
+            <p v-if="errors.logo" class="text-xs text-rose-700 mt-1.5">{{ errors.logo }}</p>
         </div>
 
         <!-- Accent color -->
         <div>
-            <label class="block text-sm font-medium text-neutral-700 mb-2">
+            <label for="f-primary-color" class="block text-sm font-medium text-neutral-700 mb-2">
                 Brand color
             </label>
 
@@ -197,7 +197,7 @@ function pickPreset(color: string) {
                     title="Custom color"
                     @input="form.primary_color = ($event.target as HTMLInputElement).value"
                 />
-                <input
+                <input id="f-primary-color"
                     :value="form.primary_color"
                     type="text"
                     placeholder="#1e5aa8"

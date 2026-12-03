@@ -120,7 +120,7 @@ const hasActiveFilters = () =>
         <!-- ── Tabs ──────────────────────────────────────────────────────────── -->
         <div class="flex items-center justify-between gap-4 mb-4">
             <div class="flex gap-0.5 overflow-x-auto scrollbar-none">
-                <button
+                <button :aria-pressed="currentTab === tab.key"
                     v-for="tab in tabs"
                     :key="tab.key"
                     type="button"
@@ -153,7 +153,7 @@ const hasActiveFilters = () =>
                 <!-- Search -->
                 <div class="relative">
                     <Search class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400 pointer-events-none" />
-                    <input
+                    <input aria-label="Search tasks"
                         v-model="search"
                         type="text"
                         placeholder="Search tasks…"
@@ -162,7 +162,7 @@ const hasActiveFilters = () =>
                 </div>
 
                 <!-- Department -->
-                <select
+                <select aria-label="Filter by department"
                     v-model="deptFilter"
                     class="px-3 py-2 text-sm border border-neutral-200 rounded-lg focus:outline-none focus:border-brand-400 bg-white"
                 >
@@ -173,7 +173,7 @@ const hasActiveFilters = () =>
                 </select>
 
                 <!-- Priority -->
-                <select
+                <select aria-label="Filter by priority"
                     v-model="priority"
                     class="px-3 py-2 text-sm border border-neutral-200 rounded-lg focus:outline-none focus:border-brand-400 bg-white"
                 >

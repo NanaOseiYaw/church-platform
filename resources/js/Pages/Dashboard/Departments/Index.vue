@@ -84,7 +84,7 @@ function closeMenus() {
         <div class="mb-5">
             <div class="relative max-w-sm">
                 <Search class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400 pointer-events-none" />
-                <input
+                <input aria-label="Search workspaces"
                     v-model="searchQuery"
                     @input="onSearch"
                     type="search"
@@ -150,8 +150,8 @@ function closeMenus() {
 
                             <!-- Context menu -->
                             <div v-if="auth.can('departments.edit') || auth.can('departments.delete')" class="relative shrink-0" @click.stop>
-                                <button
-                                    class="p-1.5 rounded-lg hover:bg-neutral-100 text-neutral-500 group-hover:text-neutral-400 hover:text-neutral-600 transition-colors"
+                                <button :aria-label="`Options for ${dept.name}`"
+                                    class="p-1.5 rounded-lg hover:bg-neutral-100 text-neutral-500 group-hover:text-neutral-700 hover:text-neutral-600 transition-colors"
                                     @click="toggleMenu(dept.id)"
                                 >
                                     <MoreHorizontal class="w-4 h-4" />
