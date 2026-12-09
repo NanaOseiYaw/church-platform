@@ -168,9 +168,9 @@ onUnmounted(() => {
                     v-if="church.logo"
                     :src="church.logo"
                     :alt="church.name"
-                    class="w-8 h-8 rounded-lg object-contain bg-white/10 border border-white/20 shrink-0"
+                    class="w-8 h-8 object-contain shrink-0"
                 />
-                <div v-else class="w-8 h-8 rounded-lg bg-white/20 border border-white/25 flex items-center justify-center shrink-0">
+                <div v-else class="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
                     <span class="text-white text-xs font-bold tracking-tight">{{ tenant.churchInitials }}</span>
                 </div>
                 <span class="font-semibold text-sm text-white tracking-tight">{{ church.name }}</span>
