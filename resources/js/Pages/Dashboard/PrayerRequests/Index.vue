@@ -91,7 +91,7 @@ const FILTER_TABS = [
                 v-for="tab in FILTER_TABS"
                 :key="tab.value"
                 :href="`/dashboard/prayer-requests${tab.value ? '?filter=' + tab.value : ''}`"
-                class="px-4 py-2 text-sm font-medium rounded-t-lg border-b-2 -mb-px transition-colors"
+                class="px-4 py-2 text-sm font-medium border-b-2 -mb-px transition-colors"
                 :class="(filters.filter ?? '') === tab.value
                     ? 'border-brand-600 text-brand-600'
                     : 'border-transparent text-neutral-500 hover:text-neutral-800'"
