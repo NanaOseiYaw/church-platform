@@ -71,12 +71,12 @@ const { church } = useChurch()
                 <div
                     v-for="image in images"
                     :key="image.id"
-                    class="break-inside-avoid rounded-2xl overflow-hidden border border-neutral-100 bg-white shadow-sm hover:shadow-elevated transition-all duration-300 group cursor-pointer"
+                    class="break-inside-avoid rounded-2xl overflow-hidden border border-neutral-100 bg-white shadow-sm"
                 >
                     <img
                         :src="image.url"
                         :alt="image.title ?? 'Church gallery photo'"
-                        class="w-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        class="w-full object-cover"
                         loading="lazy"
                     />
                     <div v-if="image.title || image.caption" class="px-4 py-3">

@@ -117,10 +117,9 @@ const { church } = useChurch()
                 <div class="absolute left-[7px] top-2 bottom-2 w-px bg-neutral-200" aria-hidden="true"></div>
 
                 <li
-                    v-for="(m, i) in milestones"
+                    v-for="m in milestones"
                     :key="`${m.year}-${m.title}`"
-                    class="relative pl-10 pb-10 last:pb-0 reveal"
-                    :class="`reveal-delay-${Math.min(i + 1, 4)}`"
+                    class="relative pl-10 pb-10 last:pb-0"
                 >
                     <span
                         class="absolute left-0 top-1.5 w-[15px] h-[15px] rounded-full border-2 border-white bg-brand-600 shadow-sm"

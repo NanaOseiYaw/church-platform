@@ -16,7 +16,7 @@ const href = `/sermons/${props.sermon.slug ?? props.sermon.id}`
 <template>
     <a
         :href="href"
-        class="group block bg-white border border-neutral-100 rounded-2xl overflow-hidden hover:shadow-elevated hover:-translate-y-1 transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
+        class="group block bg-white border border-neutral-100 rounded-2xl overflow-hidden hover:border-brand-300 transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
     >
         <!-- Thumbnail — 16/9 cinematic -->
         <div class="relative aspect-video bg-neutral-950 overflow-hidden">
@@ -26,7 +26,7 @@ const href = `/sermons/${props.sermon.slug ?? props.sermon.id}`
                 alt=""
                 loading="lazy"
                 decoding="async"
-                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                class="w-full h-full object-cover"
             />
             <!-- No thumbnail: textured dark panel -->
             <div v-else class="absolute inset-0 bg-gradient-to-br from-neutral-800 to-neutral-950">
@@ -40,7 +40,7 @@ const href = `/sermons/${props.sermon.slug ?? props.sermon.id}`
 
             <!-- Play button — centered -->
             <div class="absolute inset-0 flex items-center justify-center" aria-hidden="true">
-                <div :class="featured ? 'w-16 h-16 md:w-20 md:h-20' : 'w-14 h-14'" class="rounded-full bg-white/15 border border-white/25 backdrop-blur-sm flex items-center justify-center group-hover:bg-white/25 group-hover:scale-110 group-hover:border-white/40 transition-all duration-300">
+                <div :class="featured ? 'w-16 h-16 md:w-20 md:h-20' : 'w-14 h-14'" class="rounded-full bg-white/15 border border-white/25 backdrop-blur-sm flex items-center justify-center group-hover:bg-white/25 group-hover:border-white/40 transition-colors duration-150">
                     <Play class="w-6 h-6 text-white fill-white ml-0.5" />
                 </div>
             </div>

@@ -10,7 +10,7 @@
         html, body { height: 100%; }
 
         body {
-            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-family: 'Helvetica Neue', Helvetica, Arial, ui-sans-serif, sans-serif;
             background-color: #ffffff;
             color: #171717;
             -webkit-font-smoothing: antialiased;

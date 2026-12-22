@@ -42,7 +42,7 @@ const categoryColors: Record<string, any> = {
                 <button
                     v-for="cat in categories"
                     :key="cat"
-                    class="px-4 py-2 text-sm font-medium rounded-full border transition-all duration-150"
+                    class="px-4 py-2 text-sm font-medium rounded-full border transition-colors duration-150"
                     :class="activeCategory === cat
                         ? 'bg-neutral-900 text-white border-neutral-900'
                         : 'bg-white text-neutral-600 border-neutral-200 hover:border-neutral-300 hover:bg-neutral-50'"
@@ -55,10 +55,9 @@ const categoryColors: Record<string, any> = {
             <!-- Announcement list -->
             <div class="space-y-4">
                 <article
-                    v-for="(ann, i) in filtered"
+                    v-for="ann in filtered"
                     :key="ann.id"
-                    class="group bg-white border border-neutral-100 rounded-2xl p-6 md:p-7 hover:shadow-elevated hover:-translate-y-0.5 transition-all duration-300 reveal"
-                    :class="`reveal-delay-${Math.min(i + 1, 4)}`"
+                    class="bg-white border border-neutral-100 rounded-2xl p-6 md:p-7"
                 >
                     <div :class="ann.image ? 'flex flex-col sm:flex-row gap-5' : ''">
                     <!--
@@ -89,7 +88,7 @@ const categoryColors: Record<string, any> = {
                         </div>
                         <span class="text-xs text-neutral-500 shrink-0">{{ ann.date }}</span>
                     </div>
-                    <h2 class="text-base font-semibold text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors duration-200">
+                    <h2 class="text-base font-semibold text-neutral-900 mb-2">
                         {{ ann.title }}
                     </h2>
                     <p v-if="ann.excerpt" class="text-sm text-neutral-500 leading-relaxed">

@@ -48,6 +48,8 @@ class Ministries
             'slug'      => 'youth',
             'name'      => 'Youth Ministry & PENSA',
             'shortName' => 'PENSA',
+            'slogan'    => 'Arise and shine!', // "Youth! Arise & Shine!", pentecost.ca/youth-pensa-ministry
+            'ages'      => '13–30', // confirmed by the church, 2026-12-22
             'icon'      => 'zap',
             'summary'   => 'Reaching young people and students, and helping them grow into Christ-centred leaders.',
             'meets'     => null,

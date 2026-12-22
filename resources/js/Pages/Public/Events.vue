@@ -39,7 +39,7 @@ const filtered = computed(() =>
                 <button
                     v-for="cat in categories"
                     :key="cat"
-                    class="px-4 py-2 text-sm font-medium rounded-full border transition-all duration-150"
+                    class="px-4 py-2 text-sm font-medium rounded-full border transition-colors duration-150"
                     :class="activeCategory === cat
                         ? 'bg-neutral-900 text-white border-neutral-900'
                         : 'bg-white text-neutral-600 border-neutral-200 hover:border-neutral-300 hover:bg-neutral-50'"
@@ -52,11 +52,10 @@ const filtered = computed(() =>
             <!-- Grid -->
             <div v-if="filtered.length" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 <EventCard
-                    v-for="(event, i) in filtered"
+                    v-for="event in filtered"
                     :key="event.id"
                     :event="event"
-                    class="reveal"
-                    :class="`reveal-delay-${Math.min(i + 1, 4)}`"
+                   
                 />
             </div>
 

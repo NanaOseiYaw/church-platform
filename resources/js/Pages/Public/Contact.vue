@@ -66,7 +66,7 @@ function submit() {
             <div class="grid lg:grid-cols-5 gap-12">
 
                 <!-- Contact info sidebar -->
-                <div class="lg:col-span-2 space-y-8 reveal">
+                <div class="lg:col-span-2 space-y-8">
 
                     <!-- Contact details -->
                     <div>
@@ -129,7 +129,7 @@ function submit() {
                 </div>
 
                 <!-- Contact form -->
-                <div class="lg:col-span-3 reveal reveal-delay-2">
+                <div class="lg:col-span-3">
                     <div class="bg-white border border-neutral-100 rounded-2xl shadow-card p-8">
                         <h2 class="text-lg font-semibold text-neutral-900 mb-6">Send us a message</h2>
 

@@ -89,10 +89,10 @@ function alt(post: InstagramPost): string {
                         height="640"
                         loading="lazy"
                         decoding="async"
-                        class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"
+                        class="h-full w-full object-cover"
                         @error="hide(post.id)"
                     />
-                    <span class="pointer-events-none absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/15" aria-hidden="true"></span>
+                    <span class="pointer-events-none absolute inset-0 bg-black/0 transition-colors duration-150 group-hover:bg-black/15" aria-hidden="true"></span>
 
                     <!-- Type marks: small, white, in the corner — and spoken for screen readers. -->
                     <span v-if="post.type === 'carousel'" class="absolute right-1.5 top-1.5 sm:right-2 sm:top-2">

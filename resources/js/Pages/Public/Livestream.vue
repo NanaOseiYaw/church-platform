@@ -89,16 +89,15 @@ const props = defineProps<{
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 <article
-                    v-for="(stream, i) in pastStreams"
+                    v-for="stream in pastStreams"
                     :key="stream.id"
-                    class="group bg-white border border-neutral-100 rounded-2xl overflow-hidden hover:shadow-elevated hover:-translate-y-1 transition-all duration-300 reveal"
-                    :class="`reveal-delay-${i + 1}`"
+                    class="bg-white border border-neutral-100 rounded-2xl overflow-hidden"
                 >
                     <div class="relative aspect-video bg-neutral-900 overflow-hidden">
                         <img v-if="stream.thumbnail" :src="stream.thumbnail" :alt="stream.title"
-                            class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" />
+                            class="w-full h-full object-cover" />
                         <div v-else class="absolute inset-0 bg-gradient-to-br from-neutral-800 to-neutral-950 flex items-center justify-center">
-                            <Play class="w-8 h-8 text-white/20 group-hover:text-white/40 transition-colors" />
+                            <Play class="w-8 h-8 text-white/20" />
                         </div>
                         <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
                         <div class="absolute bottom-2.5 right-2.5">
@@ -106,7 +105,7 @@ const props = defineProps<{
                         </div>
                     </div>
                     <div class="p-4">
-                        <h3 class="font-semibold text-sm text-neutral-900 group-hover:text-brand-600 transition-colors mb-1">{{ stream.title }}</h3>
+                        <h3 class="font-semibold text-sm text-neutral-900 mb-1">{{ stream.title }}</h3>
                         <p class="text-xs text-neutral-500">{{ stream.date }}</p>
                     </div>
                 </article>

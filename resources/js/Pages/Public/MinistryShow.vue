@@ -65,7 +65,7 @@ const askHref = computed(() => `/contact?subject=${encodeURIComponent(`About the
                              visit section; an Inertia visit resets the scroll to the top. -->
                         <a
                             href="/#plan-your-visit"
-                            class="inline-flex items-center justify-center gap-2 rounded-lg border border-neutral-200 bg-white px-7 py-3.5 text-base font-medium text-neutral-700 transition-all duration-200 hover:border-neutral-300 hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+                            class="inline-flex items-center justify-center gap-2 rounded-lg border border-neutral-200 bg-white px-7 py-3.5 text-base font-medium text-neutral-700 transition-colors duration-150 hover:border-neutral-300 hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
                         >
                             Plan your visit
                         </a>
@@ -97,7 +97,7 @@ const askHref = computed(() => `/contact?subject=${encodeURIComponent(`About the
                             <span class="block font-semibold text-neutral-900 group-hover:text-brand-700">{{ m.name }}</span>
                             <span class="mt-1 block text-sm text-neutral-600 line-clamp-2">{{ m.summary }}</span>
                         </span>
-                        <ArrowRight class="h-5 w-5 shrink-0 text-neutral-400 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-brand-700" aria-hidden="true" />
+                        <ArrowRight class="h-5 w-5 shrink-0 text-neutral-400 transition-colors duration-150 group-hover:text-brand-700" aria-hidden="true" />
                     </Link>
                 </li>
             </ul>

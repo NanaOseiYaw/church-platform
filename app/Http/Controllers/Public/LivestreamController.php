@@ -52,6 +52,9 @@ class LivestreamController extends Controller
         $bestDays   = PHP_INT_MAX;
 
         foreach ($serviceTimes as $s) {
+            // The youth meeting is not a streamed church service.
+            if (\App\Support\ServiceTimes::isYouth($s)) continue;
+
             $dow = $dayMap[strtolower($s['day'] ?? '')] ?? null;
             if ($dow === null) continue;
 

@@ -49,7 +49,7 @@ const meta = computed(() =>
             v-if="sermon.thumbnail"
             :src="sermon.thumbnail"
             alt=""
-            class="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-1000 group-hover:scale-[1.03] lg:left-[25%] lg:w-[75%] lg:object-right"
+            class="absolute inset-0 h-full w-full object-cover object-center lg:left-[25%] lg:w-[75%] lg:object-right"
         />
         <div v-else class="absolute inset-0 gradient-dark-mesh" aria-hidden="true"></div>
 
@@ -73,7 +73,7 @@ const meta = computed(() =>
                 </p>
 
                 <div class="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-                    <span class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-neutral-900 transition-colors duration-300 group-hover:bg-brand-500 group-hover:text-white">
+                    <span class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-neutral-900 transition-colors duration-150 group-hover:bg-brand-500 group-hover:text-white">
                         <Play class="h-4 w-4 fill-current" aria-hidden="true" />
                         Watch now
                     </span>

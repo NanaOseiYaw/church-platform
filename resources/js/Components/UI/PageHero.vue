@@ -81,11 +81,11 @@ const resolvedImage = computed<string | null>(() => {
             </template>
 
             <div class="relative w-full p-7 sm:p-10 lg:p-14">
-                <p v-if="eyebrow" class="mb-3 text-xs font-semibold tracking-[0.2em] uppercase text-brand-300 reveal">{{ eyebrow }}</p>
-                <h1 class="text-5xl sm:text-6xl lg:text-7xl font-display text-white leading-none reveal reveal-delay-1">
+                <p v-if="eyebrow" class="mb-3 text-xs font-semibold tracking-[0.2em] uppercase text-brand-300">{{ eyebrow }}</p>
+                <h1 class="text-5xl sm:text-6xl lg:text-7xl font-display text-white leading-none">
                     <slot name="title">{{ title }}</slot>
                 </h1>
-                <p v-if="subtitle" class="mt-4 max-w-xl text-lg leading-relaxed text-white/80 reveal reveal-delay-2">{{ subtitle }}</p>
+                <p v-if="subtitle" class="mt-4 max-w-xl text-lg leading-relaxed text-white/80">{{ subtitle }}</p>
             </div>
         </div>
     </section>
@@ -119,12 +119,12 @@ const resolvedImage = computed<string | null>(() => {
 
         <div class="relative mx-auto max-w-7xl px-6 lg:px-8" :class="paddingMap[size]">
             <!-- Eyebrow -->
-            <div v-if="eyebrow" class="flex items-center gap-3 mb-6 reveal">
+            <div v-if="eyebrow" class="flex items-center gap-3 mb-6">
                 <span class="text-xs font-semibold tracking-[0.2em] uppercase text-brand-400">{{ eyebrow }}</span>
             </div>
 
             <!-- Title slot or prop -->
-            <h1 class="text-4xl sm:text-5xl md:text-6xl font-display text-white leading-tight max-w-3xl reveal reveal-delay-1">
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-display text-white leading-tight max-w-3xl">
                 <slot name="title">{{ title }}</slot>
             </h1>
 
@@ -133,14 +133,14 @@ const resolvedImage = computed<string | null>(() => {
                  behind the scrim. -->
             <p
                 v-if="subtitle"
-                class="mt-5 text-lg max-w-xl leading-relaxed reveal reveal-delay-2"
+                class="mt-5 text-lg max-w-xl leading-relaxed"
                 :class="resolvedImage ? 'text-white/75' : 'text-white/65'"
             >
                 {{ subtitle }}
             </p>
 
             <!-- Extra slot for CTAs / tags below -->
-            <div v-if="$slots.actions" class="mt-8 reveal reveal-delay-3">
+            <div v-if="$slots.actions" class="mt-8">
                 <slot name="actions" />
             </div>
         </div>

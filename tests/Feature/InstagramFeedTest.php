@@ -42,6 +42,23 @@ class InstagramFeedTest extends TestCase
         app()->instance('church.id', $church->id);
     }
 
+    public function test_the_youth_page_shows_cached_posts_and_none_when_there_are_none(): void
+    {
+        Http::fake();
+        $props = fn () => $this->get('/ministries/youth')->assertOk()->viewData('page')['props'];
+        $this->assertSame([], $props()['instagramPosts']);
+
+        Http::fake(['graph.instagram.com/*' => Http::response($this->feedResponse($this->sampleItems()))]);
+        Cache::flush();
+        Cache::put(InstagramService::FEED_KEY, [
+            'fetched_at' => now()->getTimestamp(),
+            'posts'      => array_map(fn ($i) => ['id' => (string) $i, 'expires_at' => now()->addDay()->getTimestamp()], range(1, 10)),
+        ], 3600);
+
+        $this->assertCount(8, $props()['instagramPosts']);
+        $this->get('/ministries/youth')->assertDontSee(self::TOKEN);
+    }
+
     private function service(): InstagramService
     {
         return app(InstagramService::class);

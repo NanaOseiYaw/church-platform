@@ -71,7 +71,7 @@ function dateRange(item: { started_at: string | null; ended_at: string | null })
                     v-for="sermon in sermons"
                     :key="sermon.id"
                     :href="`/sermons/${sermon.slug}`"
-                    class="group block bg-white border border-neutral-200 rounded-2xl overflow-hidden hover:border-neutral-300 hover:shadow-md transition-all duration-200"
+                    class="group block bg-white border border-neutral-200 rounded-2xl overflow-hidden hover:border-brand-300 transition-colors duration-150"
                 >
                     <!-- Thumbnail -->
                     <div class="relative aspect-video bg-neutral-100 overflow-hidden">
@@ -80,7 +80,7 @@ function dateRange(item: { started_at: string | null; ended_at: string | null })
                             :src="sermon.thumbnail"
                             alt=""
                             loading="lazy"
-                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            class="w-full h-full object-cover"
                         />
                         <div v-else class="w-full h-full flex items-center justify-center bg-neutral-900">
                             <Mic2 class="w-8 h-8 text-neutral-600" />

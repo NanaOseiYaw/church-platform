@@ -152,17 +152,22 @@ class EventService
      * @param  int   $limit
      * @param  bool  $upcomingOnly   When true, only start_at > now()
      * @param  bool  $featuredOnly   When true, only is_featured = true
+     * @param  \Closure|null  $filter  Extra constraints, applied before the limit
      */
     public function publicFeed(
         int $churchId,
         int $limit        = 12,
         bool $upcomingOnly = true,
         bool $featuredOnly = false,
+        ?\Closure $filter = null,
     ): \Illuminate\Database\Eloquent\Collection {
         return Event::forChurch($churchId)
             ->publiclyVisible()
             ->when($upcomingOnly,  fn ($q) => $q->upcoming())
             ->when($featuredOnly,  fn ($q) => $q->where('is_featured', true))
+            // Compared to null on purpose: when() runs a Closure passed as its condition
+            // against the whole query, where an orWhere would undo the visibility rules.
+            ->when($filter !== null, fn ($q) => $q->where($filter))
             ->orderBy('start_at')
             ->limit($limit)
             ->get(['id', 'title', 'description', 'location', 'cover_image', 'category',

@@ -27,7 +27,7 @@ class YouthPageTest extends TestCase
         ]);
     }
 
-    public function test_youth_page_renders_with_upcoming_events_and_leader(): void
+    public function test_youth_page_renders_with_upcoming_events_and_keeps_the_leader_private(): void
     {
         $leader = User::factory()->create([
             'church_id' => $this->church->id,
@@ -65,11 +65,13 @@ class YouthPageTest extends TestCase
         $response->assertOk();
         $response->assertInertia(fn ($page) => $page
             ->component('Public/Youth')
-            ->where('leader', 'Pastor Mensah')
+            ->where('ages', '13–30')
+            ->where('slogan', 'Arise and shine!')
             ->has('events', 1)
             ->where('events.0.title', 'Youth Hangout')
             ->where('events.0.location', 'Main Hall')
         );
+        $response->assertDontSee('Pastor Mensah');
     }
 
     public function test_youth_page_renders_with_empty_events_when_none_exist(): void
@@ -80,7 +82,6 @@ class YouthPageTest extends TestCase
         $response->assertInertia(fn ($page) => $page
             ->component('Public/Youth')
             ->has('events', 0)
-            ->where('leader', null)
         );
     }
 
@@ -125,5 +126,91 @@ class YouthPageTest extends TestCase
             ->component('Public/Youth')
             ->has('events', 0)
         );
+    }
+
+    private function event(array $attributes): Event
+    {
+        return Event::create($attributes + [
+            'church_id'    => $this->church->id,
+            'created_by'   => User::factory()->create(['church_id' => $this->church->id])->id,
+            'title'        => 'Event',
+            'start_at'     => now()->addDays(3),
+            'all_day'      => false,
+            'visibility'   => 'public',
+            'is_public'    => true,
+            'is_cancelled' => false,
+            'published_at' => now()->subDay(),
+        ]);
+    }
+
+    private function props(string $url = '/ministries/youth'): array
+    {
+        return $this->get($url)->assertOk()->viewData('page')['props'];
+    }
+
+    public function test_events_of_other_ministries_are_left_out_even_when_they_come_first(): void
+    {
+        $department = Department::create([
+            'church_id' => $this->church->id, 'name' => 'PENSA Amsterdam',
+            'slug' => 'pensa', 'is_active' => true,
+        ]);
+
+        // Five earlier church events: they must not use up the limit either.
+        foreach (range(1, 5) as $i) {
+            $this->event(['title' => "Prayer {$i}", 'category' => 'Prayer', 'start_at' => now()->addDays($i)]);
+        }
+        $this->event(['title' => 'No category', 'category' => null, 'start_at' => now()->addDay()]);
+        $this->event(['title' => 'Camp', 'category' => ' YOUTH camp', 'start_at' => now()->addDays(10)]);
+        $this->event(['title' => 'Campus night', 'category' => 'Pensa', 'start_at' => now()->addDays(11)]);
+        $this->event(['title' => 'By department', 'category' => null, 'department_id' => $department->id, 'start_at' => now()->addDays(12)]);
+        $this->event(['title' => 'Members', 'category' => 'Youth', 'visibility' => 'members_only', 'start_at' => now()->addDays(2)]);
+
+        $props = $this->props();
+
+        $this->assertSame(['Camp', 'Campus night', 'By department'], array_column($props['events'], 'title'));
+        $this->assertSame('Camp', $props['nextEvent']['title']);
+    }
+
+    public function test_the_countdown_uses_church_time(): void
+    {
+        $this->church->update(['timezone' => 'Europe/Amsterdam']);
+        $this->travelTo('2026-07-04 12:00:00'); // UTC; 14:00 in Amsterdam
+        $this->event(['title' => 'Summer night', 'category' => 'Youth', 'start_at' => '2026-07-04 18:00:00']);
+
+        $props = $this->props();
+        $this->assertSame('2026-07-04T18:00:00+02:00', $props['nextEvent']['starts_at']);
+        $this->assertSame('18:00', $props['events'][0]['time']);
+
+        // 18:30 in Amsterdam: it has started, although 18:00 UTC has not passed.
+        $this->travelTo('2026-07-04 16:30:00');
+        $props = $this->props();
+        $this->assertSame([], $props['events']);
+        $this->assertNull($props['nextEvent']);
+    }
+
+    public function test_the_meeting_comes_from_settings_and_stays_off_the_service_lists(): void
+    {
+        $this->church->update(['service_times' => [
+            ['name' => 'Sunday Service', 'day' => 'Sunday', 'time' => '13:00', 'type' => 'main'],
+            ['name' => 'Youth', 'day' => 'Saturday', 'time' => '18:00', 'type' => 'youth', 'location' => ''],
+        ]]);
+
+        $this->assertSame(
+            [['day' => 'Saturday', 'time' => '18:00', 'location' => null]],
+            $this->props()['meetings'],
+        );
+
+        $services = [['day' => 'Sunday', 'times' => ['13:00']]];
+        $this->assertSame($services, $this->props('/')['serviceTimes']);
+        $this->assertSame($services, $this->props('/contact')['serviceTimes']);
+
+        // On a Saturday the next livestream is still Sunday's service.
+        $this->travelTo('2026-07-04 10:00:00');
+        $this->assertSame('Sunday Service', $this->props('/live')['nextService']['title']);
+    }
+
+    public function test_no_meeting_is_claimed_when_none_is_set(): void
+    {
+        $this->assertSame([], $this->props()['meetings']);
     }
 }

@@ -19,7 +19,7 @@ const resolvedHref = computed(() => props.href ?? `/events/${props.event.id}`)
 </script>
 
 <template>
-    <Link :href="resolvedHref" class="group relative block bg-white border border-neutral-100 rounded-2xl overflow-hidden hover:shadow-elevated hover:-translate-y-1 transition-all duration-300">
+    <Link :href="resolvedHref" class="group relative block bg-white border border-neutral-100 rounded-2xl overflow-hidden hover:border-brand-300 transition-colors duration-150">
         <!-- Image / cinematic header -->
         <div class="relative aspect-[16/10] overflow-hidden">
             <!--
@@ -57,16 +57,16 @@ const resolvedHref = computed(() => props.href ?? `/events/${props.event.id}`)
 
         <!-- Content -->
         <div class="p-5">
-            <h3 class="font-semibold text-neutral-900 text-base leading-snug mb-3 group-hover:text-brand-600 transition-colors duration-200">
+            <h3 class="font-semibold text-neutral-900 text-base leading-snug mb-3 break-words group-hover:text-brand-600 transition-colors duration-200">
                 {{ event.title }}
             </h3>
 
             <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-neutral-600">
-                <div class="flex items-center gap-1.5">
+                <div v-if="event.time" class="flex items-center gap-1.5">
                     <Clock class="w-3.5 h-3.5 shrink-0" />
                     <span>{{ event.time }}</span>
                 </div>
-                <div class="flex items-center gap-1.5 min-w-0">
+                <div v-if="event.location" class="flex items-center gap-1.5 min-w-0">
                     <MapPin class="w-3.5 h-3.5 shrink-0" />
                     <span class="truncate">{{ event.location }}</span>
                 </div>

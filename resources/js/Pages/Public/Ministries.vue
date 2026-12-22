@@ -81,7 +81,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', measure))
                             alt=""
                             loading="lazy"
                             decoding="async"
-                            class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            class="absolute inset-0 h-full w-full object-cover"
                         />
                         <!-- No photo yet: the ministry's icon on the brand colour. -->
                         <div v-else class="absolute inset-0 flex items-center justify-center gradient-dark-mesh" aria-hidden="true">

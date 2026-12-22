@@ -50,8 +50,7 @@ const icons: Record<string, any> = {
                 <article
                     v-for="(value, i) in values"
                     :key="value.title"
-                    class="group bg-white border border-neutral-100 rounded-2xl p-7 hover:shadow-elevated hover:-translate-y-1 transition-all duration-300 reveal"
-                    :class="`reveal-delay-${Math.min(i + 1, 4)}`"
+                    class="bg-white border border-neutral-100 rounded-2xl p-7"
                 >
                     <div class="flex items-center gap-3 mb-5">
                         <!--
@@ -84,7 +83,7 @@ const icons: Record<string, any> = {
                         -->
                         <div
                             v-else
-                            class="w-20 h-20 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center shrink-0 group-hover:bg-brand-100 transition-colors"
+                            class="w-20 h-20 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center shrink-0"
                         >
                             <component
                                 :is="icons[value.icon ?? ''] ?? Star"
@@ -97,7 +96,7 @@ const icons: Record<string, any> = {
                         </span>
                     </div>
 
-                    <h2 class="font-semibold text-neutral-900 text-lg tracking-tight mb-2 group-hover:text-brand-700 transition-colors">
+                    <h2 class="font-semibold text-neutral-900 text-lg tracking-tight mb-2">
                         {{ value.title }}
                     </h2>
                     <p class="text-sm text-neutral-600 leading-relaxed">

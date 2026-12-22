@@ -104,7 +104,7 @@ async function startCheckout() {
         <SectionWrapper bg="white">
             <div class="grid lg:grid-cols-2 gap-12 items-start">
                 <!-- Fund selector -->
-                <div class="reveal">
+                <div>
                     <h2 class="text-xl font-semibold text-neutral-900 mb-2">Choose a Fund</h2>
                     <p class="text-sm text-neutral-500 mb-6">Choose what your gift is for.</p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -113,7 +113,7 @@ async function startCheckout() {
                             :key="fund.id"
                             type="button"
                             :aria-pressed="selectedFund === fund.id"
-                            class="flex items-start gap-3 p-4 rounded-xl border text-left transition-all duration-150"
+                            class="flex items-start gap-3 p-4 rounded-xl border text-left transition-colors duration-150"
                             :class="selectedFund === fund.id
                                 ? 'border-brand-400 bg-brand-50 ring-2 ring-brand-300/30'
                                 : 'border-neutral-100 bg-white hover:border-neutral-200 hover:bg-neutral-50'"
@@ -134,7 +134,7 @@ async function startCheckout() {
                 </div>
 
                 <!-- Payment panel -->
-                <div class="reveal reveal-delay-2">
+                <div>
 
                     <!-- Stripe configured — show payment form -->
                     <template v-if="stripeEnabled">
@@ -152,7 +152,7 @@ async function startCheckout() {
                                     :key="amt"
                                     type="button"
                                     :aria-pressed="selectedAmount === amt && !customAmount"
-                                    class="py-2.5 rounded-xl border text-sm font-semibold transition-all duration-150"
+                                    class="py-2.5 rounded-xl border text-sm font-semibold transition-colors duration-150"
                                     :class="selectedAmount === amt && !customAmount
                                         ? 'border-brand-400 bg-brand-50 text-brand-700 ring-2 ring-brand-300/30'
                                         : 'border-neutral-200 bg-white text-neutral-700 hover:border-neutral-300 hover:bg-neutral-50'"

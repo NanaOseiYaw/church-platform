@@ -53,6 +53,26 @@ class ServiceTimesDisplayTest extends TestCase
         $this->assertSame([], ServiceTimes::forDisplay(null));
     }
 
+    public function test_youth_meetings_are_read_strictly(): void
+    {
+        $youth = fn (array $row) => $row + ['type' => 'youth'];
+
+        $this->assertSame([
+            ['day' => 'Saturday', 'time' => '18:00', 'location' => 'Main hall'],
+            ['day' => 'Sunday',   'time' => '00:30', 'location' => null],
+        ], ServiceTimes::youthMeetings([
+            $youth(['day' => 'saturday', 'time' => '6:00 PM', 'location' => ' Main hall ']),
+            $youth(['day' => 'Saturday', 'time' => '18:00']),       // same moment, once
+            $youth(['day' => 'Sunday', 'times' => ['12:30 am', '']]),
+            $youth(['day' => 'Someday', 'time' => '18:00']),
+            $youth(['day' => 'Friday', 'time' => 'evening']),
+            $youth(['day' => 'Friday', 'time' => '25:00']),
+            ['day' => 'Friday', 'time' => '20:00', 'type' => 'midweek'],
+            'not a row',
+        ]));
+        $this->assertSame([], ServiceTimes::youthMeetings(null));
+    }
+
     public function test_homepage_and_contact_receive_day_and_times(): void
     {
         $church = Church::create([

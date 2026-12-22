@@ -4,25 +4,27 @@
  *
  * Stays inside the platform shell: same navbar, footer, layout, font and
  * Church of Pentecost palette. Energy comes from clean typography, generous
- * spacing, and restrained motion — not from flashy effects or off-brand colour.
+ * spacing and real information — not from motion, effects or off-brand colour.
  *
  * Palette (locked): Dark Blue #1E5AA8 (brand-600) = primary + headings,
- * Light Blue #5AA9E6 (brand-400) = accents, Red #D62828 = minimal (live cue),
- * White = main background.
+ * Light Blue #5AA9E6 (brand-400) = accents, White = main background. Red is kept
+ * for things that are live right now, so it isn't used here.
  *
  * Only real content: no invented statistics, quotes or placeholder events.
  * (Those were removed on 2026-11-27; add real ones back only with real data,
  * and quotes only with the person's permission.)
+ *
+ * The meeting day, time and place come from Settings → Services ("Youth meeting").
+ * Never type them into this file: it once told visitors the wrong day.
  */
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { Link } from '@inertiajs/vue3'
 import PublicLayout from '@/Layouts/PublicLayout.vue'
 import EventCard from '@/Components/Cards/EventCard.vue'
 import { useChurch } from '@/composables/useChurch'
-import {
-    ArrowRight, ChevronDown, Flame, BookOpen, Heart, Globe,
-    Sparkles, Users, Star, CalendarDays, MapPin,
-} from 'lucide-vue-next'
+import InstagramGallery from '@/Components/Public/InstagramGallery.vue'
+import type { InstagramPost } from '@/types'
+import { ArrowRight } from 'lucide-vue-next'
 
 type PublicEvent = {
     id: number
@@ -35,323 +37,316 @@ type PublicEvent = {
     start_at?: string | null
 }
 
+type Meeting = { day: string; time: string; location: string | null }
+
 const props = defineProps<{
-    leader?: string | null
-    youthName?: string | null
+    ages?: string | null
+    slogan?: string | null
+    meetings?: Meeting[]
     events?: PublicEvent[]
-    nextGathering?: string | null
+    nextEvent?: { title: string; starts_at: string } | null
+    /** The whole church's Instagram, not a youth account: never label it as youth. */
+    instagramPosts?: InstagramPost[]
 }>()
 
-const { church } = useChurch()
+const { church, contact } = useChurch()
 
-/* ── Hero headline — gentle word fade (no flashy motion) ────────────────────── */
-// Short, single-word options only — different lengths must never wrap to a second
-// line on mobile (that would make the hero height jump each cycle).
-const rotatingWords = ['alive', 'ablaze', 'free', 'sent']
-const wordIndex = ref(0)
-let wordTimer: number | undefined
+// The town after the Dutch postcode in the church's address; left out if there is none.
+const city = computed(() => contact.value.address?.match(/\d{4}\s?[A-Z]{2},?\s+([^,\d]+)/)?.[1].trim() ?? null)
 
 /* ── Events — the real upcoming feed only ───────────────────────────────────── */
-// No invented placeholder events: when nothing is scheduled the section says so.
+// No invented placeholder events: with nothing scheduled the section is left out,
+// because the hero already says when we meet.
 const eventList = computed<PublicEvent[]>(() => props.events ?? [])
 
+/* ── Regular meeting — from Settings, nothing shown until it is filled in ───── */
+const meetingList = computed<Meeting[]>(() => props.meetings ?? [])
+const meetingWhen = (m: Meeting) => `${m.day}s at ${m.time}`
+// Every meeting in one place: the place gets its own line. More than one place:
+// each is named beside its own time, so they can't be mixed up.
+const places = computed(() => [...new Set(meetingList.value.map(m => m.location).filter(Boolean))])
+const whenLines = computed(() => meetingList.value.map(m =>
+    places.value.length > 1 && m.location ? `${meetingWhen(m)}, ${m.location}` : meetingWhen(m)))
+const place = computed(() => places.value.length === 1 ? places.value[0] : null)
+
+/* ── Actions — both open the contact form with the subject filled in ────────── */
+const contactHref = (subject: string) => `/contact?subject=${encodeURIComponent(subject)}`
+const askHref = contactHref('A question about Youth & PENSA')
+// Nobody can say they are coming before they know when we meet.
+const hasDate = computed(() => meetingList.value.length > 0 || eventList.value.length > 0)
+const visitAction = computed(() => hasDate.value
+    ? { label: "Let us know you're coming", href: contactHref('Visiting Youth & PENSA for the first time') }
+    : { label: 'Ask when we meet', href: contactHref('When do Youth & PENSA meet?') })
+// Names the day only once it is filled in.
+const closingTitle = computed(() => meetingList.value.length
+    ? `Come on ${[...new Set(meetingList.value.map(m => m.day))].join(' or ')}`
+    : 'Come and meet us')
+const meetingSentence = computed(() => meetingList.value.length
+    ? `We meet on ${meetingList.value.map(meetingWhen).join(' and ')}.`
+    : '')
+
+// Directions only when a place is filled in. A full address (it has a comma) is
+// used as it is; anything else is a room, so the map opens the church's address.
+const directionsUrl = (m: Meeting) => {
+    if (!m.location) return null
+    return m.location.includes(',')
+        ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(m.location)}`
+        : contact.value.mapsUrl
+}
+const directions = computed(() => place.value
+    ? directionsUrl(meetingList.value.find(m => m.location)!)
+    : null)
+
+// One event sits beside the countdown; more events share the row evenly.
+const eventGrid = computed(() => ({
+    1: 'lg:grid-cols-3',
+    2: 'sm:grid-cols-2',
+    3: 'sm:grid-cols-2 lg:grid-cols-3',
+}[eventList.value.length] ?? 'sm:grid-cols-2 lg:grid-cols-4'))
+
 /* ── Live countdown — only to a real, dated gathering ──────────────────────── */
-// The soonest upcoming event that has a real date — drives BOTH the countdown
-// clock and its label so they always refer to the same event.
-const nextEvent = computed(() => (props.events ?? []).find(e => e.start_at) ?? null)
-const target = computed<Date | null>(() => {
-    if (props.nextGathering) return new Date(props.nextGathering)
-    if (nextEvent.value?.start_at) return new Date(nextEvent.value.start_at)
-    return null
-})
-const countdownTitle = computed(() => nextEvent.value?.title ?? 'Our next gathering')
+// The server sends the soonest youth event with its start in church time, so the
+// clock is right wherever the visitor is. It goes away once the event has started.
+const startsAt = props.nextEvent ? new Date(props.nextEvent.starts_at).getTime() : NaN
 const nowTs = ref(Date.now())
+const counting = computed(() => startsAt > nowTs.value)
 let clockTimer: number | undefined
 const countdown = computed(() => {
-    const diff = Math.max(0, (target.value?.getTime() ?? 0) - nowTs.value)
-    const s = Math.floor(diff / 1000)
+    const s = Math.floor(Math.max(0, startsAt - nowTs.value) / 1000)
     return {
         days:    Math.floor(s / 86400),
         hours:   Math.floor((s % 86400) / 3600),
         minutes: Math.floor((s % 3600) / 60),
-        seconds: s % 60,
     }
 })
 const pad = (n: number) => String(n).padStart(2, '0')
 
 /* ── About / mission pillars ───────────────────────────────────────────────── */
 const pillars = [
-    { icon: Flame,    title: 'Worship',      body: 'Honest, wholehearted worship that lifts His name above everything.' },
-    { icon: BookOpen, title: 'Discipleship', body: 'Real Scripture and real conversation that shape who you become.' },
-    { icon: Heart,    title: 'Belonging',    body: 'A family where you are known, missed when away, and never alone.' },
-    { icon: Globe,    title: 'Mission',      body: 'Faith with feet — serving our city and carrying hope to the nations.' },
+    { title: 'Worship', body: 'We sing and pray with our whole heart, and put Jesus first.' },
+    { title: 'Discipleship', body: 'We read the Bible together and talk honestly about what it means for our lives.' },
+    { title: 'Belonging', body: 'People know your name here, and notice when you are not there.' },
+    { title: 'Mission', body: 'We serve our city and carry the hope of Jesus to the nations.' },
 ]
-
-/* ── Gallery — filterable grid with hover zoom ─────────────────────────────── */
-type Shot = { id: number; cat: string; label: string; icon: any; tall?: boolean }
-const categories = ['All', 'Worship', 'Outreach', 'Camp', 'Hangouts']
-const activeCat = ref('All')
-const gallery: Shot[] = [
-    { id: 1, cat: 'Worship',  label: 'Friday Night Worship',  icon: Flame, tall: true },
-    { id: 2, cat: 'Hangouts', label: 'After-Service Hangs',   icon: Users },
-    { id: 3, cat: 'Outreach', label: 'City Outreach',         icon: Heart },
-    { id: 4, cat: 'Camp',     label: 'Summer Camp',           icon: Sparkles, tall: true },
-    { id: 5, cat: 'Worship',  label: 'Band Rehearsal',        icon: Sparkles },
-    { id: 6, cat: 'Hangouts', label: 'Game Night',            icon: Star },
-    { id: 7, cat: 'Outreach', label: 'Community Serve Day',   icon: Globe },
-    { id: 8, cat: 'Camp',     label: 'Bonfire & Testimonies', icon: Flame },
-]
-const filteredGallery = computed(() =>
-    activeCat.value === 'All' ? gallery : gallery.filter(g => g.cat === activeCat.value)
-)
-const tileGradient = (id: number) => {
-    // Brand-only blues — keeps the gallery on-palette and demo-proof (no broken images).
-    const angles = [135, 200, 115, 160, 95, 220, 145, 180]
-    const a = angles[id % angles.length]
-    return `linear-gradient(${a}deg, #0c2648 0%, #1e5aa8 55%, #5aa9e6 120%)`
-}
 
 onMounted(() => {
-    wordTimer = window.setInterval(() => {
-        wordIndex.value = (wordIndex.value + 1) % rotatingWords.length
-    }, 2600)
-    clockTimer = window.setInterval(() => { nowTs.value = Date.now() }, 1000)
+    if (counting.value) {
+        clockTimer = window.setInterval(() => {
+            nowTs.value = Date.now()
+            if (!counting.value) clearInterval(clockTimer)
+        }, 30_000)
+    }
 })
 onBeforeUnmount(() => {
-    if (wordTimer) clearInterval(wordTimer)
     if (clockTimer) clearInterval(clockTimer)
 })
 </script>
 
 <template>
     <PublicLayout
-        title="Youth Ministry"
-        :description="`The Youth Ministry of ${church.name} — a movement of young people fully alive in God.`"
+        title="Youth Ministry & PENSA"
+        :description="`Youth Ministry & PENSA at ${church.name}, for young people and students${ages ? ` aged ${ages}` : ''}. ${meetingSentence} Everyone is welcome.`.replace(/\s+/g, ' ')"
     >
         <!-- ══════════════════ 1 · HERO ══════════════════ -->
-        <section class="youth-hero relative overflow-hidden">
-            <div class="orb orb--1" aria-hidden="true"></div>
-            <div class="orb orb--2" aria-hidden="true"></div>
-            <div class="hero-grid" aria-hidden="true"></div>
+        <section class="on-dark gradient-dark-mesh relative overflow-hidden">
+            <div class="relative z-10 mx-auto grid max-w-7xl content-center gap-x-12 gap-y-9 px-6 py-14 sm:py-20 md:min-h-[calc(100svh-4rem)] lg:grid-cols-12 lg:px-8">
+                <div class="lg:col-span-8">
+                    <p class="mb-7 text-xs font-semibold tracking-[0.2em] uppercase text-brand-300">
+                        {{ church.name }}
+                    </p>
 
-            <div class="relative z-10 mx-auto max-w-7xl px-6 lg:px-8 min-h-[calc(100vh-4rem)] flex flex-col justify-center py-20">
-                <div class="flex items-center gap-3 mb-7 reveal">
-                    <span class="text-xs font-semibold tracking-[0.3em] uppercase text-brand-300">
-                        Youth Ministry · {{ church.name }}
-                    </span>
+                    <h1 class="font-display text-white leading-[1.05] tracking-tight
+                               text-[2.85rem] sm:text-6xl lg:text-7xl xl:text-[5.5rem]">
+                        Youth & PENSA
+                        <span v-if="city" class="block gradient-text-light">{{ city }}</span>
+                    </h1>
+
+                    <p v-if="slogan" class="mt-6 font-display text-2xl sm:text-3xl text-white">{{ slogan }}</p>
+
+                    <p class="mt-4 text-lg sm:text-xl text-white/75 leading-relaxed max-w-2xl">
+                        We are the young people and students of {{ church.name }}.
+                        Come and worship, read the Bible and make friends with us. You don't
+                        need to know anyone before you come.
+                    </p>
                 </div>
 
-                <h1 class="font-display text-white leading-[0.95] tracking-tight reveal reveal-delay-1
-                           text-[2.85rem] sm:text-6xl lg:text-[5.75rem] max-w-4xl">
-                    A generation fully
-                    <span class="block">
-                        <Transition name="word" mode="out-in">
-                            <span :key="wordIndex" class="gradient-text-light italic inline-block">{{ rotatingWords[wordIndex] }}.</span>
-                        </Transition>
-                    </span>
-                </h1>
+                <!-- When, where, who: before the buttons on a phone, beside the headline on a desktop. -->
+                <dl class="divide-y divide-white/15 border-y border-white/15 text-white self-end
+                           lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:row-start-1">
+                    <div v-if="whenLines.length" class="grid grid-cols-[3.5rem_1fr] items-baseline gap-x-2 py-3.5 lg:block lg:py-5">
+                        <dt class="text-sm font-medium text-brand-300">When</dt>
+                        <dd v-for="line in whenLines" :key="line" class="col-start-2 text-lg font-semibold leading-snug break-words lg:mt-1 lg:text-2xl">{{ line }}</dd>
+                    </div>
+                    <div v-if="place" class="grid grid-cols-[3.5rem_1fr] items-baseline gap-x-2 py-3.5 lg:block lg:py-5">
+                        <dt class="text-sm font-medium text-brand-300">Where</dt>
+                        <dd class="flex min-w-0 flex-wrap items-baseline gap-x-4 text-lg font-semibold leading-snug lg:mt-1 lg:block lg:text-2xl">
+                            <span class="min-w-0 break-words">{{ place }}</span>
+                            <a v-if="directions" :href="directions" target="_blank" rel="noopener noreferrer"
+                               class="-my-3 inline-flex min-h-11 items-center rounded-sm text-base font-semibold text-white underline decoration-white/50 underline-offset-4 hover:decoration-white lg:my-0 lg:flex lg:w-fit">
+                                Get directions<span class="sr-only"> (opens in a map)</span>
+                            </a>
+                        </dd>
+                    </div>
+                    <div class="grid grid-cols-[3.5rem_1fr] items-baseline gap-x-2 py-3.5 lg:block lg:py-5">
+                        <dt class="text-sm font-medium text-brand-300">Who</dt>
+                        <dd class="text-lg font-semibold leading-snug lg:mt-1 lg:text-2xl">
+                            <template v-if="ages">Ages {{ ages }}, everyone</template><template v-else>Everyone</template> welcome
+                        </dd>
+                    </div>
+                </dl>
 
-                <p class="mt-7 text-lg sm:text-xl text-white/70 leading-relaxed max-w-2xl reveal reveal-delay-2">
-                    Real faith, real friendships, real purpose. We're young people chasing
-                    God with everything we have — and there's a place in it that's been
-                    waiting for you.
-                </p>
-
-                <div class="mt-9 flex flex-col sm:flex-row sm:items-center gap-3.5 reveal reveal-delay-3">
-                    <Link href="/contact"
-                          class="group inline-flex items-center justify-center gap-2 rounded-full bg-white text-brand-700 font-semibold px-7 py-3.5 text-base
-                                 hover:bg-brand-50 transition-all duration-200 hover:-translate-y-0.5 shadow-sm">
-                        Join Youth Ministry
-                        <ArrowRight class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                <div class="flex flex-col gap-3.5 sm:flex-row sm:items-center lg:col-span-8">
+                    <Link :href="visitAction.href"
+                          class="inline-flex items-center justify-center gap-2 rounded-lg bg-white text-brand-700 font-semibold px-7 py-3.5 text-base
+                                 hover:bg-brand-50 active:bg-brand-100 transition-colors duration-200 shadow-sm">
+                        {{ visitAction.label }}
+                        <ArrowRight class="w-4 h-4" aria-hidden="true" />
                     </Link>
-                    <a href="#events"
-                       class="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 text-white font-semibold px-7 py-3.5 text-base
-                              hover:bg-white/10 hover:border-white/40 transition-all duration-200">
+                    <a v-if="eventList.length" href="#events"
+                       class="inline-flex items-center justify-center gap-2 rounded-lg border border-white/50 text-white font-semibold px-7 py-3.5 text-base
+                              hover:bg-white/10 hover:border-white active:bg-white/20 transition-colors duration-200">
                         See upcoming events
                     </a>
                 </div>
-
-                <div class="mt-12 flex flex-wrap items-center gap-x-7 gap-y-3 reveal reveal-delay-4">
-                    <div v-for="(f, i) in ['Fridays · 6:00 PM', 'Ages 13 – 30', 'Everyone welcome']" :key="i"
-                         class="flex items-center gap-2.5">
-                        <span class="w-1.5 h-1.5 rounded-full bg-brand-400 shrink-0"></span>
-                        <span class="text-sm font-medium text-white/80">{{ f }}</span>
-                    </div>
-                </div>
             </div>
-
-            <a href="#about" class="hero-cue absolute bottom-7 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1.5 text-white/75 hover:text-white transition-colors">
-                <span class="text-xs font-semibold tracking-[0.3em] uppercase">Scroll</span>
-                <ChevronDown class="w-4 h-4" />
-            </a>
         </section>
 
         <!-- ══════════════════ 2 · ABOUT / MISSION ══════════════════ -->
         <section id="about" class="bg-white">
             <div class="mx-auto max-w-7xl px-6 lg:px-8 py-20 md:py-28">
                 <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-                    <div class="lg:col-span-5 reveal">
+                    <div class="lg:col-span-5">
                         <div class="flex items-center gap-3 mb-6">
-                            <span class="text-xs font-semibold tracking-[0.25em] uppercase text-brand-500">Our mission</span>
+                            <span class="text-xs font-semibold tracking-[0.2em] uppercase text-brand-600">Our mission</span>
                         </div>
                         <h2 class="font-display text-4xl sm:text-5xl text-neutral-900 leading-[1.05]">
-                            Raising a generation that
-                            <span class="gradient-text italic">lives for more.</span>
+                            What we do together
                         </h2>
-                        <p class="mt-7 text-lg text-neutral-500 leading-relaxed max-w-md">
-                            We exist to help every young person encounter God, grow in real
-                            community, discover their gifts, and carry hope into their schools,
-                            campuses, and city. This is more than a Friday meeting — it's a family
-                            and a movement.
+                        <p class="mt-7 text-lg text-neutral-600 leading-relaxed max-w-md">
+                            We help young people meet God, find good friends, discover their
+                            gifts and bring hope to their school, campus and city.
                         </p>
-                        <div class="mt-8">
+                        <p class="mt-4 text-lg text-neutral-600 leading-relaxed max-w-md">
+                            Are you a student? PENSA is for you. It stands for Pentecost Students
+                            and Associates, the student part of our youth ministry.
+                        </p>
+                        <div class="mt-6">
                             <Link href="/about"
-                                  class="inline-flex items-center gap-2 text-brand-600 font-semibold hover:text-brand-700 transition-colors">
+                                  class="inline-flex min-h-11 items-center gap-2 text-brand-600 font-semibold hover:text-brand-700 transition-colors">
                                 More about {{ church.name }}
-                                <ArrowRight class="w-4 h-4" />
+                                <ArrowRight class="w-4 h-4" aria-hidden="true" />
                             </Link>
                         </div>
                     </div>
 
-                    <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
-                        <div v-for="(p, i) in pillars" :key="p.title"
-                             class="group bg-white border border-neutral-100 rounded-2xl p-7 hover:shadow-elevated hover:-translate-y-1 transition-all duration-300 reveal"
-                             :class="`reveal-delay-${Math.min(i + 1, 4)}`">
-                            <div class="w-12 h-12 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center mb-5 group-hover:bg-brand-600 transition-colors duration-300">
-                                <component :is="p.icon" class="w-5 h-5 text-brand-600 group-hover:text-white transition-colors duration-300" />
-                            </div>
-                            <h3 class="font-semibold text-lg text-neutral-900 mb-2 group-hover:text-brand-600 transition-colors">{{ p.title }}</h3>
-                            <p class="text-sm text-neutral-500 leading-relaxed">{{ p.body }}</p>
-                        </div>
-                    </div>
+                    <ul class="lg:col-span-7 grid sm:grid-cols-2 gap-x-10 lg:pt-10">
+                        <li v-for="p in pillars" :key="p.title" class="border-t border-neutral-200 py-6">
+                            <h3 class="font-semibold text-lg text-neutral-900">{{ p.title }}</h3>
+                            <p class="mt-1.5 text-base text-neutral-600 leading-relaxed">{{ p.body }}</p>
+                        </li>
+                    </ul>
                 </div>
             </div>
         </section>
 
-        <!-- ══════════════════ 4 · EVENTS (+ countdown) ══════════════════ -->
-        <section id="events" class="bg-white">
-            <div class="mx-auto max-w-7xl px-6 lg:px-8 py-20 md:py-28">
-                <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 reveal">
+        <!-- ══════════════════ 3 · EVENTS (+ countdown) ══════════════════ -->
+        <section v-if="eventList.length" id="events" class="scroll-mt-24 bg-white">
+            <div class="mx-auto max-w-7xl px-6 lg:px-8 pb-20 md:pb-28">
+                <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
                     <div>
                         <div class="flex items-center gap-3 mb-5">
-                            <span class="text-xs font-semibold tracking-[0.25em] uppercase text-brand-500">What's on</span>
+                            <span class="text-xs font-semibold tracking-[0.2em] uppercase text-brand-600">What's on</span>
                         </div>
                         <h2 class="font-display text-4xl sm:text-5xl text-neutral-900 leading-tight">Come and be part of it.</h2>
                     </div>
-                    <Link href="/events" class="inline-flex items-center gap-2 text-brand-600 font-semibold hover:text-brand-700 transition-colors shrink-0">
-                        View all events <ArrowRight class="w-4 h-4" />
+                    <Link href="/events" class="inline-flex min-h-11 items-center gap-2 text-brand-600 font-semibold hover:text-brand-700 transition-colors shrink-0">
+                        See all church events <ArrowRight class="w-4 h-4" aria-hidden="true" />
                     </Link>
                 </div>
 
-                <!-- Compact countdown — only when a real gathering is on the calendar -->
-                <div v-if="target" class="mb-10 rounded-2xl bg-brand-600 overflow-hidden reveal">
-                    <div class="px-6 sm:px-8 py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
-                        <div>
-                            <div class="inline-flex items-center gap-2 mb-2">
-                                <span class="relative flex h-2 w-2">
-                                    <span class="absolute inline-flex h-full w-full rounded-full opacity-75 animate-ping" style="background:#D62828"></span>
-                                    <span class="relative inline-flex rounded-full h-2 w-2" style="background:#D62828"></span>
-                                </span>
-                                <span class="text-[11px] font-semibold tracking-[0.18em] uppercase text-white/70">Counting down to</span>
+                <div class="grid grid-cols-1 gap-5" :class="eventGrid">
+                    <!-- Countdown — only while a real youth event is still to come -->
+                    <div v-if="nextEvent && counting" class="rounded-2xl bg-brand-600 overflow-hidden"
+                         :class="eventList.length === 1 ? 'lg:col-span-2' : 'col-span-full'">
+                        <div class="flex h-full flex-col justify-between gap-6 px-6 py-6 sm:px-8"
+                             :class="eventList.length === 1 ? 'lg:py-8' : 'sm:flex-row sm:items-center'">
+                            <div class="min-w-0">
+                                <p class="mb-2 text-xs font-semibold tracking-[0.2em] uppercase text-white/85">Next youth event</p>
+                                <p class="font-display text-2xl text-white leading-tight break-words">{{ nextEvent.title }}</p>
                             </div>
-                            <p class="font-display text-2xl text-white leading-tight">{{ countdownTitle }}</p>
-                        </div>
-                        <div class="flex items-center gap-2.5 sm:gap-3">
-                            <div v-for="unit in [
-                                    { v: countdown.days, l: 'Days' },
-                                    { v: countdown.hours, l: 'Hrs' },
-                                    { v: countdown.minutes, l: 'Min' },
-                                    { v: countdown.seconds, l: 'Sec' },
-                                ]" :key="unit.l"
-                                 class="w-14 sm:w-16 rounded-xl bg-white/10 border border-white/15 px-2 py-2.5 text-center">
-                                <div class="font-display text-2xl sm:text-3xl text-white tabular-nums leading-none">{{ pad(unit.v) }}</div>
-                                <div class="mt-1 text-[9px] font-semibold tracking-[0.15em] uppercase text-white/55">{{ unit.l }}</div>
+                            <div class="flex shrink-0 items-center gap-7" role="timer"
+                                 :aria-label="`Starts in ${countdown.days} days, ${countdown.hours} hours and ${countdown.minutes} minutes`">
+                                <div v-for="unit in [
+                                        { v: countdown.days, l: 'Days' },
+                                        { v: countdown.hours, l: 'Hours' },
+                                        { v: countdown.minutes, l: 'Min' },
+                                    ]" :key="unit.l" aria-hidden="true">
+                                    <div class="font-display text-3xl sm:text-4xl text-white tabular-nums leading-none">{{ pad(unit.v) }}</div>
+                                    <div class="mt-1.5 text-xs font-medium text-white/85">{{ unit.l }}</div>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Event cards (reuses the shared EventCard component) -->
-                <div v-if="eventList.length" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                    <div v-for="(ev, i) in eventList" :key="ev.id"
-                         class="reveal" :class="`reveal-delay-${Math.min(i + 1, 4)}`">
+                    <!-- Event cards (reuses the shared EventCard component) -->
+                    <div v-for="ev in eventList" :key="ev.id"
+                        >
                         <EventCard :event="(ev as any)" />
                     </div>
                 </div>
-                <div v-else class="rounded-2xl border border-neutral-100 bg-neutral-50 px-6 py-10 text-center">
-                    <p class="text-neutral-700 font-medium">No youth events are on the calendar right now.</p>
-                    <p class="mt-1 text-sm text-neutral-500">New dates are added regularly — the church calendar has everything coming up.</p>
-                </div>
             </div>
         </section>
 
-        <!-- ══════════════════ 5 · MEDIA / GALLERY ══════════════════ -->
-        <section class="bg-neutral-50 border-y border-neutral-100">
-            <div class="mx-auto max-w-7xl px-6 lg:px-8 py-20 md:py-28">
-                <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 reveal">
+        <!--
+            ══════════════════ 4 · INSTAGRAM ══════════════════
+            Real posts from the church's account, or nothing at all: the section is
+            absent until Instagram is connected.
+        -->
+        <section v-if="instagramPosts?.length" id="instagram" class="bg-white">
+            <div class="mx-auto max-w-7xl px-6 lg:px-8 pb-20 md:pb-28">
+                <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
                     <div>
-                        <div class="flex items-center gap-3 mb-5">
-                            <span class="text-xs font-semibold tracking-[0.25em] uppercase text-brand-500">In the moment</span>
-                        </div>
-                        <h2 class="font-display text-4xl sm:text-5xl text-neutral-900 leading-tight">Life, lately.</h2>
+                        <p class="mb-5 text-xs font-semibold tracking-[0.2em] uppercase text-brand-600">Instagram</p>
+                        <h2 class="font-display text-4xl sm:text-5xl text-neutral-900 leading-tight">Around our church.</h2>
                     </div>
-                    <div class="flex flex-wrap gap-2">
-                        <button v-for="cat in categories" :key="cat" @click="activeCat = cat"
-                                class="px-4 py-2 rounded-full text-sm font-medium transition-all duration-200"
-                                :class="activeCat === cat
-                                    ? 'bg-brand-600 text-white shadow-sm'
-                                    : 'bg-white text-neutral-500 border border-neutral-200 hover:border-brand-300 hover:text-brand-600'">
-                            {{ cat }}
-                        </button>
-                    </div>
+                    <a v-if="church.socials?.instagram" :href="church.socials.instagram" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex min-h-11 items-center gap-2 text-brand-600 font-semibold hover:text-brand-700 transition-colors shrink-0">
+                        Follow on Instagram <ArrowRight class="w-4 h-4" aria-hidden="true" />
+                        <span class="sr-only">(opens in a new tab)</span>
+                    </a>
                 </div>
-
-                <TransitionGroup name="gallery" tag="div"
-                                 class="grid grid-cols-2 lg:grid-cols-4 auto-rows-[9.5rem] gap-4">
-                    <div v-for="shot in filteredGallery" :key="shot.id"
-                         class="group relative rounded-2xl overflow-hidden shadow-card"
-                         :class="shot.tall ? 'row-span-2' : 'row-span-1'"
-                         :style="{ backgroundImage: tileGradient(shot.id) }">
-                        <div class="absolute inset-0 group-hover:scale-105 transition-transform duration-500"
-                             :style="{ backgroundImage: tileGradient(shot.id) }" aria-hidden="true"></div>
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" aria-hidden="true"></div>
-                        <component :is="shot.icon" class="absolute top-4 left-4 w-6 h-6 text-white/45 group-hover:text-white transition-colors duration-300" />
-                        <div class="absolute bottom-0 inset-x-0 p-4">
-                            <span class="text-[10px] font-semibold tracking-[0.16em] uppercase text-brand-200">{{ shot.cat }}</span>
-                            <p class="text-sm font-semibold text-white leading-snug">{{ shot.label }}</p>
-                        </div>
-                    </div>
-                </TransitionGroup>
+                <InstagramGallery :posts="instagramPosts" variant="strip" :limit="6" />
             </div>
         </section>
 
-        <!-- ══════════════════ 7 · CALL TO ACTION ══════════════════ -->
+        <!-- ══════════════════ 5 · CALL TO ACTION ══════════════════ -->
         <section class="bg-white">
-            <div class="mx-auto max-w-7xl px-6 lg:px-8 pb-24 md:pb-32">
-                <div class="relative gradient-brand rounded-[2rem] overflow-hidden px-8 sm:px-14 py-16 md:py-20 text-center">
-                    <div class="cta-grid" aria-hidden="true"></div>
-                    <div class="relative z-10 max-w-2xl mx-auto reveal">
-                        <Sparkles class="w-8 h-8 text-white/85 mx-auto mb-6" />
+            <div class="mx-auto max-w-7xl px-6 lg:px-8 pb-20 md:pb-28">
+                <div class="on-dark rounded-2xl bg-brand-600 px-6 sm:px-14 py-16 md:py-20 text-center">
+                    <div class="max-w-2xl mx-auto">
                         <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.05] mb-5">
-                            Your place is already here.
+                            {{ closingTitle }}
                         </h2>
                         <p class="text-white/85 text-lg leading-relaxed mb-9 max-w-lg mx-auto">
-                            Come as you are this Friday — bring a friend. Discover what your life
-                            looks like when it's fully alive in God.
+                            {{ meetingSentence }} Come as you are, and bring a friend if you like.
                         </p>
-                        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
-                            <Link href="/contact"
-                                  class="group inline-flex items-center justify-center gap-2 rounded-full bg-white text-brand-700 font-semibold px-8 py-4 text-base
-                                         hover:bg-brand-50 shadow-lg transition-all duration-200 hover:-translate-y-0.5">
-                                Join Youth Ministry
-                                <ArrowRight class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                        <div class="flex flex-col justify-center gap-3.5 sm:flex-row">
+                            <Link :href="visitAction.href"
+                                  class="inline-flex items-center justify-center gap-2 rounded-lg bg-white text-brand-700 font-semibold px-5 sm:px-8 py-4 text-base
+                                         hover:bg-brand-50 active:bg-brand-100 shadow-sm transition-colors duration-200">
+                                {{ visitAction.label }}
+                                <ArrowRight class="w-4 h-4" aria-hidden="true" />
                             </Link>
-                            <Link href="/ministries"
-                                  class="inline-flex items-center justify-center gap-2 rounded-full border border-white/40 text-white font-semibold px-8 py-4 text-base
-                                         hover:bg-white/10 transition-all duration-200">
-                                Explore other ministries
-                            </Link>
+                            <a v-if="directions" :href="directions" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center justify-center rounded-lg border border-white/60 px-5 sm:px-8 py-4 text-base font-semibold text-white transition-colors duration-200 hover:border-white hover:bg-white/10 active:bg-white/20">
+                                Get directions<span class="sr-only"> (opens in a map)</span>
+                            </a>
                         </div>
+                        <!-- For someone who isn't ready to say they are coming. -->
+                        <Link v-if="hasDate" :href="askHref"
+                              class="mt-4 inline-flex min-h-11 items-center rounded-sm font-semibold text-white underline decoration-white/60 underline-offset-4 hover:decoration-white">
+                            Ask us a question first
+                        </Link>
                     </div>
                 </div>
             </div>
@@ -360,78 +355,10 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-/* ── Hero — near-black with Church-of-Pentecost blue glow (matches Home hero) ── */
-.youth-hero {
-    background-color: #0a1326;
-    background-image:
-        radial-gradient(at 18% 22%, rgba(30, 90, 168, 0.34) 0px, transparent 55%),
-        radial-gradient(at 82% 80%, rgba(90, 169, 230, 0.16) 0px, transparent 55%);
-}
-
-/* Subtle, slow floating glow — not parallax, not distracting */
-.orb {
-    position: absolute;
-    border-radius: 9999px;
-    filter: blur(80px);
-    opacity: 0.45;
-    pointer-events: none;
-}
-.orb--1 {
-    width: 28rem; height: 28rem; top: -7rem; right: -5rem;
-    background: radial-gradient(circle, rgba(90, 169, 230, 0.5), transparent 70%);
-    animation: drift 22s ease-in-out infinite;
-}
-.orb--2 {
-    width: 24rem; height: 24rem; bottom: -8rem; left: -6rem;
-    background: radial-gradient(circle, rgba(30, 90, 168, 0.55), transparent 70%);
-    animation: drift 26s ease-in-out infinite reverse;
-}
-@keyframes drift {
-    0%, 100% { transform: translate(0, 0); }
-    50%      { transform: translate(1.5rem, -1.25rem); }
-}
-
-/* Faint Linear-style grid for depth */
-.hero-grid {
-    position: absolute; inset: 0; pointer-events: none;
-    background-image:
-        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    background-size: 60px 60px;
-    mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 82%);
-    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 82%);
-}
-.cta-grid {
-    position: absolute; inset: 0; pointer-events: none;
-    background-image:
-        linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-    background-size: 40px 40px;
-    mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, #000 10%, transparent 75%);
-    -webkit-mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, #000 10%, transparent 75%);
-}
-
-/* Gentle hero-word fade (no 3D / flip) */
-.word-enter-active, .word-leave-active { transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
-.word-enter-from { opacity: 0; transform: translateY(0.35em); }
-.word-leave-to   { opacity: 0; transform: translateY(-0.35em); }
-
-/* Soft scroll cue */
-.hero-cue { animation: cue 2.4s ease-in-out infinite; }
-@keyframes cue {
-    0%, 100% { transform: translate(-50%, 0); }
-    50%      { transform: translate(-50%, 5px); }
-}
-
-/* Gallery filter reflow */
-.gallery-move, .gallery-enter-active, .gallery-leave-active { transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
-.gallery-enter-from, .gallery-leave-to { opacity: 0; transform: scale(0.92); }
-.gallery-leave-active { position: absolute; }
-
-/* Respect reduced-motion */
-@media (prefers-reduced-motion: reduce) {
-    .orb, .hero-cue, .animate-ping { animation: none !important; }
-    .word-enter-active, .word-leave-active { transition: opacity 0.3s ease; }
-    .word-enter-from, .word-leave-to { transform: none; }
+/* The site's focus outline is dark blue, which disappears on these dark surfaces. */
+.on-dark :focus-visible {
+    outline-color: #fff;
+    outline-offset: 3px;
+    border-radius: revert-layer; /* keep the button's own corners */
 }
 </style>

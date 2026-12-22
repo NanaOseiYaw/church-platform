@@ -57,31 +57,23 @@ const pageDescription = computed(() =>
                 class="w-full h-[min(70vh,640px)]"
             />
             <div class="mx-auto max-w-7xl px-6 lg:px-8 pt-8 pb-10"><div class="mx-auto max-w-4xl">
-                <span v-if="event.category" class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.15em] text-white/60 mb-3">
+                <span v-if="event.category" class="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.2em] text-white/80 mb-3">
                     <Tag class="w-3 h-3" />
                     {{ event.category }}
                 </span>
-                <h1 class="text-3xl sm:text-4xl font-display text-white leading-tight">{{ event.title }}</h1>
+                <h1 class="text-3xl sm:text-4xl font-display text-white leading-tight break-words">{{ event.title }}</h1>
             </div></div>
         </div>
 
-        <!-- Without an image: the original gradient header with the title overlaid. -->
-        <div v-else class="relative w-full bg-neutral-950" style="min-height: 320px; max-height: 520px; overflow: hidden;">
-            <div class="absolute inset-0 bg-gradient-to-br from-brand-900 via-neutral-900 to-neutral-950">
-                <div class="absolute inset-0 opacity-10"
-                    style="background-image: linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px); background-size: 32px 32px;">
-                </div>
-                <CalendarDays class="absolute bottom-10 right-10 w-24 h-24 text-white/5" />
-            </div>
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
-
+        <!-- Without an image: the site's shared dark blue header. -->
+        <div v-else class="gradient-dark-mesh relative w-full" style="min-height: 320px; max-height: 520px; overflow: hidden;">
             <!-- Title overlay -->
             <div class="absolute bottom-0 left-0 right-0 mx-auto max-w-7xl px-6 lg:px-8 pb-8 pt-20"><div class="mx-auto max-w-4xl">
-                <span v-if="event.category" class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.15em] text-white/60 mb-3">
+                <span v-if="event.category" class="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.2em] text-white/80 mb-3">
                     <Tag class="w-3 h-3" />
                     {{ event.category }}
                 </span>
-                <h1 class="text-3xl sm:text-4xl font-display text-white leading-tight">{{ event.title }}</h1>
+                <h1 class="text-3xl sm:text-4xl font-display text-white leading-tight break-words">{{ event.title }}</h1>
             </div></div>
         </div>
 

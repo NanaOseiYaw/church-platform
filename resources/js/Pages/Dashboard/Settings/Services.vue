@@ -111,17 +111,26 @@ const selectCls = 'w-full px-3 py-2 text-sm bg-white border border-neutral-200 r
                         </div>
                         <div>
                             <label class="block text-xs font-medium text-neutral-600 mb-1">Time *</label>
-                            <input aria-label="Time" v-model="service.time" type="time" :class="inputCls" />
+                            <input aria-label="Time" v-model="service.time" type="time" :class="inputCls" required />
+                            <p v-if="(form.errors as any)[`service_times.${index}.time`]" class="mt-0.5 text-xs text-rose-700">
+                                {{ (form.errors as any)[`service_times.${index}.time`] }}
+                            </p>
                         </div>
                         <div>
                             <label class="block text-xs font-medium text-neutral-600 mb-1">Type</label>
                             <select aria-label="Type" v-model="service.type" :class="selectCls">
                                 <option v-for="t in types" :key="t.value" :value="t.value">{{ t.label }}</option>
                             </select>
+                            <p v-if="service.type === 'youth'" class="mt-1 text-xs text-neutral-600">
+                                Shown on the Youth page only, not with the church services.
+                            </p>
                         </div>
                         <div>
                             <label class="block text-xs font-medium text-neutral-600 mb-1">Location / Room</label>
                             <input aria-label="Location / Room" v-model="service.location" :class="inputCls" placeholder="Main Auditorium" />
+                            <p v-if="service.type === 'youth'" class="mt-1 text-xs text-neutral-600">
+                                A room in the church, or a full address with a comma if it is somewhere else.
+                            </p>
                         </div>
                         <div class="sm:col-span-2">
                             <label class="block text-xs font-medium text-neutral-600 mb-1">Notes</label>

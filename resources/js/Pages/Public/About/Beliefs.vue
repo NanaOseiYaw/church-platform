@@ -56,8 +56,7 @@ const icons: Record<string, any> = {
                 <li
                     v-for="(tenet, i) in tenets"
                     :key="tenet.title"
-                    class="reveal group flex flex-col bg-white border border-neutral-100 rounded-2xl overflow-hidden hover:shadow-elevated hover:-translate-y-1 transition-all duration-300"
-                    :class="`reveal-delay-${Math.min(i + 1, 4)}`"
+                    class="flex flex-col bg-white border border-neutral-100 rounded-2xl overflow-hidden"
                 >
                     <!-- Illustration -->
                     <div
@@ -93,7 +92,7 @@ const icons: Record<string, any> = {
                     </div>
 
                     <div class="flex flex-col flex-1 p-6">
-                        <h2 class="text-lg font-semibold text-neutral-900 tracking-tight group-hover:text-brand-700 transition-colors">
+                        <h2 class="text-lg font-semibold text-neutral-900 tracking-tight">
                             {{ tenet.title }}
                         </h2>
                         <p class="mt-2 text-sm text-neutral-600 leading-relaxed flex-1">

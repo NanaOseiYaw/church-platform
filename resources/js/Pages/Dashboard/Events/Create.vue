@@ -315,6 +315,7 @@ function submit() {
                         label="Category (optional)"
                         v-model="form.category"
                         placeholder="e.g. Worship, Youth, Outreach…"
+                        hint="Use Youth or PENSA to show this event on the Youth page."
                         :error="form.errors.category"
                     />
 

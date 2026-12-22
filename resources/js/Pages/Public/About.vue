@@ -61,7 +61,7 @@ const heroSubtitle = computed(() => {
         <!-- Mission + Values -->
         <SectionWrapper bg="white">
             <div :class="values.length > 0 ? 'grid lg:grid-cols-2 gap-16 items-start' : 'max-w-2xl'">
-                <div class="reveal">
+                <div>
                     <div class="flex items-center gap-3 mb-5">
                         <span class="text-xs font-semibold tracking-[0.2em] uppercase text-brand-500">Our Mission</span>
                     </div>
@@ -85,13 +85,13 @@ const heroSubtitle = computed(() => {
                     </AppButton>
                 </div>
 
-                <div v-if="values.length > 0" class="grid grid-cols-2 gap-4 reveal reveal-delay-2">
+                <div v-if="values.length > 0" class="grid grid-cols-2 gap-4">
                     <div
                         v-for="value in values"
                         :key="value.title"
-                        class="group rounded-2xl border border-neutral-100 bg-neutral-50 p-6 hover:border-brand-100 hover:bg-brand-50/30 hover:-translate-y-1 transition-all duration-300"
+                        class="rounded-2xl border border-neutral-100 bg-neutral-50 p-6"
                     >
-                        <h3 class="font-semibold text-neutral-900 mb-2 group-hover:text-brand-700 transition-colors">{{ value.title }}</h3>
+                        <h3 class="font-semibold text-neutral-900 mb-2">{{ value.title }}</h3>
                         <p class="text-sm text-neutral-500 leading-relaxed">{{ value.description }}</p>
                     </div>
                 </div>
@@ -105,7 +105,7 @@ const heroSubtitle = computed(() => {
         -->
         <SectionWrapper bg="dark">
             <div class="max-w-3xl">
-                <div class="flex flex-wrap items-center gap-3 mb-6 reveal">
+                <div class="flex flex-wrap items-center gap-3 mb-6">
                     <span class="text-xs font-semibold tracking-[0.2em] uppercase text-brand-400">
                         {{ vision2028.title }}
                     </span>
@@ -114,19 +114,19 @@ const heroSubtitle = computed(() => {
                     </span>
                 </div>
 
-                <h2 class="text-3xl md:text-4xl font-display text-white leading-tight reveal reveal-delay-1">
+                <h2 class="text-3xl md:text-4xl font-display text-white leading-tight">
                     {{ vision2028.theme }}
                 </h2>
 
-                <p class="mt-6 text-base text-white/70 leading-relaxed reveal reveal-delay-2">
+                <p class="mt-6 text-base text-white/70 leading-relaxed">
                     {{ vision2028.aspiration }}
                 </p>
-                <p class="mt-4 text-sm text-white/65 leading-relaxed reveal reveal-delay-2">
+                <p class="mt-4 text-sm text-white/65 leading-relaxed">
                     {{ vision2028.context }}
                 </p>
 
                 <!-- Slogans -->
-                <ul class="mt-8 flex flex-wrap gap-2.5 reveal reveal-delay-3">
+                <ul class="mt-8 flex flex-wrap gap-2.5">
                     <li
                         v-for="slogan in vision2028.slogans"
                         :key="slogan"
@@ -140,10 +140,9 @@ const heroSubtitle = computed(() => {
             <!-- The four strategic approaches -->
             <ol class="mt-14 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
                 <li
-                    v-for="(approach, i) in vision2028.approaches"
+                    v-for="approach in vision2028.approaches"
                     :key="approach.number"
-                    class="reveal border-t border-white/10 pt-6"
-                    :class="`reveal-delay-${Math.min(i + 1, 4)}`"
+                    class="border-t border-white/10 pt-6"
                 >
                     <span class="text-xs font-semibold tabular-nums text-brand-400">{{ approach.number }}</span>
                     <h3 class="mt-2 text-lg font-semibold text-white tracking-tight">{{ approach.title }}</h3>
@@ -152,7 +151,7 @@ const heroSubtitle = computed(() => {
             </ol>
 
             <!-- The denomination's own mission statement -->
-            <figure class="mt-16 max-w-2xl border-l-2 border-brand-400/70 pl-5 reveal">
+            <figure class="mt-16 max-w-2xl border-l-2 border-brand-400/70 pl-5">
                 <blockquote class="font-display text-lg md:text-xl text-white/90 leading-relaxed">
                     &ldquo;{{ copMission }}&rdquo;
                 </blockquote>
@@ -171,14 +170,13 @@ const heroSubtitle = computed(() => {
             />
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 <div
-                    v-for="(member, i) in team"
+                    v-for="member in team"
                     :key="member.name"
-                    class="group bg-white border border-neutral-100 rounded-2xl overflow-hidden hover:shadow-elevated hover:-translate-y-1 transition-all duration-300 reveal"
-                    :class="`reveal-delay-${Math.min(i + 1, 4)}`"
+                    class="bg-white border border-neutral-100 rounded-2xl overflow-hidden"
                 >
                     <!-- Photo -->
                     <div class="relative aspect-[4/3] bg-gradient-to-br from-brand-900 to-neutral-900 overflow-hidden">
-                        <img v-if="member.image" :src="member.image" :alt="member.name" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                        <img v-if="member.image" :src="member.image" :alt="member.name" class="w-full h-full object-cover" />
                         <div v-else class="absolute inset-0 flex items-end p-5">
                             <div class="absolute inset-0" style="background: linear-gradient(135deg, rgba(30,90,168,0.3), rgba(15,15,20,0.9));"></div>
                             <User class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 text-white/20" />

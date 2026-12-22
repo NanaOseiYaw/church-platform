@@ -3,7 +3,6 @@ import { Head } from '@inertiajs/vue3'
 import AppNav from '@/Components/Navigation/AppNav.vue'
 import AppFooter from '@/Components/Navigation/AppFooter.vue'
 import CookieBanner from '@/Components/Legal/CookieBanner.vue'
-import { useScrollReveal } from '@/composables/useScrollReveal'
 import { useFlash } from '@/composables/useFlash'
 import { useBrandColor } from '@/composables/useBrandColor'
 import { useChurch } from '@/composables/useChurch'
@@ -17,7 +16,6 @@ withDefaults(defineProps<{
     ogImage: null,
 })
 
-useScrollReveal()
 useBrandColor()
 
 const { church } = useChurch()

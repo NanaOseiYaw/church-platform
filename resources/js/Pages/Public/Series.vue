@@ -47,7 +47,7 @@ function dateRange(item: { started_at: string | null; ended_at: string | null })
                     v-for="series in seriesList"
                     :key="series.id"
                     :href="`/series/${series.id}`"
-                    class="group block bg-white border border-neutral-200 rounded-2xl p-6 hover:border-neutral-300 hover:shadow-md transition-all duration-200"
+                    class="group block bg-white border border-neutral-200 rounded-2xl p-6 hover:border-brand-300 transition-colors duration-150"
                 >
                     <!-- Icon -->
                     <div class="w-10 h-10 rounded-xl bg-brand-50 flex items-center justify-center mb-4 group-hover:bg-brand-100 transition-colors">

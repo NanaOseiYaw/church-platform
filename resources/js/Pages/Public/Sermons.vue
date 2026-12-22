@@ -59,7 +59,7 @@ const uniqueSeries = computed(() => {
             <div v-if="uniqueSeries.length" class="flex flex-wrap gap-2 mb-10">
                 <button
                     type="button"
-                    class="px-4 py-2 text-sm font-medium rounded-full border transition-all duration-150"
+                    class="px-4 py-2 text-sm font-medium rounded-full border transition-colors duration-150"
                     :class="activeSeries === null
                         ? 'bg-neutral-900 text-white border-neutral-900'
                         : 'bg-white text-neutral-600 border-neutral-200 hover:border-neutral-300 hover:bg-neutral-50'"
@@ -71,7 +71,7 @@ const uniqueSeries = computed(() => {
                     v-for="s in uniqueSeries"
                     :key="s"
                     type="button"
-                    class="px-4 py-2 text-sm font-medium rounded-full border transition-all duration-150"
+                    class="px-4 py-2 text-sm font-medium rounded-full border transition-colors duration-150"
                     :class="activeSeries === s
                         ? 'bg-neutral-900 text-white border-neutral-900'
                         : 'bg-white text-neutral-600 border-neutral-200 hover:border-neutral-300 hover:bg-neutral-50'"

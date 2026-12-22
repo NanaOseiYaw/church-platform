@@ -82,8 +82,11 @@ Decided by the user for the current tenant (COP Amsterdam):
 - **Absent — never fabricate:** testimonials or quotes, attendance or membership
   figures, founding year, leadership bios, event listings. The Youth page shipped with
   invented stats, quotes and events once; they were removed (2026-11-27). Show an
-  honest empty state or hide the section until real content exists. Unconfirmed on the
-  Youth page: "Fridays · 6:00 PM · Ages 13–30" and its placeholder gallery.
+  honest empty state or hide the section until real content exists. Confirmed for
+  Youth & PENSA (user, 2026-12-22): Saturdays 18:00 at Kempering 58, ages 13–30. The
+  youth leader's name is not to be published yet. Slogan: "Arise and shine!" (from
+  pentecost.ca/youth-pensa-ministry). Scroll fades and hover lifts were removed from the
+  public site at the user's request; do not add them back.
 
 ## Product Principles
 

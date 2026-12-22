@@ -14,7 +14,7 @@ const link = props.href ?? `/sermons/${props.sermon.slug ?? props.sermon.id}`
 <template>
     <a
         :href="link"
-        class="group block bg-white rounded-2xl overflow-hidden border border-neutral-100 hover:border-neutral-200 hover:shadow-lg transition-all duration-300"
+        class="group block bg-white rounded-2xl overflow-hidden border border-neutral-100 hover:border-brand-300 transition-colors duration-150"
     >
         <!-- Thumbnail -->
         <div class="relative aspect-video overflow-hidden bg-neutral-900">
@@ -22,7 +22,7 @@ const link = props.href ?? `/sermons/${props.sermon.slug ?? props.sermon.id}`
                 v-if="sermon.thumbnail"
                 :src="sermon.thumbnail"
                 alt=""
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                class="w-full h-full object-cover"
                 loading="lazy"
             />
             <div
@@ -33,7 +33,7 @@ const link = props.href ?? `/sermons/${props.sermon.slug ?? props.sermon.id}`
             </div>
 
             <!-- Play overlay -->
-            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/30">
+            <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-150 bg-black/30">
                 <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-xl">
                     <Play class="w-5 h-5 text-neutral-900 fill-neutral-900 translate-x-0.5" />
                 </div>

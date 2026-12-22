@@ -62,10 +62,10 @@ function initials(name: string): string {
 
             <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 <article
-                    v-for="(leader, i) in leaders"
+                    v-for="leader in leaders"
                     :key="`${leader.name}-${leader.role}`"
-                    class="group bg-white border border-neutral-100 rounded-2xl p-7 hover:shadow-elevated hover:-translate-y-1 transition-all duration-300 reveal"
-                    :class="[`reveal-delay-${Math.min(i + 1, 4)}`, isTemplate && 'opacity-80']"
+                    class="bg-white border border-neutral-100 rounded-2xl p-7"
+                    :class="isTemplate && 'opacity-80'"
                 >
                     <!-- Photo, or initials fallback -->
                     <img
@@ -83,7 +83,7 @@ function initials(name: string): string {
                         <span class="text-sm font-semibold text-brand-600 tracking-wide">{{ initials(leader.name) }}</span>
                     </div>
 
-                    <h2 class="font-semibold text-neutral-900 text-lg tracking-tight group-hover:text-brand-700 transition-colors">
+                    <h2 class="font-semibold text-neutral-900 text-lg tracking-tight">
                         {{ leader.name }}
                     </h2>
                     <p class="mt-0.5 text-sm font-medium text-brand-600">{{ leader.role }}</p>

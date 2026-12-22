@@ -60,7 +60,7 @@ withDefaults(defineProps<{
             >
                 <slot name="icon" />
                 {{ linkLabel }}
-                <ArrowRight class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+                <ArrowRight class="w-4 h-4" aria-hidden="true" />
             </a>
             <Link
                 v-else
@@ -69,7 +69,7 @@ withDefaults(defineProps<{
                 :class="stacked ? '' : 'sm:self-auto'"
             >
                 {{ linkLabel }}
-                <ArrowRight class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+                <ArrowRight class="w-4 h-4" aria-hidden="true" />
             </Link>
         </template>
     </div>

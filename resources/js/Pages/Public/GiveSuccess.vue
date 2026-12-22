@@ -13,7 +13,7 @@ const { church } = useChurch()
         description="Your gift has been received. Thank you for your generosity."
     >
         <div class="min-h-[70vh] flex items-center justify-center bg-white px-6 py-24">
-            <div class="text-center max-w-md reveal">
+            <div class="text-center max-w-md">
 
                 <div class="w-20 h-20 rounded-full bg-emerald-50 flex items-center justify-center mx-auto mb-6">
                     <CheckCircle class="w-10 h-10 text-emerald-500" />

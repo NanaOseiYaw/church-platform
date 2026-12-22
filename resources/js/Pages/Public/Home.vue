@@ -168,7 +168,7 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
             <div class="relative z-10 mx-auto w-full max-w-7xl px-6 lg:px-8 flex-1 flex flex-col justify-center pt-16 sm:pt-24 pb-10 sm:pb-12">
 
                 <!-- Eyebrow + live chip row -->
-                <div class="flex flex-wrap items-center gap-4 md:gap-8 mb-6 sm:mb-8 reveal">
+                <div class="flex flex-wrap items-center gap-4 md:gap-8 mb-6 sm:mb-8">
                     <div class="flex items-center gap-3 min-w-0">
                         <span class="text-xs font-semibold tracking-[0.2em] uppercase text-brand-200 text-balance">
                             {{ church.name }}
@@ -181,14 +181,14 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
                 </div>
 
                 <!-- Massive editorial headline — driven by church.tagline -->
-                <h1 class="font-display leading-[0.95] tracking-tight text-balance mb-6 sm:mb-8 reveal reveal-delay-1"
+                <h1 class="font-display leading-[0.95] tracking-tight text-balance mb-6 sm:mb-8"
                     style="font-size: clamp(2.5rem, 11.6vw, 8.5rem);">
                     <span v-if="heroHeadline.start" class="block text-white">{{ heroHeadline.start }}</span>
                     <span class="block gradient-text-light">{{ heroHeadline.last }}</span>
                 </h1>
 
                 <!-- Subhead + CTA side-by-side on desktop -->
-                <div class="grid gap-6 mb-8 sm:mb-10 reveal reveal-delay-2">
+                <div class="grid gap-6 mb-8 sm:mb-10">
                     <p class="text-base sm:text-lg text-white/75 leading-relaxed max-w-lg">
                         {{ heroDescription ?? church.description ?? 'A community united in faith, purpose, and love — welcoming all who seek to know God.' }}
                     </p>
@@ -218,7 +218,7 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
                 </div>
 
                 <!-- Bottom divider row: stats + service times -->
-                <div class="flex flex-wrap items-center justify-between gap-y-5 gap-x-8 pt-6 sm:pt-8 border-t border-white/8 reveal reveal-delay-3">
+                <div class="flex flex-wrap items-center justify-between gap-y-5 gap-x-8 pt-6 sm:pt-8 border-t border-white/8">
                     <!-- Stats — shown only when configured in Settings → Homepage -->
                     <div v-if="stats.length > 0" class="flex flex-wrap gap-x-8 gap-y-3">
                         <div v-for="stat in stats" :key="stat.label" class="flex items-baseline gap-2">
@@ -323,7 +323,7 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
                 <SermonCard
                     :sermon="latestSermons[0]"
                     featured
-                    class="reveal self-start lg:col-span-7 lg:col-start-1 lg:row-span-2 lg:row-start-1"
+                    class="self-start lg:col-span-7 lg:col-start-1 lg:row-span-2 lg:row-start-1"
                 />
                 <ul
                     v-if="latestSermons.length > 1"
@@ -341,7 +341,7 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
                                     alt=""
                                     loading="lazy"
                                     decoding="async"
-                                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                                    class="h-full w-full object-cover"
                                 />
                             </span>
                             <span class="min-w-0">
@@ -369,7 +369,7 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
                     stacked
                     class="!mb-0 lg:col-span-5"
                 />
-                <EventCard :event="featuredEvents[0]" class="reveal lg:col-span-6 lg:col-start-7" />
+                <EventCard :event="featuredEvents[0]" class="lg:col-span-6 lg:col-start-7" />
             </div>
             <template v-else>
                 <SectionHeader
@@ -381,11 +381,10 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
                 />
                 <div class="grid grid-cols-1 gap-6 sm:grid-cols-2" :class="featuredEvents.length >= 3 ? 'lg:grid-cols-3' : ''">
                     <EventCard
-                        v-for="(event, i) in featuredEvents"
+                        v-for="event in featuredEvents"
                         :key="event.id"
                         :event="event"
-                        class="reveal"
-                        :class="`reveal-delay-${i + 1}`"
+                       
                     />
                 </div>
             </template>
@@ -395,7 +394,7 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
         <section v-if="ministryHighlights.length > 0 && sectionVisibility.ministry" class="gradient-dark-mesh py-24 md:py-32 relative overflow-hidden">
             <div class="relative mx-auto max-w-7xl px-6 lg:px-8">
                 <div class="grid lg:grid-cols-2 gap-16 items-center">
-                    <div class="reveal">
+                    <div>
                         <div class="flex items-center gap-3 mb-6">
                             <span class="text-xs font-semibold tracking-[0.2em] uppercase text-brand-400">Community</span>
                         </div>
@@ -411,12 +410,12 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
                             class="group inline-flex items-center gap-1.5 py-2 font-semibold text-white hover:text-brand-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-sm"
                         >
                             All ministries
-                            <ArrowRight class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+                            <ArrowRight class="w-4 h-4" aria-hidden="true" />
                         </Link>
                     </div>
 
                     <!-- Each ministry links to its own page. -->
-                    <ul class="divide-y divide-white/10 border-y border-white/10 reveal reveal-delay-2">
+                    <ul class="divide-y divide-white/10 border-y border-white/10">
                         <li v-for="ministry in ministryHighlights" :key="ministry.name">
                             <Link
                                 :href="ministry.href"
@@ -426,7 +425,7 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
                                     <span class="block font-display text-2xl text-white group-hover:text-brand-200">{{ normaliseCaps(ministry.name) }}</span>
                                     <span v-if="ministry.description" class="mt-1 block text-sm leading-relaxed text-white/75">{{ ministry.description }}</span>
                                 </span>
-                                <ArrowRight class="w-5 h-5 shrink-0 text-white/50 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-white" aria-hidden="true" />
+                                <ArrowRight class="w-5 h-5 shrink-0 text-white/50 transition-colors duration-150 group-hover:text-white" aria-hidden="true" />
                             </Link>
                         </li>
                     </ul>
@@ -444,10 +443,9 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
             />
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div
-                    v-for="(t, i) in testimonials"
+                    v-for="t in testimonials"
                     :key="t.name"
-                    class="relative bg-neutral-50 border border-neutral-100 rounded-2xl p-7 text-left hover:shadow-elevated hover:-translate-y-0.5 transition-all duration-300 reveal"
-                    :class="`reveal-delay-${i + 1}`"
+                    class="relative bg-neutral-50 border border-neutral-100 rounded-2xl p-7 text-left"
                 >
                     <!-- Large quote mark -->
                     <div class="font-display text-5xl text-brand-200 leading-none mb-4 select-none" aria-hidden="true">"</div>
@@ -472,11 +470,10 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
             />
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <AnnouncementCard
-                    v-for="(ann, i) in announcements"
+                    v-for="ann in announcements"
                     :key="ann.id"
                     :announcement="ann"
-                    class="reveal"
-                    :class="`reveal-delay-${i + 1}`"
+                   
                 />
             </div>
         </SectionWrapper>
@@ -533,7 +530,7 @@ const heroHasMedia = computed(() => !!props.heroImage || videoAllowed.value)
                         <Link
                             href="/live"
                             aria-label="Watch the live stream"
-                            class="w-20 h-20 rounded-full gradient-brand flex items-center justify-center shadow-2xl hover:scale-105 transition-transform duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-neutral-950"
+                            class="w-20 h-20 rounded-full gradient-brand flex items-center justify-center shadow-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-neutral-950"
                         >
                             <Play class="w-8 h-8 text-white ml-1" aria-hidden="true" />
                         </Link>
