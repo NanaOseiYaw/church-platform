@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useForm } from '@inertiajs/vue3'
+import { Link, useForm } from '@inertiajs/vue3'
 import PublicLayout from '@/Layouts/PublicLayout.vue'
 import SectionWrapper from '@/Components/UI/SectionWrapper.vue'
 import PageHero from '@/Components/UI/PageHero.vue'
@@ -42,7 +42,14 @@ const form = useForm({
 })
 
 function submit() {
-    form.post('/contact', { preserveScroll: true })
+    form.post('/contact', {
+        preserveScroll: true,
+        // Clear the form only once the message was really sent. When sending
+        // fails the server answers with an error and the text stays, to retry.
+        onSuccess: (page) => {
+            if ((page.props as any).flash?.success) form.reset()
+        },
+    })
 }
 </script>
 
@@ -166,6 +173,10 @@ function submit() {
                             <AppButton type="submit" variant="primary" size="lg" :disabled="form.processing" class="w-full">
                                 {{ form.processing ? 'Sending…' : 'Send Message' }}
                             </AppButton>
+                            <p class="text-xs text-neutral-500 leading-relaxed">
+                                We use your name and email only to answer your message.
+                                Read how in our <Link href="/privacy" class="font-medium text-brand-700 underline underline-offset-2 hover:text-brand-800">privacy policy</Link>.
+                            </p>
                         </form>
                     </div>
                 </div>

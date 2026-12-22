@@ -66,6 +66,12 @@ class HandleInertiaRequests extends Middleware
                 'email'          => $church->email,
                 'socials'        => $church->socials ?? [],
                 'seo'            => $church->settings['seo'] ?? [],
+                // Business details for the footer and legal pages (Settings → Profile).
+                'legal'          => [
+                    'kvk'  => $church->registration_number ?: null,
+                    'rsin' => $church->settings['legal']['rsin'] ?? null,
+                    'anbi' => (bool) ($church->settings['legal']['anbi'] ?? false),
+                ],
                 'footerNav'      => array_merge(
                     $this->defaultFooterNav(),
                     $church->settings['website']['footer_nav'] ?? []
@@ -83,6 +89,7 @@ class HandleInertiaRequests extends Middleware
                 'email'          => config('church.email'),
                 'socials'        => config('church.socials', []),
                 'seo'            => [],
+                'legal'          => ['kvk' => null, 'rsin' => null, 'anbi' => false],
                 'footerNav'      => $this->defaultFooterNav(),
             ],
 

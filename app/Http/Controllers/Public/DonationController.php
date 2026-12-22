@@ -8,19 +8,23 @@ use Inertia\Response;
 
 class DonationController extends Controller
 {
-    /** Default funds shown when none have been configured in Settings → Donations. */
+    /**
+     * The fund shown when none have been set up in Settings → Donations.
+     *
+     * Only one, and deliberately general. The old defaults (a Building Fund "to
+     * build a permanent home", a Missions Fund, Benevolence) described projects
+     * this church may not have, which is asking for money under a false purpose.
+     * Real funds are added by an admin.
+     */
     private const DEFAULT_FUNDS = [
-        ['id' => 'general',     'name' => 'General Fund',  'description' => 'Support our day-to-day ministry and operations.',            'icon' => 'church'],
-        ['id' => 'building',    'name' => 'Building Fund', 'description' => 'Help us build a permanent home for our congregation.',        'icon' => 'building'],
-        ['id' => 'missions',    'name' => 'Missions Fund', 'description' => 'Support our local and global outreach efforts.',               'icon' => 'globe'],
-        ['id' => 'benevolence', 'name' => 'Benevolence',   'description' => 'Help families in need within our community.',                 'icon' => 'heart'],
+        ['id' => 'general', 'name' => 'General giving', 'description' => 'Supports the work of the church.', 'icon' => 'church'],
     ];
 
     public function __invoke(): Response
     {
         $church           = app('church');
         $donationSettings = $church?->settings['donations'] ?? [];
-        $funds            = $donationSettings['funds'] ?? self::DEFAULT_FUNDS;
+        $funds            = ($donationSettings['funds'] ?? null) ?: self::DEFAULT_FUNDS; // [] after an admin saves no funds
 
         return Inertia::render('Public/Donate', [
             'funds'            => $funds,

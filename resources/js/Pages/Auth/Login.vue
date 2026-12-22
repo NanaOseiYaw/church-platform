@@ -104,7 +104,7 @@ function submit() {
                         />
                         <button :aria-label="showPassword ? 'Hide password' : 'Show password'"
                             type="button"
-                            class="absolute right-3 top-8 text-neutral-400 hover:text-neutral-600"
+                            class="absolute right-3 top-8 text-neutral-500 hover:text-neutral-700"
                             @click="showPassword = !showPassword"
                             tabindex="-1"
                         >
@@ -128,10 +128,10 @@ function submit() {
                     </AppButton>
                 </form>
 
-                <p class="text-xs text-neutral-400 text-center mt-8">
-                    By signing in you agree to our
-                    <a href="#" class="hover:text-neutral-600 underline underline-offset-2">Terms</a> and
-                    <a href="#" class="hover:text-neutral-600 underline underline-offset-2">Privacy Policy</a>.
+                <p class="text-xs text-neutral-500 text-center mt-8">
+                    Read our
+                    <Link href="/terms" class="hover:text-neutral-700 underline underline-offset-2">Terms of use</Link> and
+                    <Link href="/privacy" class="hover:text-neutral-700 underline underline-offset-2">Privacy policy</Link>.
                 </p>
             </div>
         </div>

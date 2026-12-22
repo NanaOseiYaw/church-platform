@@ -146,7 +146,11 @@ class ChurchSettingsController extends Controller
                 'founded_year', 'registration_number',
                 'address', 'phone', 'email',
                 'timezone', 'language',
-            ]),
+            ]) + [
+                // Shown in the footer and the legal pages once filled in.
+                'rsin' => $this->getSettings('legal')['rsin'] ?? null,
+                'anbi' => (bool) ($this->getSettings('legal')['anbi'] ?? false),
+            ],
         ]);
     }
 
@@ -171,10 +175,22 @@ class ChurchSettingsController extends Controller
             'email'               => ['nullable', 'email', 'max:100'],
             'timezone'            => ['nullable', 'string', 'max:60'],
             'language'            => ['nullable', 'string', 'max:10'],
+            // Dutch RSIN: the 9-digit tax number of a legal entity.
+            'rsin'                => ['nullable', 'string', 'regex:/^\d{9}$/'],
+            'anbi'                => ['boolean'],
+        ], [
+            'rsin.regex' => 'An RSIN is 9 digits, without spaces.',
         ]);
 
+        $legal = [
+            'rsin' => $validated['rsin'] ?? null,
+            'anbi' => (bool) ($validated['anbi'] ?? false),
+        ];
+        unset($validated['rsin'], $validated['anbi']);
+
         $church->update($validated);
-        $this->auditSettings($request, 'settings.profile.updated', $old, $validated);
+        $this->saveSettings('legal', $legal);
+        $this->auditSettings($request, 'settings.profile.updated', $old, $validated + $legal);
 
         return back()->with('success', 'Church profile saved.');
     }
@@ -1188,9 +1204,10 @@ class ChurchSettingsController extends Controller
         $validated = $request->validate([
             'meta_title'          => ['nullable', 'string', 'max:80'],
             'meta_description'    => ['nullable', 'string', 'max:200'],
-            'google_analytics_id' => ['nullable', 'string', 'max:30'],
-            'clarity_id'          => ['nullable', 'string', 'max:30'],
-            'robots'              => ['nullable', Rule::in(['index,follow', 'noindex,follow', 'index,nofollow', 'noindex,nofollow'])],
+            // Strict formats: these IDs are written into the page's script tags.
+            'google_analytics_id' => ['nullable', 'string', 'max:30', 'regex:/^G-[A-Z0-9]{4,20}$/'],
+            'clarity_id'          => ['nullable', 'string', 'max:30', 'regex:/^[a-z0-9]{6,20}$/'],
+            'robots'            => ['nullable', Rule::in(['index,follow', 'noindex,follow', 'index,nofollow', 'noindex,nofollow'])],
         ]);
 
         $this->saveSettings('seo', $validated);

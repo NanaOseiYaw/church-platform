@@ -44,6 +44,10 @@ class SitemapController extends Controller
             ['loc' => $baseUrl . '/contact',       'changefreq' => 'yearly',  'priority' => '0.6'],
             ['loc' => $baseUrl . '/give',          'changefreq' => 'monthly', 'priority' => '0.6'],
             ['loc' => $baseUrl . '/live',          'changefreq' => 'weekly',  'priority' => '0.6'],
+            ['loc' => $baseUrl . '/privacy',       'changefreq' => 'yearly',  'priority' => '0.3'],
+            ['loc' => $baseUrl . '/cookies',       'changefreq' => 'yearly',  'priority' => '0.3'],
+            ['loc' => $baseUrl . '/terms',         'changefreq' => 'yearly',  'priority' => '0.3'],
+            ['loc' => $baseUrl . '/giving-terms',  'changefreq' => 'yearly',  'priority' => '0.3'],
         ];
 
         // ── Individual sermons ────────────────────────────────────────────────

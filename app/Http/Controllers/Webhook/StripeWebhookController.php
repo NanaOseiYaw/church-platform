@@ -71,7 +71,7 @@ class StripeWebhookController extends Controller
                 'church_id'    => $church->id,
                 'fund_id'      => $session->metadata->fund_id ?? 'general',
                 'amount_cents' => $session->amount_total   ?? 0,
-                'currency'     => $session->currency       ?? 'usd',
+                'currency'     => $session->currency       ?? 'eur',
                 'donor_email'  => $session->customer_details?->email ?? null,
                 'donor_name'   => $session->customer_details?->name  ?? null,
                 'status'       => 'completed',

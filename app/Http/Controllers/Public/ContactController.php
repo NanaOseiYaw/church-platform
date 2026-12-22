@@ -39,12 +39,13 @@ class ContactController extends Controller
         try {
             Mail::to($recipient)->send(new ContactFormMail($validated));
         } catch (\Throwable) {
-            // Log silently — visitors never see a 500.
-            // Admin should verify MAIL_* env vars if messages stop arriving.
-            logger()->error('ContactFormMail failed to send', [
-                'to'   => $recipient,
-                'from' => $validated['email'],
-            ]);
+            // Visitors never see a 500. The log line names no visitor details
+            // (data minimisation); admins should check the MAIL_* env vars.
+            logger()->error('ContactFormMail failed to send');
+
+            // The message is not stored anywhere else, so say plainly that it was
+            // not delivered instead of thanking the visitor for a lost message.
+            return back()->with('error', 'Your message could not be sent right now. Please try again later, or email us directly.');
         }
 
         return back()->with('success', 'Thank you for your message. We will be in touch soon.');

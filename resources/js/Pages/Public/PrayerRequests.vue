@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { useForm, usePage } from '@inertiajs/vue3'
+import { Link, useForm, usePage } from '@inertiajs/vue3'
 import PublicLayout from '@/Layouts/PublicLayout.vue'
 import SectionWrapper from '@/Components/UI/SectionWrapper.vue'
 import PageHero from '@/Components/UI/PageHero.vue'
@@ -18,6 +18,8 @@ const form = useForm({
     request:      '',
     is_anonymous: false,
     is_private:   false,
+    // Explicit consent: a prayer request can reveal faith or health (GDPR art. 9).
+    consent:      false,
 })
 
 const flashSuccess = computed(() => (page.props as any).flash?.success)
@@ -100,11 +102,13 @@ function submit() {
 
                     <!-- Name (hidden when anonymous) -->
                     <div v-if="!form.is_anonymous">
-                        <label class="block text-sm font-medium text-neutral-700 mb-1">
+                        <label for="prayer-name" class="block text-sm font-medium text-neutral-700 mb-1">
                             Your Name <span class="text-neutral-500 font-normal">(optional)</span>
                         </label>
                         <input
+                            id="prayer-name"
                             v-model="form.name"
+                            autocomplete="name"
                             type="text"
                             placeholder="e.g. John Mensah"
                             class="w-full rounded-xl border border-neutral-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-400 transition"
@@ -113,11 +117,13 @@ function submit() {
 
                     <!-- Email (hidden when anonymous) -->
                     <div v-if="!form.is_anonymous">
-                        <label class="block text-sm font-medium text-neutral-700 mb-1">
-                            Email <span class="text-neutral-500 font-normal">(optional — for follow-up)</span>
+                        <label for="prayer-email" class="block text-sm font-medium text-neutral-700 mb-1">
+                            Email <span class="text-neutral-500 font-normal">(optional, only if you would like us to reply)</span>
                         </label>
                         <input
+                            id="prayer-email"
                             v-model="form.email"
+                            autocomplete="email"
                             type="email"
                             placeholder="you@example.com"
                             class="w-full rounded-xl border border-neutral-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-400 transition"
@@ -126,18 +132,21 @@ function submit() {
 
                     <!-- Request -->
                     <div>
-                        <label class="block text-sm font-medium text-neutral-700 mb-1">
-                            Prayer Request <span class="text-red-500">*</span>
+                        <label for="prayer-request" class="block text-sm font-medium text-neutral-700 mb-1">
+                            Prayer Request <span class="text-rose-700" aria-hidden="true">*</span>
                         </label>
                         <textarea
+                            id="prayer-request"
                             v-model="form.request"
+                            :aria-invalid="!!form.errors.request"
+                            :aria-describedby="form.errors.request ? 'prayer-request-error' : undefined"
                             rows="5"
                             placeholder="Share what's on your heart…"
                             class="w-full rounded-xl border border-neutral-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-400 transition resize-none"
                             :class="{ 'border-red-400': form.errors.request }"
                             required
                         />
-                        <p v-if="form.errors.request" class="mt-1 text-xs text-red-500">{{ form.errors.request }}</p>
+                        <p v-if="form.errors.request" id="prayer-request-error" class="mt-1 text-xs text-rose-700">{{ form.errors.request }}</p>
                     </div>
 
                     <!-- Options -->
@@ -149,7 +158,7 @@ function submit() {
                                 class="w-4 h-4 rounded border-neutral-300 text-brand-600 focus:ring-brand-500"
                             />
                             <span class="flex items-center gap-1.5 text-sm text-neutral-600">
-                                <EyeOff class="w-3.5 h-3.5 text-neutral-400" />
+                                <EyeOff class="w-3.5 h-3.5 text-neutral-500" aria-hidden="true" />
                                 Submit anonymously
                             </span>
                         </label>
@@ -160,10 +169,31 @@ function submit() {
                                 class="w-4 h-4 rounded border-neutral-300 text-brand-600 focus:ring-brand-500"
                             />
                             <span class="flex items-center gap-1.5 text-sm text-neutral-600">
-                                <Lock class="w-3.5 h-3.5 text-neutral-400" />
-                                Keep private (pastors only)
+                                <Lock class="w-3.5 h-3.5 text-neutral-500" aria-hidden="true" />
+                                Keep private (only church administrators read it)
                             </span>
                         </label>
+                    </div>
+
+                    <!-- Explicit consent (required) -->
+                    <div class="rounded-xl bg-neutral-50 border border-neutral-100 p-4">
+                        <label class="flex items-start gap-3 cursor-pointer">
+                            <input
+                                v-model="form.consent"
+                                type="checkbox"
+                                required
+                                :aria-invalid="!!form.errors.consent"
+                                :aria-describedby="form.errors.consent ? 'prayer-consent-error' : undefined"
+                                class="mt-0.5 w-4 h-4 shrink-0 rounded border-neutral-300 text-brand-600 focus:ring-brand-500"
+                            />
+                            <span class="text-sm text-neutral-600 leading-relaxed">
+                                I agree that {{ church?.name ?? 'the church' }} stores my request so that the church
+                                leaders who handle prayer requests can read it and pray for me. I can ask for it to be
+                                deleted at any time.
+                                <Link href="/privacy" class="font-medium text-brand-700 underline underline-offset-2 hover:text-brand-800">Privacy policy</Link>
+                            </span>
+                        </label>
+                        <p v-if="form.errors.consent" id="prayer-consent-error" class="mt-2 text-xs text-rose-700">{{ form.errors.consent }}</p>
                     </div>
 
                     <div class="flex justify-end pt-2">

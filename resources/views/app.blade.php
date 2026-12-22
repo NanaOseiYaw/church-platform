@@ -28,29 +28,10 @@
     {{-- Inertia head --}}
     @inertiaHead
 
-    {{-- Google Analytics (GA4) — only injected when church admin has configured a Measurement ID --}}
-    @php $gaId = app('church')?->settings['seo']['google_analytics_id'] ?? null; @endphp
-    @if($gaId)
-        <script async src="https://www.googletagmanager.com/gtag/js?id={{ $gaId }}"></script>
-        <script>
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '{{ $gaId }}');
-        </script>
-    @endif
-
-    {{-- Microsoft Clarity — only injected when church admin has configured a Project ID --}}
-    @php $clarityId = app('church')?->settings['seo']['clarity_id'] ?? null; @endphp
-    @if($clarityId)
-        <script>
-            (function(c,l,a,r,i,t,y){
-                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)
-            })(window,document,"clarity","script","{{ $clarityId }}");
-        </script>
-    @endif
+    {{-- Analytics (Google Analytics, Microsoft Clarity) is no longer written here.
+         Both set cookies, which Dutch law (Telecommunicatiewet 11.7a) allows only
+         after the visitor agrees. resources/js/composables/useConsent.ts loads them
+         after that choice, using the IDs from Settings -> SEO. --}}
 
     {{-- JSON-LD — Church / Organization schema for Google Knowledge Panel and local search --}}
     @php

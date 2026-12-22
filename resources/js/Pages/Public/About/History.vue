@@ -69,14 +69,14 @@ const { church } = useChurch()
             <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-px bg-neutral-100 border border-neutral-100 rounded-2xl overflow-hidden">
                 <div class="bg-white p-6">
                     <p class="text-3xl font-display text-brand-700 tabular-nums">{{ global.founded }}</p>
-                    <p class="mt-1 text-xs text-neutral-500">Founded in the Gold Coast</p>
+                    <p class="mt-1 text-xs text-neutral-500">The work begins in the Gold Coast</p>
                 </div>
                 <div class="bg-white p-6">
                     <p class="text-3xl font-display text-brand-700 tabular-nums">{{ global.countries }}+</p>
                     <p class="mt-1 text-xs text-neutral-500">Nations served</p>
                 </div>
                 <div class="bg-white p-6">
-                    <p class="text-3xl font-display text-brand-700 tabular-nums">{{ global.membership }}</p>
+                    <p class="text-3xl font-display text-brand-700 tabular-nums">{{ global.membership }}+</p>
                     <p class="mt-1 text-xs text-neutral-500">Members worldwide</p>
                 </div>
                 <div class="bg-white p-6">

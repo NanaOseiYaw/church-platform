@@ -16,6 +16,7 @@ use App\Http\Controllers\Public\GiveController;
 use App\Http\Controllers\Public\SeriesController;
 use App\Http\Controllers\Public\SitemapController;
 use App\Http\Controllers\Public\RobotsController;
+use App\Http\Controllers\Public\LegalController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\PasswordResetController;
@@ -98,6 +99,14 @@ Route::middleware('privacy')->group(function () {
     Route::post('/give/checkout', [GiveController::class, 'checkout'])->name('give.checkout');
     Route::get('/give/thank-you', [GiveController::class, 'success'])->name('give.success');
 });
+
+// ── Legal pages ───────────────────────────────────────────────────────────────
+// Outside the privacy-mode group on purpose: the sign-in and register pages link
+// here, so they must stay readable even when the rest of the site is private.
+Route::get('/privacy',      [LegalController::class, 'privacy'])->name('legal.privacy');
+Route::get('/cookies',      [LegalController::class, 'cookies'])->name('legal.cookies');
+Route::get('/terms',        [LegalController::class, 'terms'])->name('legal.terms');
+Route::get('/giving-terms', [LegalController::class, 'giving'])->name('legal.giving');
 
 // ── Church onboarding (guests only) ───────────────────────────────────────────
 Route::middleware('guest')->group(function () {

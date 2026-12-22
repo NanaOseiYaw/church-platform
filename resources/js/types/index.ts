@@ -41,6 +41,12 @@ export interface ChurchBranding {
         spotify?:   string | null
     }
     seo: ChurchSeo
+    /** Business details from Settings → Profile; null until filled in. */
+    legal: {
+        kvk:  string | null
+        rsin: string | null
+        anbi: boolean
+    }
     footerNav: FooterNav
 }
 

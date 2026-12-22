@@ -21,7 +21,13 @@ class PrayerRequestController extends Controller
 
         $churchId = $this->resolvedChurchId();
 
-        $query = PrayerRequest::where('church_id', $churchId)
+        // The public form promises that a request marked private is read only by
+        // church administrators. Coordinators can see the list, but never those.
+        $canSeePrivate = $request->user()->hasRole('church_admin');
+        $visible = fn () => PrayerRequest::where('church_id', $churchId)
+            ->when(! $canSeePrivate, fn ($q) => $q->where('is_private', false));
+
+        $query = $visible()
             ->when($request->filter === 'unanswered', fn ($q) => $q->where('is_answered', false))
             ->when($request->filter === 'answered',   fn ($q) => $q->where('is_answered', true))
             ->when($request->filter === 'private',    fn ($q) => $q->where('is_private',  true))
@@ -30,9 +36,9 @@ class PrayerRequestController extends Controller
         $requests = $query->paginate(20)->withQueryString();
 
         $stats = [
-            'total'      => PrayerRequest::where('church_id', $churchId)->count(),
-            'unanswered' => PrayerRequest::where('church_id', $churchId)->where('is_answered', false)->count(),
-            'answered'   => PrayerRequest::where('church_id', $churchId)->where('is_answered', true)->count(),
+            'total'      => $visible()->count(),
+            'unanswered' => $visible()->where('is_answered', false)->count(),
+            'answered'   => $visible()->where('is_answered', true)->count(),
         ];
 
         return Inertia::render('Dashboard/PrayerRequests/Index', [

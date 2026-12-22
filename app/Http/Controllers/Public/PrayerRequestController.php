@@ -32,15 +32,23 @@ class PrayerRequestController extends Controller
             'request'      => ['required', 'string', 'max:2000'],
             'is_anonymous' => ['boolean'],
             'is_private'   => ['boolean'],
+            // A prayer request can reveal faith and health, which the GDPR treats
+            // as special-category data, so it is stored only with explicit consent.
+            'consent'      => ['accepted'],
+        ], [
+            'consent.accepted' => 'Please tick the box to agree, so we may store and pray for your request.',
         ]);
+
+        // The flags are optional in the request; a missing one means "no".
+        $anonymous = (bool) ($validated['is_anonymous'] ?? false);
 
         PrayerRequest::create([
             'church_id'    => $churchId,
-            'name'         => $validated['is_anonymous'] ? null : ($validated['name'] ?? null),
-            'email'        => $validated['is_anonymous'] ? null : ($validated['email'] ?? null),
+            'name'         => $anonymous ? null : ($validated['name'] ?? null),
+            'email'        => $anonymous ? null : ($validated['email'] ?? null),
             'request'      => $validated['request'],
-            'is_anonymous' => (bool) ($validated['is_anonymous'] ?? false),
-            'is_private'   => (bool) ($validated['is_private']   ?? false),
+            'is_anonymous' => $anonymous,
+            'is_private'   => (bool) ($validated['is_private'] ?? false),
         ]);
 
         // Notify church admins so prayer requests aren't missed (in-app notification).

@@ -92,7 +92,7 @@ const icons: Record<string, any> = {
                                 aria-hidden="true"
                             />
                         </div>
-                        <span class="text-[10px] font-semibold tabular-nums text-neutral-300">
+                        <span class="text-xs font-semibold tabular-nums text-neutral-500">
                             {{ String(i + 1).padStart(2, '0') }}
                         </span>
                     </div>

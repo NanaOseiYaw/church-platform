@@ -21,8 +21,12 @@ return [
     'founded_year'      => 1937,
     'founder'           => 'Pastor James McKeown',
     'founder_lifespan'  => '1900–1989',
+    // Shown as "over 200 nations" and "more than 5 million". Checked on
+    // 2026-12-22 against thecopglobal.org/about/history, which gives 211 nations
+    // and 5,226,271 members (its 2024 entry). The rounded-down figures stay true
+    // as the church grows; re-check them against that page now and then.
     'countries'         => 200,
-    'global_membership' => '4.8 million',
+    'global_membership' => '5 million',
 
     /*
     |--------------------------------------------------------------------------

@@ -3,6 +3,7 @@ import PublicLayout from '@/Layouts/PublicLayout.vue'
 import SectionWrapper from '@/Components/UI/SectionWrapper.vue'
 import AppButton from '@/Components/UI/AppButton.vue'
 import { useChurch } from '@/composables/useChurch'
+import ConsentEmbed from '@/Components/Legal/ConsentEmbed.vue'
 import { Play, Clock, Radio } from 'lucide-vue-next'
 
 interface PastStream {
@@ -59,15 +60,11 @@ const props = defineProps<{
 
                 <!-- Video frame -->
                 <div class="aspect-video bg-neutral-900 border border-white/10 rounded-2xl overflow-hidden flex items-center justify-center shadow-overlay">
-                    <iframe
-                        v-if="isLive && streamUrl"
-                        :src="streamUrl"
-                        allow="autoplay; fullscreen"
-                        class="w-full h-full"
-                        frameborder="0"
-                    ></iframe>
+                    <div v-if="isLive && streamUrl" class="relative w-full h-full">
+                        <ConsentEmbed :src="streamUrl" title="Livestream" allow="autoplay; fullscreen" />
+                    </div>
                     <div v-else class="text-center px-6">
-                        <div class="w-20 h-20 rounded-full bg-white/8 border border-white/12 flex items-center justify-center mx-auto mb-6 cursor-pointer hover:bg-white/15 hover:scale-105 transition-all duration-300">
+                        <div class="w-20 h-20 rounded-full bg-white/8 border border-white/12 flex items-center justify-center mx-auto mb-6" aria-hidden="true">
                             <Play class="w-9 h-9 text-white/50 ml-1" />
                         </div>
                         <p class="text-white/50 text-base mb-1">Stream is not currently live</p>

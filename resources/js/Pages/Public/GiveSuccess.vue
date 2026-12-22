@@ -24,8 +24,8 @@ const { church } = useChurch()
                 </h1>
 
                 <p class="text-neutral-500 leading-relaxed mb-8">
-                    Your gift to {{ church.name }} has been received and will be put to work
-                    for the ministry. You'll receive a receipt at your email shortly.
+                    Thank you for your gift to {{ church.name }}. If you have a question about
+                    your gift, please contact us.
                 </p>
 
                 <div class="flex gap-3 justify-center">

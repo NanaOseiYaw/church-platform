@@ -489,7 +489,7 @@ function removeHeroVideo() {
                 <!-- Empty state -->
                 <div v-if="form.stats.length === 0" class="px-5 py-8 text-center">
                     <p class="text-sm text-neutral-500">No stats added — the stats banner will be hidden on the public site.</p>
-                    <p class="text-xs text-neutral-500 mt-1">Add up to 6 stats (e.g. "500+ Members", "12 Departments").</p>
+                    <p class="text-xs text-neutral-500 mt-1">Add up to 6 stats, such as how many ministries meet. Use only numbers you can back up.</p>
                 </div>
 
                 <!-- Stat rows -->
@@ -537,7 +537,7 @@ function removeHeroVideo() {
                         <MessageSquare class="w-4 h-4 text-neutral-400 shrink-0" />
                         <div>
                             <h3 class="text-sm font-semibold text-neutral-900">Testimonials</h3>
-                            <p class="text-xs text-neutral-500 mt-0.5">Quotes from church members shown in the testimonials section.</p>
+                            <p class="text-xs text-neutral-500 mt-0.5">Quotes from church members shown in the testimonials section. Add only real words from real people, with their permission to show their name.</p>
                         </div>
                     </div>
                     <AppButton type="button" variant="outline" size="sm" @click="addTestimonial" :disabled="form.testimonials.length >= 10">

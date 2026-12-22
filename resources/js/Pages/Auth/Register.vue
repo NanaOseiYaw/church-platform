@@ -84,9 +84,11 @@ function submit() {
                 </form>
             </div>
 
-            <p class="text-xs text-neutral-400 text-center mt-6">
+            <p class="text-xs text-neutral-500 text-center mt-6">
                 By creating an account you agree to our
-                <a href="#" class="hover:text-neutral-600 underline underline-offset-2">Terms of Service</a>.
+                <Link href="/terms" class="hover:text-neutral-700 underline underline-offset-2">Terms of use</Link>.
+                Our <Link href="/privacy" class="hover:text-neutral-700 underline underline-offset-2">Privacy policy</Link>
+                explains how we use your details.
             </p>
         </div>
     </div>

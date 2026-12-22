@@ -20,6 +20,8 @@ interface Church {
     email: string | null
     timezone: string | null
     language: string | null
+    rsin: string | null
+    anbi: boolean
 }
 
 const props = defineProps<{ church: Church }>()
@@ -38,6 +40,8 @@ const form = useForm({
     email:               props.church.email               ?? '',
     timezone:            props.church.timezone            ?? 'UTC',
     language:            props.church.language            ?? 'en',
+    rsin:                props.church.rsin                ?? '',
+    anbi:                props.church.anbi                ?? false,
 })
 
 function submit() {
@@ -195,7 +199,7 @@ const languages = [
             <div class="bg-white border border-neutral-100 rounded-xl divide-y divide-neutral-100">
                 <div class="px-5 py-4">
                     <h3 class="text-sm font-semibold text-neutral-900">Details</h3>
-                    <p class="text-xs text-neutral-500 mt-0.5">Official registration and founding information.</p>
+                    <p class="text-xs text-neutral-500 mt-0.5">Official registration details. Shown in the website footer and on the privacy and giving pages once filled in.</p>
                 </div>
                 <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <AppInput
@@ -206,11 +210,33 @@ const languages = [
                         type="number"
                     />
                     <AppInput
-                        label="Registration number"
+                        label="KvK number"
                         v-model="form.registration_number"
                         :error="form.errors.registration_number"
-                        placeholder="GH-0000-2001"
+                        placeholder="12345678"
+                        hint="Chamber of Commerce (Kamer van Koophandel), 8 digits."
                     />
+                    <AppInput
+                        label="RSIN"
+                        v-model="form.rsin"
+                        :error="form.errors.rsin"
+                        placeholder="123456789"
+                        hint="The church's 9-digit tax number, on its KvK extract."
+                    />
+                    <label class="sm:col-span-2 flex items-start gap-3 cursor-pointer">
+                        <input
+                            v-model="form.anbi"
+                            type="checkbox"
+                            class="mt-0.5 h-4 w-4 rounded border-neutral-300 text-brand-600 focus:ring-brand-500"
+                        />
+                        <span class="text-sm text-neutral-700">
+                            The church is registered as an ANBI
+                            <span class="block text-xs text-neutral-500 mt-0.5">
+                                Tick only if the Belastingdienst lists the church as an ANBI. An ANBI must also publish
+                                certain details on its website (such as its policy plan and annual accounts).
+                            </span>
+                        </span>
+                    </label>
                 </div>
             </div>
 

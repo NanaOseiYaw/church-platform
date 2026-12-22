@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { Mic2, Headphones, ExternalLink } from 'lucide-vue-next'
 import type { PublicSermon } from '@/types'
+import ConsentEmbed from '@/Components/Legal/ConsentEmbed.vue'
 
 const props = defineProps<{
     sermon: PublicSermon
@@ -29,15 +30,7 @@ const hasAudio = computed(() => !!props.sermon.audio_url)
             :class="size === 'full' ? 'rounded-2xl' : ''"
             style="padding-top: 56.25%;"
         >
-            <iframe
-                :src="sermon.embed_url!"
-                class="absolute inset-0 w-full h-full"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen
-                :title="sermon.title"
-                loading="lazy"
-            />
+            <ConsentEmbed :src="sermon.embed_url!" :title="sermon.title" />
         </div>
 
         <!-- Provider label -->

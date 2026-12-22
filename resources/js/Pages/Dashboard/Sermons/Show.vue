@@ -11,6 +11,7 @@ import {
 } from 'lucide-vue-next'
 import { useNotificationStore } from '@/stores/useNotificationStore'
 import type { DashboardSermon } from '@/types'
+import ConsentEmbed from '@/Components/Legal/ConsentEmbed.vue'
 import axios from 'axios'
 
 // ── Props ──────────────────────────────────────────────────────────────────────
@@ -226,14 +227,7 @@ const showAudio = computed(() =>
                     class="relative w-full rounded-xl overflow-hidden bg-black"
                     style="padding-top: 56.25%;"
                 >
-                    <iframe
-                        :src="videoEmbed"
-                        class="absolute inset-0 w-full h-full"
-                        frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen
-                        :title="sermon.title"
-                    />
+                    <ConsentEmbed :src="videoEmbed" :title="sermon.title" />
                 </div>
 
                 <!-- Direct video file -->

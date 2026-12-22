@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { Link, usePage } from '@inertiajs/vue3'
 import { useChurch } from '@/composables/useChurch'
 import { useTenantStore } from '@/stores/useTenantStore'
+import { useConsent } from '@/composables/useConsent'
 import { MapPin, Phone, Mail, Facebook, Instagram, Youtube, Twitter, Linkedin } from 'lucide-vue-next'
 
 const { church, contact } = useChurch()
@@ -16,6 +17,27 @@ const livestreamEnabled = computed(() => (page.props as any).livestream?.enabled
 const signedIn = computed(() => !!(page.props as any).auth?.user)
 const visible = (items: { label: string; href: string }[] = []) =>
     items.filter(item => livestreamEnabled.value || item.href !== '/live')
+
+const { openSettings } = useConsent()
+
+// Business details (Settings → Profile). Shown only once filled in. A Dutch
+// KvK number is 8 digits; anything else is shown as a plain registration number.
+const legal = computed(() => church.value.legal ?? { kvk: null, rsin: null, anbi: false })
+const businessDetails = computed(() => {
+    const parts: string[] = []
+    const kvk = legal.value.kvk?.trim()
+    if (kvk) parts.push(/^\d{8}$/.test(kvk) ? `KvK ${kvk}` : `Registration no. ${kvk}`)
+    if (legal.value.rsin) parts.push(`RSIN ${legal.value.rsin}`)
+    if (legal.value.anbi) parts.push('Registered ANBI')
+    return parts
+})
+
+const legalLinks = [
+    { label: 'Privacy',      href: '/privacy' },
+    { label: 'Cookies',      href: '/cookies' },
+    { label: 'Terms of use', href: '/terms' },
+    { label: 'Giving terms', href: '/giving-terms' },
+]
 
 const links = computed(() => ({
     'Explore': visible(church.value.footerNav.explore_links),
@@ -80,12 +102,36 @@ const links = computed(() => ({
                 </div>
             </div>
 
+            <!-- Legal pages, and a way back to the cookie choice at any time -->
+            <nav aria-label="Legal" class="mb-6 flex flex-wrap items-center justify-center gap-x-5 sm:justify-start">
+                <Link
+                    v-for="item in legalLinks"
+                    :key="item.href"
+                    :href="item.href"
+                    class="inline-flex min-h-11 items-center text-xs text-brand-200 hover:text-white transition-colors sm:min-h-8"
+                >
+                    {{ item.label }}
+                </Link>
+                <button
+                    type="button"
+                    class="inline-flex min-h-11 items-center text-xs text-brand-200 hover:text-white transition-colors sm:min-h-8"
+                    @click="openSettings"
+                >
+                    Cookie settings
+                </button>
+            </nav>
+
             <!-- Bottom bar -->
             <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div class="flex flex-col items-center gap-2 sm:flex-row sm:gap-5">
-                    <p class="text-xs text-brand-200 text-balance text-center sm:text-left">
-                        &copy; {{ new Date().getFullYear() }} {{ church.name }}. All rights reserved.
-                    </p>
+                    <div class="text-center sm:text-left">
+                        <p class="text-xs text-brand-200 text-balance">
+                            &copy; {{ new Date().getFullYear() }} {{ church.name }}. All rights reserved.
+                        </p>
+                        <p v-if="businessDetails.length" class="mt-1 text-xs text-brand-200">
+                            {{ businessDetails.join(' · ') }}
+                        </p>
+                    </div>
                     <Link
                         v-if="!signedIn"
                         href="/login"

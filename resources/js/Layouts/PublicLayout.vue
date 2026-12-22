@@ -2,6 +2,7 @@
 import { Head } from '@inertiajs/vue3'
 import AppNav from '@/Components/Navigation/AppNav.vue'
 import AppFooter from '@/Components/Navigation/AppFooter.vue'
+import CookieBanner from '@/Components/Legal/CookieBanner.vue'
 import { useScrollReveal } from '@/composables/useScrollReveal'
 import { useFlash } from '@/composables/useFlash'
 import { useBrandColor } from '@/composables/useBrandColor'
@@ -28,12 +29,18 @@ const canonicalUrl = computed(() =>
 
 const { flash } = useFlash()
 const showToast = ref(false)
+const toast = ref<{ kind: 'success' | 'error'; text: string } | null>(null)
+let toastTimer: ReturnType<typeof setTimeout> | undefined
 
-watch(() => flash.value.success, (val) => {
-    if (val) {
-        showToast.value = true
-        setTimeout(() => { showToast.value = false }, 4000)
-    }
+// The flash object is new on every response, so the same message twice in a
+// row still shows. Errors stay up longer: they usually ask the visitor to act.
+watch(flash, (f) => {
+    const text = f?.error || f?.success
+    if (!text) return
+    toast.value = { kind: f.error ? 'error' : 'success', text }
+    showToast.value = true
+    clearTimeout(toastTimer)
+    toastTimer = setTimeout(() => { showToast.value = false }, f.error ? 10000 : 5000)
 })
 </script>
 
@@ -76,6 +83,8 @@ watch(() => flash.value.success, (val) => {
         <AppFooter />
     </div>
 
+    <CookieBanner />
+
     <!-- Flash toast -->
     <Transition
         enter-active-class="transition duration-300 ease-out"
@@ -86,11 +95,12 @@ watch(() => flash.value.success, (val) => {
         leave-to-class="opacity-0"
     >
         <div
-            v-if="showToast && flash.success"
-            class="fixed bottom-6 right-6 z-50 bg-neutral-900 text-white text-sm px-5 py-3.5 rounded-xl shadow-xl flex items-center gap-3 max-w-sm"
+            v-if="showToast && toast"
+            :role="toast.kind === 'error' ? 'alert' : 'status'"
+            class="fixed bottom-6 right-6 left-6 sm:left-auto z-50 bg-neutral-900 text-white text-sm px-5 py-3.5 rounded-xl shadow-xl flex items-center gap-3 sm:max-w-sm"
         >
-            <div class="w-2 h-2 bg-emerald-400 rounded-full shrink-0"></div>
-            {{ flash.success }}
+            <div :class="['w-2 h-2 rounded-full shrink-0', toast.kind === 'error' ? 'bg-rose-400' : 'bg-emerald-400']" aria-hidden="true"></div>
+            {{ toast.text }}
         </div>
     </Transition>
 </template>

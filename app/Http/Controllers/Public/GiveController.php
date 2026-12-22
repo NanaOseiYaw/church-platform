@@ -49,10 +49,14 @@ class GiveController extends Controller
 
         $session = Session::create([
             'mode'              => 'payment',
+            // Stripe labels its pay button "Donate" instead of "Pay".
+            'submit_type'       => 'donate',
             'customer_creation' => 'if_required',
             'line_items'        => [[
                 'price_data' => [
-                    'currency'     => 'usd',
+                    // The church is in the Netherlands and the giving page shows euros.
+                    // It used to say 'usd', so Dutch donors were charged in dollars.
+                    'currency'     => 'eur',
                     'unit_amount'  => $validated['amount_cents'],
                     'product_data' => [
                         'name' => $fundName . ' — ' . ($church?->name ?? 'Church'),

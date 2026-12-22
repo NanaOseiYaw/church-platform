@@ -180,8 +180,8 @@ onBeforeUnmount(() => {
                 </div>
             </div>
 
-            <a href="#about" class="hero-cue absolute bottom-7 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1.5 text-white/40 hover:text-white/70 transition-colors">
-                <span class="text-[10px] font-semibold tracking-[0.3em] uppercase">Scroll</span>
+            <a href="#about" class="hero-cue absolute bottom-7 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1.5 text-white/75 hover:text-white transition-colors">
+                <span class="text-xs font-semibold tracking-[0.3em] uppercase">Scroll</span>
                 <ChevronDown class="w-4 h-4" />
             </a>
         </section>
