@@ -66,7 +66,7 @@ class YouthPageTest extends TestCase
         $response->assertInertia(fn ($page) => $page
             ->component('Public/Youth')
             ->where('ages', '13–30')
-            ->where('slogan', 'Arise and shine!')
+            ->where('slogan', ['Arise and shine!', 'Remember your Creator now!', 'This is our time!'])
             ->has('events', 1)
             ->where('events.0.title', 'Youth Hangout')
             ->where('events.0.location', 'Main Hall')
@@ -151,8 +151,8 @@ class YouthPageTest extends TestCase
     public function test_events_of_other_ministries_are_left_out_even_when_they_come_first(): void
     {
         $department = Department::create([
-            'church_id' => $this->church->id, 'name' => 'PENSA Amsterdam',
-            'slug' => 'pensa', 'is_active' => true,
+            'church_id' => $this->church->id, 'name' => 'Youth choir',
+            'slug' => 'youth-choir', 'is_active' => true,
         ]);
 
         // Five earlier church events: they must not use up the limit either.
@@ -167,8 +167,12 @@ class YouthPageTest extends TestCase
 
         $props = $this->props();
 
-        $this->assertSame(['Camp', 'Campus night', 'By department'], array_column($props['events'], 'title'));
+        $this->assertSame(['Camp', 'By department'], array_column($props['events'], 'title'));
         $this->assertSame('Camp', $props['nextEvent']['title']);
+
+        // PENSA is left off the public site for now, also when an event uses it.
+        $this->get('/ministries/youth')->assertDontSee('pensa', false)->assertDontSee('PENSA', false);
+        $this->get('/ministries')->assertDontSee('PENSA', false);
     }
 
     public function test_the_countdown_uses_church_time(): void

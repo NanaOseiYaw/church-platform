@@ -299,7 +299,7 @@ export interface Announcement {
 export interface Ministry {
     slug: string
     name: string
-    /** Official short name, e.g. PEMEM, PENSA. */
+    /** Official short name, e.g. PEMEM. */
     shortName: string | null
     icon: string
     summary: string

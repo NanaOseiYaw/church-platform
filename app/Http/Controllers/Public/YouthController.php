@@ -16,19 +16,19 @@ use Inertia\Inertia;
 use Inertia\Response;
 
 /**
- * Public page for the Youth Ministry & PENSA.
+ * Public page for the Youth Ministry.
  *
  * Everything factual comes from the dashboard, and the page leaves out whatever
  * is missing:
  *   - meeting day, time and place: Settings → Services, type "Youth meeting"
- *   - events: only those with a Youth or PENSA category, or linked to a youth
+ *   - events: only those with a Youth category, or linked to a youth
  *     department
  *   - photos: the church's own Instagram, once it is connected
  */
 class YouthController extends Controller
 {
     /** An event or department belongs here when its category or name has one of these. */
-    private const KEYWORDS = ['youth', 'pensa'];
+    private const KEYWORDS = ['youth'];
 
     public function __construct(
         private readonly EventService     $events,
@@ -66,7 +66,7 @@ class YouthController extends Controller
         return Inertia::render('Public/Youth', [
             // The leader's name is left out until the church wants it published.
             'ages'        => Ministries::find('youth')['ages'] ?? null,
-            'slogan'      => Ministries::find('youth')['slogan'] ?? null,
+            'slogan'      => Ministries::find('youth')['slogan'] ?? [],
             'meetings'    => ServiceTimes::youthMeetings($church?->service_times),
             'events'      => $events->map(fn ($e) => PublicEventResource::make($e)->toArray(request()))->values(),
             // What the countdown counts to; null hides it.

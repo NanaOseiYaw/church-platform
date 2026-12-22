@@ -41,7 +41,8 @@ type Meeting = { day: string; time: string; location: string | null }
 
 const props = defineProps<{
     ages?: string | null
-    slogan?: string | null
+    /** The answers in the youth call and answer; "Youth!" is called before each. */
+    slogan?: string[]
     meetings?: Meeting[]
     events?: PublicEvent[]
     nextEvent?: { title: string; starts_at: string } | null
@@ -71,12 +72,12 @@ const place = computed(() => places.value.length === 1 ? places.value[0] : null)
 
 /* ── Actions — both open the contact form with the subject filled in ────────── */
 const contactHref = (subject: string) => `/contact?subject=${encodeURIComponent(subject)}`
-const askHref = contactHref('A question about Youth & PENSA')
+const askHref = contactHref('A question about the Youth Ministry')
 // Nobody can say they are coming before they know when we meet.
 const hasDate = computed(() => meetingList.value.length > 0 || eventList.value.length > 0)
 const visitAction = computed(() => hasDate.value
-    ? { label: "Let us know you're coming", href: contactHref('Visiting Youth & PENSA for the first time') }
-    : { label: 'Ask when we meet', href: contactHref('When do Youth & PENSA meet?') })
+    ? { label: "Let us know you're coming", href: contactHref('Visiting the Youth Ministry for the first time') }
+    : { label: 'Ask when we meet', href: contactHref('When does the Youth Ministry meet?') })
 // Names the day only once it is filled in.
 const closingTitle = computed(() => meetingList.value.length
     ? `Come on ${[...new Set(meetingList.value.map(m => m.day))].join(' or ')}`
@@ -144,8 +145,8 @@ onBeforeUnmount(() => {
 
 <template>
     <PublicLayout
-        title="Youth Ministry & PENSA"
-        :description="`Youth Ministry & PENSA at ${church.name}, for young people and students${ages ? ` aged ${ages}` : ''}. ${meetingSentence} Everyone is welcome.`.replace(/\s+/g, ' ')"
+        title="Youth Ministry"
+        :description="`Youth Ministry at ${church.name}, for young people and students${ages ? ` aged ${ages}` : ''}. ${meetingSentence} Everyone is welcome.`.replace(/\s+/g, ' ')"
     >
         <!-- ══════════════════ 1 · HERO ══════════════════ -->
         <section class="on-dark gradient-dark-mesh relative overflow-hidden">
@@ -157,11 +158,16 @@ onBeforeUnmount(() => {
 
                     <h1 class="font-display text-white leading-[1.05] tracking-tight
                                text-[2.85rem] sm:text-6xl lg:text-7xl xl:text-[5.5rem]">
-                        Youth & PENSA
+                        Youth Ministry
                         <span v-if="city" class="block gradient-text-light">{{ city }}</span>
                     </h1>
 
-                    <p v-if="slogan" class="mt-6 font-display text-2xl sm:text-3xl text-white">{{ slogan }}</p>
+                    <p v-if="slogan?.length" class="mt-6 text-lg sm:text-2xl font-bold leading-snug text-white">
+                        <span v-for="(line, i) in slogan" :key="line" class="block" :style="{ '--line': i }">
+                            <span class="chant-call text-brand-300">Youth!</span>
+                            {{ ' ' }}<span class="chant-answer">{{ line }}</span>
+                        </span>
+                    </p>
 
                     <p class="mt-4 text-lg sm:text-xl text-white/75 leading-relaxed max-w-2xl">
                         We are the young people and students of {{ church.name }}.
@@ -225,10 +231,6 @@ onBeforeUnmount(() => {
                         <p class="mt-7 text-lg text-neutral-600 leading-relaxed max-w-md">
                             We help young people meet God, find good friends, discover their
                             gifts and bring hope to their school, campus and city.
-                        </p>
-                        <p class="mt-4 text-lg text-neutral-600 leading-relaxed max-w-md">
-                            Are you a student? PENSA is for you. It stands for Pentecost Students
-                            and Associates, the student part of our youth ministry.
                         </p>
                         <div class="mt-6">
                             <Link href="/about"
@@ -360,5 +362,24 @@ onBeforeUnmount(() => {
     outline-color: #fff;
     outline-offset: 3px;
     border-radius: revert-layer; /* keep the button's own corners */
+}
+
+/* The slogan arrives in its own rhythm, once: "Youth!", then the answer, line by
+   line. The resting state is plain visible text, so nothing depends on the motion. */
+.chant-call, .chant-answer {
+    display: inline-block;
+    animation: chant 300ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+    animation-delay: calc(150ms + var(--line) * 260ms);
+}
+.chant-answer { animation-delay: calc(270ms + var(--line) * 260ms); }
+@keyframes chant {
+    from { opacity: 0; transform: translateY(8px); }
+}
+@keyframes chant-fade {
+    from { opacity: 0; }
+}
+/* Same rhythm, no movement. */
+@media (prefers-reduced-motion: reduce) {
+    .chant-call, .chant-answer { animation-name: chant-fade; }
 }
 </style>
